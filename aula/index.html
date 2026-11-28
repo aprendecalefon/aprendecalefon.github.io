@@ -198,7 +198,7 @@ function list(){ const S=SECS[cur.s];
   $('list').querySelectorAll('.le').forEach(b=>b.onclick=()=>{go(cur.s,+b.dataset.m,+b.dataset.l); if(innerWidth<980) $('player').scrollIntoView({behavior:'smooth',block:'start'});});
   const c=$('list').querySelector('.le.cur'); if(c&&innerWidth>=980) c.scrollIntoView({block:'nearest'});
 }
-function render(){ const S=SECS[cur.s], m=S.mods[cur.m], l=m.l[cur.l];
+function render(){ window.__seen=seen;window.__cur=cur;setTimeout(()=>document.dispatchEvent(new Event('aula:render'))); const S=SECS[cur.s], m=S.mods[cur.m], l=m.l[cur.l];
   $('player').className='player'+(S.doc?' doc':'');
   $('player').innerHTML=`<iframe src="https://drive.google.com/file/d/${l.id}/preview" allow="autoplay; fullscreen" allowfullscreen title="${l.t.replace(/"/g,'')}"></iframe>`;
   $('meta').textContent=S.doc?`Manuales · ${m.n}`:`${S.name} · ${m.n} · Lección ${cur.l+1}${l.d?' · '+fd(l.d)+' min':''}`;
@@ -378,4 +378,137 @@ onAuthStateChanged(auth, async u=>{
  setInterval(upd,800);
 })();
 </script>
+<!-- AULA-GAMIF -->
+<style>
+.apProf{display:none!important}
+#gmProf{background:#fff;border:1px solid #E3E6EA;border-radius:16px;padding:16px;margin-bottom:14px;display:flex;flex-direction:column;gap:10px;font-family:Inter,system-ui,sans-serif}
+.gmRow{display:flex;gap:12px;align-items:center}
+.gmAv{width:46px;height:46px;border-radius:12px;background:#0E1116;color:#fff;display:grid;place-items:center;font:700 19px 'Inter Tight',sans-serif;flex:none}
+.gmNm{font-weight:700;font-size:15px;color:#11151B}.gmLv{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.05em;color:#C94A0A;font-weight:600}
+.gmPts{margin-left:auto;text-align:right;font:600 20px 'Inter Tight',sans-serif;color:#11151B}.gmPts small{display:block;font:500 11px 'JetBrains Mono',monospace;color:#5B6470;letter-spacing:.05em}
+.gmBar{height:7px;background:#EEF0F2;border-radius:4px;overflow:hidden}.gmBar i{display:block;height:100%;background:#C94A0A;border-radius:4px;transition:width .4s}
+.gmSm{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:#5B6470}
+.gmBadges{display:flex;gap:6px;flex-wrap:wrap}.gmBadges span{font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.04em;border:1px solid #E3E6EA;border-radius:5px;padding:3px 7px;color:#3A424D;background:#F7F8F9}
+.gmBadges span.off{opacity:.35}
+.gmRk{border:1px solid #E3E6EA;background:#fff;border-radius:10px;padding:10px 12px;font:600 14px Inter,sans-serif;color:#11151B;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.gmRk:hover{border-color:#C94A0A}
+#gmCont{display:flex;align-items:center;gap:14px;background:#0E1116;color:#fff;border-radius:14px;padding:12px 14px;margin-bottom:12px;font-family:Inter,sans-serif}
+#gmCont .k{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:#FF8A3D}
+#gmCont .t{font-weight:600;font-size:15px;line-height:1.3}#gmCont .d{font-size:12.5px;color:#AEB5BF}
+#gmCont button{margin-left:auto;flex:none;background:#C94A0A;color:#fff;border:0;border-radius:9px;padding:11px 16px;font:600 14px Inter,sans-serif;cursor:pointer}
+#gmOffer{background:#FFF4EC;border:1px solid #F3D3C4;border-radius:16px;padding:16px;margin-bottom:14px;display:flex;flex-direction:column;gap:8px;font-family:Inter,sans-serif}
+#gmOffer b{font:600 16px 'Inter Tight',sans-serif;color:#11151B}#gmOffer p{margin:0;font-size:13.5px;color:#3A424D;line-height:1.5}
+#gmOffer a{align-self:flex-start;background:#C94A0A;color:#fff!important;text-decoration:none;border-radius:9px;padding:10px 14px;font-weight:600;font-size:14px}
+.gmBg{position:fixed;inset:0;background:rgba(10,12,16,.6);z-index:90;display:grid;place-items:center;padding:16px}
+.gmBox{background:#fff;border-radius:18px;max-width:440px;width:100%;padding:22px;font-family:Inter,sans-serif;color:#11151B;box-shadow:0 30px 80px rgba(0,0,0,.4);max-height:88vh;overflow:auto}
+.gmBox h3{margin:0 0 6px;font:600 21px 'Inter Tight',sans-serif}.gmBox p{margin:0 0 14px;color:#5B6470;font-size:14.5px;line-height:1.55}
+.gmBtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.gmBtns button{border-radius:9px;padding:11px 16px;font:600 14px Inter,sans-serif;cursor:pointer;border:1px solid #DDE1E6;background:#fff;color:#11151B}
+.gmBtns .pri{background:#C94A0A;border-color:#C94A0A;color:#fff}
+.gmTabs{display:flex;gap:6px;margin:4px 0 12px}.gmTabs button{flex:1;border:1px solid #E3E6EA;background:#F7F8F9;border-radius:8px;padding:8px;font:600 13px Inter,sans-serif;cursor:pointer;color:#3A424D}
+.gmTabs button.on{background:#0E1116;color:#fff;border-color:#0E1116}
+.gmL{display:flex;flex-direction:column;gap:4px}
+.gmL div{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;font-size:14px}
+.gmL div.me{background:#FFF4EC;outline:1px solid #F3D3C4}
+.gmL .p{width:26px;font:600 12.5px 'JetBrains Mono',monospace;color:#5B6470}.gmL .a{width:30px;height:30px;border-radius:8px;background:#EEF0F2;display:grid;place-items:center;font-weight:700;font-size:13px}
+.gmL .n{flex:1;min-width:0}.gmL .n small{display:block;font-size:11.5px;color:#5B6470}.gmL .v{font:600 14px 'Inter Tight',sans-serif}
+.gmMine{margin-top:10px;padding-top:10px;border-top:1px solid #EEF0F2;font-size:13.5px;color:#3A424D}
+#gmToast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,120px);background:#0E1116;color:#fff;border-radius:12px;padding:12px 16px;font:600 14px Inter,sans-serif;z-index:95;transition:transform .35s;box-shadow:0 14px 40px rgba(0,0,0,.35);max-width:92vw}
+#gmToast.on{transform:translate(-50%,0)}
+</style>
+<script type="module">
+import { auth, db, onAuthStateChanged, doc, getDoc } from "../js/firebase.js";
+import { collection, getDocs, limit, query } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+const SITE='calefon', PTS=15, OWNF='calefon', OTHERF='access';
+const NIV=[[0,'Aprendiz'],[100,'Ayudante'],[300,'Técnico en formación'],[600,'Técnico'],[1000,'Técnico avanzado'],[1500,'Especialista'],[2100,'Experto']];
+const ASK=[10,30,50,75];
+const $=id=>document.getElementById(id);
+const st={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=x=>String(x??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dia=()=>new Date(Date.now()-3*3600e3).toISOString().slice(0,10);
+function semana(){const d=new Date(dia()+'T00:00:00Z');const w=(d.getUTCDay()+6)%7;d.setUTCDate(d.getUTCDate()-w+3);const y=d.getUTCFullYear();const f=new Date(Date.UTC(y,0,4));return y+'-W'+String(1+Math.round(((d-f)/864e5-3+((f.getUTCDay()+6)%7))/7)).padStart(2,'0');}
+let U=null, prof=null, rk=null, hasRev=false, ready=false;
+const nivel=p=>{let i=0;NIV.forEach((n,k)=>{if(p>=n[0])i=k});return i;};
+function lessons(){const S=window.__SECS||[];const L=[];S.forEach((s,si)=>{if(s.doc)return;s.mods.forEach((m,mi)=>m.l.forEach((l,li)=>L.push({s:si,m:mi,l:li,id:l.id,t:l.t,d:l.d,mod:m.n})));});return L;}
+function puntos(){const seen=window.__seen||new Set();const extra=rk?Math.max(0,(rk.pts||0)-(rk.seen||0)*PTS):0;return seen.size*PTS+extra;}
+function toast(t){let e=$('gmToast');if(!e){e=document.createElement('div');e.id='gmToast';e.setAttribute('role','status');document.body.appendChild(e);}e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),4200);}
+function perfil(){
+  const side=document.querySelector('aside.side'); if(!side) return;
+  let box=$('gmProf'); if(!box){box=document.createElement('div');box.id='gmProf';side.prepend(box);}
+  const p=puntos(), i=nivel(p), nx=NIV[i+1], base=NIV[i][0];
+  const w=nx?Math.round(100*(p-base)/(nx[0]-base)):100;
+  const nm=(prof&&prof.name)||(U&&U.displayName)||'Tu perfil';
+  const L=lessons(), seen=window.__seen||new Set(), pct=L.length?Math.round(100*L.filter(x=>seen.has(x.id)).length/L.length):0;
+  box.innerHTML=`<div class="gmRow"><span class="gmAv">${esc(nm.trim()[0]||'·').toUpperCase()}</span><div><div class="gmNm">${esc(nm.split(' ')[0])}</div><div class="gmLv">NIVEL ${i+1} · ${NIV[i][1].toUpperCase()}</div></div><div class="gmPts">${p.toLocaleString('es-CL')}<small>PUNTOS</small></div></div>
+  <div class="gmBar"><i style="width:${w}%"></i></div>
+  <div class="gmSm"><span>${pct}% del curso</span><span>${nx?'Te faltan '+(nx[0]-p).toLocaleString('es-CL')+' pts para '+nx[1]:'¡Nivel máximo!'}</span></div>
+  <div class="gmBadges">${NIV.slice(1).map((n,k)=>`<span class="${k+1<=i?'':'off'}" title="${n[1]}">${k+1<=i?'✓ ':''}${n[1]}</span>`).join('')}</div>
+  <button type="button" class="gmRk" id="gmRkBtn">🏆 Ranking de alumnos <span>›</span></button>`;
+  $('gmRkBtn').onclick=ranking;
+  const kv='gm_lvl_'+SITE+'_'+(U?U.uid:''), was=st.get(kv,null);
+  if(was!==null&&i>was) toast('🎉 ¡Subiste a '+NIV[i][1]+'! Sigue así.');
+  st.set(kv,i);
+  oferta(pct); pedir(pct);
+}
+function continuar(){
+  const L=lessons(), seen=window.__seen||new Set(), cur=window.__cur; if(!L.length||!cur) return;
+  let box=$('gmCont');
+  const tab=L.filter(x=>x.s===cur.s);
+  let last=-1; tab.forEach((x,k)=>{if(seen.has(x.id))last=k;});
+  let nx=tab.slice(last+1).find(x=>!seen.has(x.id))||tab.find(x=>!seen.has(x.id));
+  const isCur=nx&&nx.m===cur.m&&nx.l===cur.l;
+  if(!seen.size||!nx||isCur){ if(box) box.remove(); return; }
+  if(!box){box=document.createElement('div');box.id='gmCont';const pl=$('player');pl.parentNode.insertBefore(box,pl);}
+  const fd=x=>x?Math.floor(x/60)+':'+String(x%60).padStart(2,'0'):'';
+  box.innerHTML=`<div><div class="k">▶ CONTINÚA DONDE QUEDASTE</div><div class="t">${esc(nx.t)}</div><div class="d">${esc(nx.mod)}${nx.d?' · '+fd(nx.d):''}</div></div><button type="button">Seguir</button>`;
+  box.querySelector('button').onclick=()=>{ if(window.__go) window.__go(nx.s,nx.m,nx.l); scrollTo({top:0,behavior:'smooth'}); };
+}
+function oferta(pct){
+  const side=document.querySelector('aside.side'); let o=$('gmOffer');
+  if(pct<100||!prof||prof[OTHERF]){ if(o) o.remove(); return; }
+  if(!o){o=document.createElement('div');o.id='gmOffer';const pf=$('gmProf');pf.after(o);}
+  o.innerHTML=`<b>🎁 Terminaste Aprende Calefón</b><p>Como alumno tienes precio especial en <b>Aprende Caldera</b>. Escríbeme y te paso tu precio de alumno.</p><a href="https://wa.me/56993992990?text=Hola%2C%20termin%C3%A9%20Aprende%20Calef%C3%B3n%20y%20quiero%20mi%20precio%20de%20alumno%20para%20Aprende%20Caldera" target="_blank" rel="noopener">Quiero mi precio de alumno</a>`;
+}
+function pedir(pct){
+  if(!ready||hasRev||!U) return;
+  const k='gm_ask_'+SITE+'_'+U.uid, done=st.get(k,[]);
+  const due=ASK.filter(t=>pct>=t&&!done.includes(t)); if(!due.length||$('gmAskBg')) return;
+  st.set(k,[...new Set([...done,...ASK.filter(t=>t<=Math.max(...due))])]);
+  const d=document.createElement('div'); d.className='gmBg'; d.id='gmAskBg';
+  d.innerHTML=`<div class="gmBox" role="dialog" aria-modal="true" aria-labelledby="gmAskT"><h3 id="gmAskT">⭐ ¿Qué te está pareciendo?</h3><p>Llevas el ${pct}% del curso. Tu opinión ayuda a otros técnicos a decidir y me ayuda a seguir mejorando las clases. Te toma 1 minuto.</p><div class="gmBtns"><button type="button" id="gmLater">Ahora no</button><button type="button" class="pri" id="gmGo">Dejar mi opinión</button></div></div>`;
+  document.body.appendChild(d);
+  $('gmLater').onclick=()=>d.remove();
+  $('gmGo').onclick=()=>{ d.remove(); const b=$('rvBtn'); if(b) b.click(); };
+}
+async function ranking(){
+  const d=document.createElement('div'); d.className='gmBg';
+  d.innerHTML=`<div class="gmBox" role="dialog" aria-modal="true" aria-labelledby="gmRT"><h3 id="gmRT">🏆 Ranking de alumnos</h3><p style="margin-bottom:8px">Sumas puntos por cada clase que ves, por cada día que estudias y por dejar tu opinión.</p>
+  <div class="gmTabs"><button type="button" data-k="wk" class="on">Semana</button><button type="button" data-k="mo">Mes</button><button type="button" data-k="all">Siempre</button></div>
+  <div class="gmL" id="gmL"><p>Cargando…</p></div><div class="gmMine" id="gmMine"></div><div class="gmBtns" style="margin-top:12px"><button type="button" id="gmRC">Cerrar</button></div></div>`;
+  document.body.appendChild(d); d.onclick=e=>{if(e.target===d)d.remove();}; $('gmRC').onclick=()=>d.remove();
+  let rows=[];
+  try{ const q=await getDocs(query(collection(db,'ranking_'+SITE),limit(500))); rows=q.docs.map(x=>({id:x.id,...x.data()})); }catch(e){ $('gmL').innerHTML='<p>El ranking se activa en unos minutos. Vuelve a intentarlo más tarde.</p>'; return; }
+  const wk=semana(), mo=dia().slice(0,7);
+  rows.forEach(r=>{r.all=r.pts||0;r.wk=r.wk===wk?Math.max(0,(r.pts||0)-(r.wkBase||0)):0;r.mo=r.mo===mo?Math.max(0,(r.pts||0)-(r.moBase||0)):0;});
+  const draw=k=>{
+    d.querySelectorAll('.gmTabs button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+    const R=rows.filter(r=>r[k]>0).sort((a,b)=>b[k]-a[k]);
+    $('gmL').innerHTML=R.length?R.slice(0,10).map((r,i)=>`<div class="${U&&r.id===U.uid?'me':''}"><span class="p">${i+1}</span><span class="a">${esc((r.n||'·')[0])}</span><span class="n">${esc(r.n||'Alumno')}<small>${esc(r.nivel||'Aprendiz')}</small></span><span class="v">${r[k].toLocaleString('es-CL')}</span></div>`).join(''):'<p>Todavía no hay puntos en este período. ¡Ve una clase y queda primero!</p>';
+    const pos=U?R.findIndex(r=>r.id===U.uid):-1;
+    $('gmMine').textContent=pos>=0?('Tu posición: #'+(pos+1)+' · '+R[pos][k].toLocaleString('es-CL')+' pts'+(pos>0?' · te faltan '+(R[pos-1][k]-R[pos][k]+1)+' pts para subir un puesto':'')):'Aún no tienes puntos en este período.';
+  };
+  d.querySelectorAll('.gmTabs button').forEach(b=>b.onclick=()=>draw(b.dataset.k)); draw('wk');
+}
+let t=null;
+document.addEventListener('aula:render',()=>{ clearTimeout(t); t=setTimeout(()=>{ if(!U) return; perfil(); continuar(); },60); });
+onAuthStateChanged(auth, async u=>{
+  if(!u) return; U=u;
+  try{ const p=await getDoc(doc(db,'users',u.uid)); prof=p.exists()?p.data():null; }catch(e){ prof=null; }
+  if(!prof||!prof[OWNF]) return;
+  try{ const r=await getDoc(doc(db,'resenas',u.uid)); hasRev=r.exists(); }catch(e){ hasRev=true; }
+  try{ const r=await getDoc(doc(db,'ranking_'+SITE,u.uid)); rk=r.exists()?r.data():null; }catch(e){ rk=null; }
+  ready=true; perfil(); continuar();
+});
+</script>
+<!-- /AULA-GAMIF -->
 </body></html>
