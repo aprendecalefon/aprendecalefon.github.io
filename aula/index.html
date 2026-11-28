@@ -262,7 +262,7 @@ function abrir(){
   const d=document.createElement('div'); d.id='rvBg';
   d.innerHTML=`<div id="rvBox" role="dialog" aria-modal="true" aria-labelledby="rvT">
     <h3 id="rvT">¿Qué te ha parecido el curso?</h3>
-    <p>Tu opinión ayuda a otros técnicos a decidir. Se publica con tu nombre de pila y la inicial de tu apellido, después de revisarla.</p>
+    <p>Tu opinión ayuda a otros técnicos a decidir. Se publica con tu nombre y la inicial de tu apellido (ej: Rodrigo S.), después de revisarla.</p>
     ${est?`<div class="rvState">${est}</div>`:''}
     <label>Tu calificación</label>
     <div class="rvStars">${[1,2,3,4,5].map(i=>`<button type="button" data-i="${i}" aria-label="${i} estrellas">★</button>`).join('')}</div>
