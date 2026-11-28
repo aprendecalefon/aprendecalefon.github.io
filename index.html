@@ -1591,13 +1591,14 @@ document.addEventListener("click",function(e){var a=e.target.closest("a,button")
 <script type="module">
 import { db } from "./js/firebase.js";
 import { doc, getDoc, collection, query, where, limit, getDocs } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
-const MIN=30;
+const MIN=1, PREV=24; // PREV: alumnos que compraron antes de la plataforma (27 en total al 28-nov, 3 con cuenta)
 const hace=ms=>{const m=Math.round((Date.now()-ms)/60000);if(m<60)return 'hace '+Math.max(1,m)+' min';const h=Math.round(m/60);if(h<24)return 'hace '+h+(h===1?' hora':' horas');const d=Math.round(h/24);return 'hace '+d+(d===1?' día':' días');};
 const PROD={calefon:'el curso completo',packcf:'el curso completo',forzado:'el curso completo'};
 try{
   const s=await getDoc(doc(db,'public','calefon'));
   const d=s.exists()?s.data():{};
-  if((d.alumnos||0)>=MIN){const c=document.getElementById('lpCount');c.textContent='🎓 Ya son '+d.alumnos+' técnicos inscritos';c.hidden=false;}
+  const tot=(d.alumnos||0)+PREV, ult=(d.recientes||[]).filter(x=>x&&x.t&&Date.now()-x.t<90*864e5).sort((a,b)=>b.t-a.t)[0];
+  if(tot>=MIN){const c=document.getElementById('lpCount');c.textContent='🎓 Ya son '+tot+' alumnos'+(ult?' · última inscripción '+hace(ult.t):'');c.hidden=false;}
   const R=(d.recientes||[]).filter(x=>x&&x.n&&x.t&&Date.now()-x.t<14*864e5);
   if(R.length){const T=document.getElementById('lpToast'),X=document.getElementById('lpX');let i=0,stop=false;
     X.onclick=()=>{stop=true;T.classList.remove('on');};
