@@ -803,6 +803,38 @@ footer.site a{color:#1d1d1f}
 }
 </style>
 <script src="js/pixel.js"></script>
+<style>.cd,.mbar-cd,[data-cd]{display:none!important}.pdead2{margin:6px 0 0;font-size:13px;color:var(--muted,#9aa4b5)}</style>
+<style id="LP-CSS">
+.lpVid{display:flex;gap:16px;align-items:center;margin-top:22px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:12px;max-width:520px}
+.lpVid video{width:132px;aspect-ratio:9/16;border-radius:12px;background:#0b1a2e;object-fit:cover;flex:none}
+.lpVid b{display:block;font-size:17px;color:#fff}.lpVid span{color:rgba(255,255,255,.72);font-size:14px;line-height:1.45}
+.lpTrust{display:flex;flex-direction:column;gap:6px;margin:10px 0 4px}
+.lpShield{display:flex;gap:8px;align-items:flex-start;background:#ecfdf3;border:1px solid #bbf7d0;color:#14532d;border-radius:12px;padding:9px 12px;font-size:13.5px;line-height:1.35}
+.lpStars{font-size:14px;color:var(--muted);text-decoration:none}.lpStars i{font-style:normal;color:#f59e0b;letter-spacing:1px}
+.lpCount{font-size:14px;font-weight:700;color:var(--text)}
+#lpToast{position:fixed;left:16px;bottom:16px;z-index:40;background:#fff;color:#1d1d1f;border:1px solid #e5e5ea;border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.18);padding:10px 34px 10px 12px;display:flex;gap:10px;align-items:center;max-width:300px;font-size:14px;transform:translateY(20px);opacity:0;visibility:hidden;transition:transform .4s ease,opacity .4s ease,visibility .4s}
+#lpToast.on{transform:none;opacity:1;visibility:visible}#lpToast .ic{width:34px;height:34px;border-radius:50%;background:#fff1e6;color:#ea580c;display:grid;place-items:center;font-weight:800;flex:none}
+#lpToast small{display:block;color:#6e6e73;font-size:12px}#lpToast button{position:absolute;top:4px;right:6px;border:0;background:none;font-size:16px;color:#999;cursor:pointer}
+@media(max-width:760px){#lpToast{top:84px;bottom:auto;left:12px;right:12px;max-width:none;transform:translateY(-20px)}}
+#lpCmp table{width:100%;border-collapse:separate;border-spacing:0;margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;font-size:15px}
+#lpCmp th,#lpCmp td{padding:13px 14px;border-bottom:1px solid var(--line);text-align:center}
+#lpCmp th:first-child,#lpCmp td:first-child{text-align:left;color:var(--text);font-weight:600}
+#lpCmp thead th{font-size:14px;background:var(--navy2)}#lpCmp .hl{background:#fff7ed}
+#lpCmp tr:last-child td{border-bottom:0}#lpCmp .y{color:#16a34a;font-weight:800}#lpCmp .n{color:#9ca3af}
+.lpTools{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.lpBox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.lpBox h3{margin:0 0 4px;font-size:21px}.lpBox p.m{color:var(--muted);margin:0 0 14px;font-size:14px}
+.lpQ{margin-bottom:12px}.lpQ b{display:block;font-size:15px;margin-bottom:8px}
+.lpOpts{display:flex;flex-wrap:wrap;gap:8px}.lpOpts button{border:1px solid var(--line);background:var(--navy2);border-radius:999px;padding:8px 13px;font-size:14px;cursor:pointer;color:var(--text)}
+.lpOpts button.on{background:var(--orange);border-color:var(--orange);color:#fff}
+.lpRes{margin-top:10px;padding:14px;border-radius:14px;background:#fff7ed;border:1px solid #fed7aa;display:none}.lpRes.on{display:block}
+.lpRes b{font-size:17px}.lpRes p{margin:6px 0 10px;font-size:14px;color:var(--text)}
+.lpCalc label{display:flex;justify-content:space-between;font-size:14px;font-weight:700;margin:10px 0 6px}
+.lpCalc input[type=range]{width:100%;accent-color:var(--orange)}
+.lpCalc .big{font-size:30px;font-weight:900;margin:14px 0 2px;color:var(--text)}.lpCalc small{color:var(--muted)}
+.lpCalc .pay{margin-top:12px;padding:12px;border-radius:12px;background:#ecfdf3;border:1px solid #bbf7d0;color:#14532d;font-weight:700;font-size:14px}
+@media(max-width:820px){.lpTools{grid-template-columns:1fr}#lpCmp table{font-size:13px}#lpCmp th,#lpCmp td{padding:10px 8px}}
+</style>
 </head>
 <body>
 
@@ -819,7 +851,7 @@ footer.site a{color:#1d1d1f}
 </div>
 
 <header>
-  <div class="topbar"><span class="tb-long">Precio de lanzamiento </span><span style="white-space:nowrap">$29.990 termina en</span> <b data-cd="short">—</b></div>
+  <div class="topbar">🔥 <b>PREVENTA</b> · Curso propio + biblioteca extra a <b>$29.990</b></div>
   <div class="wrap">
     <a class="logo" href="#inicio"><img src="assets/aprende-calefon-mark.svg" alt="Logo de Aprende Calefón"><b>Aprende Calefón</b></a>
     <nav>
@@ -838,22 +870,24 @@ footer.site a{color:#1d1d1f}
   <div class="wrap pgrid">
     <div class="pinfo">
       <div class="crumbs"><a href="#cursos">Cursos</a> › <span>Gas</span> › <span>Calefones</span></div>
-      <h1>Curso completo de reparación de calefones</h1>
-      <p class="psub">Aprende a diagnosticar, reparar, mantener e instalar calefones de tiro natural y tiro forzado, paso a paso y con equipos reales.</p>
-      <div class="pbadges"><span class="pb1">Desde cero</span><span>Certificado incluido</span><span>Acceso de por vida</span></div>
+      <h1>Calefón de cero a técnico</h1>
+      <p class="psub">Entiende cómo funciona un calefón por dentro con animaciones paso a paso y aprende a diagnosticar, reparar y mantener. Incluye tiro natural y tiro forzado, y de extra una biblioteca de terreno con más de 100 clases y manuales en PDF.</p>
+      <div class="pbadges"><span class="pb1">Preventa</span><span>Curso propio animado</span><span>Biblioteca extra</span><span>Certificado</span></div>
       <p class="pby">Creado por <a href="#guia">Sebastián Lagos</a> · Instalador de gas autorizado SEC Clase 3, +15 años en terreno</p>
-      <div class="pmeta"><span>▶ 101 clases</span><span>⏱ 20 h de video</span><span>3 cursos</span><span>Español</span><span>Celular y PC</span></div>
+      <!-- LP-HERO --><div class="pmeta"><span>🎬 Curso propio con animaciones</span><span>🎁 +100 clases de terreno</span><span>📄 Manuales PDF</span><span>Celular y PC</span></div>
+      <div class="lpVid"><video controls playsinline preload="none" poster="assets/anuncio-poster.jpg"><source src="assets/anuncio.mp4" type="video/mp4"></video><div><b>Mira de qué se trata en 30 segundos</b><span>Así se ven las clases: el calefón por dentro, pieza por pieza, explicado con animaciones.</span></div></div>
+
     </div>
     <aside class="pcard" id="comprar">
-      <div class="hv" id="hv"><button type="button" class="hv-cover" style="background-image:linear-gradient(#0004,#000a),url(assets/cover-intro.jpg)" onclick="this.parentElement.innerHTML='<iframe src=&quot;https://drive.google.com/file/d/1kTJJm8KLVATpMrgHLLA8EWleyLAobQqj/preview&quot; allow=&quot;autoplay; fullscreen&quot; allowfullscreen title=&quot;Clase gratis&quot;></iframe>'"><span class="pl">▶</span><small>Ver introducción · 0:34</small></button></div>
+      <div class="hv" id="hv"><button type="button" class="hv-cover" style="background-image:linear-gradient(#0004,#000a),url(assets/cover-intro.jpg)" onclick="this.parentElement.innerHTML='<iframe src=&quot;https://drive.google.com/file/d/1LlPN7p4O2yi_NnXa3ssbsN7lqI2F8aw3/preview&quot; allow=&quot;autoplay; fullscreen&quot; allowfullscreen title=&quot;Clase gratis&quot;></iframe>'"><span class="pl">▶</span><small>Ver introducción · 0:34</small></button></div>
       <div class="pcb">
-        <div class="pprice"><b>$29.990</b><s class="launch-only">$59.990</s><span class="discount launch-only">50% DCTO</span></div>
-        <p class="pdead launch-only">El precio de lanzamiento termina en <b data-cd="short">—</b></p>
+        <div class="pprice"><b>$29.990</b><s>$59.990</s><span class="discount">PREVENTA</span></div>
+        <p class="pdead2">Precio de preventa: recibes el curso completo a medida que se publica, sin pagar más.</p>
         <a class="btn btn-buy pmain" href="comprar/?curso=calefon">Comprar ahora</a>
         <a class="btn btn-ghost psec" href="https://wa.me/56993992990?text=Hola%2C%20quiero%20comprar%20Aprende%20Calef%C3%B3n%20(%2429.990)%20por%20transferencia" target="_blank" rel="noopener">Pagar por transferencia</a>
-        <p class="pnote">Pago único · Garantía de 30 días</p>
-        <div class="pinc"><b>Este curso incluye:</b>
-          <span>▶ 20 h de video en 3 cursos</span><span>📄 Casos complementarios y PDF</span><span>🎓 Certificado de finalización</span><span>💬 Comunidad privada de técnicos</span><span>♾ Acceso de por vida, en celular y PC</span></div>
+        <div class="lpTrust"><div class="lpShield">🛡️ <span><b>Garantía de 30 días:</b> si el curso no te sirve, te devolvemos tu dinero.</span></div><a class="lpStars" href="#resenas" id="lpStars" hidden></a><span class="lpCount" id="lpCount" hidden></span></div><p class="pnote">Pago único · acceso permanente</p>
+        <div class="pinc"><b>Incluye:</b>
+          <span>🎬 Curso «Calefón de cero a técnico» (preventa)</span><span>🌀 Módulo tiro forzado incluido</span><span>🎁 Extra: biblioteca de +100 clases de terreno</span><span>📄 Manuales y PDF de apoyo</span><span>🎓 Certificado de finalización</span><span>💬 Comunidad privada de técnicos</span><span>♾ Acceso de por vida, en celular y PC</span></div>
         <p class="phow">Tu curso se <b>activa automáticamente</b> al pagar. Si pagas por transferencia, envíanos el comprobante por <a href="https://wa.me/56993992990?text=Hola%2C%20acabo%20de%20pagar%20Aprende%20Calef%C3%B3n.%20Te%20env%C3%ADo%20el%20comprobante" target="_blank" rel="noopener">WhatsApp</a> y lo activamos.</p>
       </div>
     </aside>
@@ -861,12 +895,13 @@ footer.site a{color:#1d1d1f}
 </section>
 <section class="learn">
   <div class="wrap"><div class="lbox"><h3>Lo que vas a aprender</h3><ul>
-    <li>Diagnosticar las fallas más comunes de un calefón y saber por dónde partir</li>
-    <li>Medir con el tester microswitch, bujía, sensor de llama y válvula de gas</li>
-    <li>Hacer una mantención completa: membrana, cuerpo de agua y quemador</li>
-    <li>Revisar presostato, ventilador y placa en equipos de tiro forzado</li>
-    <li>Reparar equipos Junkers, Bosch, Splendid, Orbis, Rheem, Haceb y Mademsa</li>
-    <li>Elegir e instalar un calefón según normativa, y convertirlo de gas</li>
+    <li>Cómo funciona un calefón por dentro: agua, gas y encendido, con animaciones</li>
+    <li>Seguridad y normativa: monóxido, ventilación, tiro y DS 66</li>
+    <li>Reconocer cada tipo: tiro natural, forzado, ionizado y termostático</li>
+    <li>Tiro forzado completo: extractor, presostato, placa, mediciones y códigos de error</li>
+    <li>Diagnosticar por síntoma siguiendo la secuencia de encendido</li>
+    <li>Usar multímetro, manómetro y detector de fugas</li>
+    <li>De extra: más de 100 clases de terreno con equipos Junkers, Bosch, Splendid, Orbis y más</li>
   </ul></div></div>
 </section>
 
@@ -885,6 +920,15 @@ footer.site a{color:#1d1d1f}
   </div>
 </div>
 
+<!-- TERRENO-SEC -->
+<section id="equipos" style="padding:56px 0 24px">
+  <div class="wrap" style="text-align:center">
+    <span class="eyebrow">Equipos reales</span>
+    <h2>Aprendes con los calefones <em>que se usan en Chile</em></h2>
+    <p class="lead" style="margin-inline:auto">Splendid, Junkers, Bosch, Rheem, Mademsa, Winter y muchos más. El principio es el mismo: cuando lo entiendes, reparas cualquiera.</p>
+    <img src="assets/calefones-grid.jpg" alt="Distintos modelos de calefones que se ven en el curso" loading="lazy" style="width:100%;max-width:1080px;border-radius:20px;margin-top:22px;border:1px solid var(--line)">
+  </div>
+</section>
 <!-- Muestras: recorridos + clase gratis -->
 
 
@@ -894,12 +938,111 @@ footer.site a{color:#1d1d1f}
 
 
 <!-- Lógica de funcionamiento animada -->
+<section id="planes">
+  <div class="wrap">
+    <span class="eyebrow">Un solo pago</span>
+    <h2>Todo el curso, <em>todo incluido</em></h2>
+    <div class="plan1">
+      <div class="p1l"><span class="tag">TODO INCLUIDO</span><small>UN SOLO CURSO, COMPLETO</small><h3>Calefón de cero a técnico</h3><div class="pp">$29.990 <s>$59.990</s></div><p>Tiro natural y tiro forzado en el mismo curso, sin pagar más por cada parte. Recibes cada módulo nuevo a medida que se publica.</p><a class="btn btn-buy" href="comprar/?curso=calefon">Comprar el curso completo</a><span class="p1g">🛡️ Garantía de 30 días · pago único</span></div>
+      <ul class="p1r"><li>🎬 Curso propio animado: del funcionamiento al diagnóstico</li><li>🌀 Módulo de tiro forzado: extractor, presostato, placa y mediciones</li><li>🎁 Biblioteca de terreno: +100 clases de tiro natural, tiro forzado, instalación y conversión</li><li>📏 Guía de mediciones con tester en PDF</li><li>🎓 Certificado verificable</li><li>💬 Comunidad de técnicos</li><li>♾ Acceso de por vida, en celular y PC</li></ul>
+    </div>
+    <div class="tmario"><h3>Temario del curso «Calefón de cero a técnico»</h3><p class="muted">Clases cortas con animaciones. Los módulos marcados como próximamente se suman sin costo a tu cuenta.</p><ol><li class="tm-ok"><b>Módulo 0</b> Bienvenida <em>Disponible</em></li><li class="tm-ok"><b>Módulo 1</b> Seguridad y normativa <em>Disponible</em></li><li class="tm-ok"><b>Módulo 2</b> Cómo funciona por dentro <em>Disponible</em></li><li class="tm-ok"><b>Módulo 3</b> Tipos de calefón <em>Disponible</em></li><li class="tm-part"><b>Módulo 4</b> Herramientas y mediciones <em>En curso</em></li><li class="tm-soon"><b>Módulo 5</b> Diagnóstico por síntoma <em>Próximamente</em></li><li class="tm-soon"><b>Módulo 6</b> Sistema de agua <em>Próximamente</em></li><li class="tm-soon"><b>Módulo 7</b> Sistema de gas <em>Próximamente</em></li><li class="tm-soon"><b>Módulo 8</b> Encendido electrónico <em>Próximamente</em></li><li class="tm-soon"><b>Módulo 9</b> Mantención paso a paso <em>Próximamente</em></li><li class="tm-soon"><b>Módulo 10</b> Instalación y cambio de calefón <em>Próximamente</em></li><li class="tm-soon"><b>Módulo 11</b> Casos reales de terreno <em>Próximamente</em></li><li class="tm-soon"><b>Módulo 12</b> Tu propio negocio <em>Próximamente</em></li><li class="tm-soon"><b>Módulo 13</b> Tiro forzado: extractor, presostato y placa <em>Próximamente</em></li></ol></div>
+  </div>
+</section>
+<style>
+#planes .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:26px 0 34px}
+#planes .plan1{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;margin:26px 0 34px;align-items:center}
+#planes .p1l{position:relative;background:var(--navy2,#121a2b);border:2px solid var(--orange,#ff6a00);box-shadow:0 10px 40px rgba(255,106,0,.18);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:10px}
+#planes .p1l small{font-weight:800;letter-spacing:1.5px;color:var(--orange2,#ff8a1a);font-size:12px}#planes .p1l h3{margin:0;font-size:24px}#planes .p1l p{margin:0 0 6px;font-size:15px;opacity:.85}
+#planes .p1g{font-size:13px;opacity:.8;text-align:center}
+#planes .p1r{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}#planes .p1r li{padding:12px 14px;border-radius:12px;background:var(--navy2,#f5f5f7);border:1px solid var(--line,#e5e5ea);font-size:15px}
+@media(max-width:820px){#planes .plan1{grid-template-columns:1fr}}
+#planes .plan{position:relative;background:var(--navy2,#121a2b);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:8px}
+#planes .plan.best{border:2px solid var(--orange,#ff6a00);box-shadow:0 10px 40px rgba(255,106,0,.18)}
+#planes .plan small{font-weight:800;letter-spacing:1.5px;color:var(--orange2,#ff8a1a);font-size:12px}
+#planes .plan h3{margin:0;font-size:22px}
+#planes .pp{font-size:34px;font-weight:900}#planes .pp s{font-size:16px;opacity:.6;font-weight:600;margin-left:6px}
+#planes .plan p{margin:0 0 8px;font-size:14px;opacity:.85;flex:1}
+#planes .tag{position:absolute;top:-12px;right:16px;background:var(--orange,#ff6a00);color:#fff;font-size:11px;font-weight:900;padding:4px 10px;border-radius:99px;letter-spacing:1px}
+#planes .tmario ol{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(2,1fr);gap:8px 18px}
+#planes .tmario li{display:flex;gap:10px;align-items:baseline;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.04)}
+#planes .tmario li b{white-space:nowrap;color:var(--orange2,#ff8a1a)}#planes .tmario li em{margin-left:auto;font-style:normal;font-size:12px;font-weight:800;white-space:nowrap}
+#planes .tm-ok em{color:#22c55e}#planes .tm-part em{color:#ffb020}#planes .tm-soon em{opacity:.55}
+@media(max-width:820px){#planes .plans{grid-template-columns:1fr}#planes .tmario ol{grid-template-columns:1fr}}
+</style>
+<!-- LP-TOOLS -->
+<section id="lpCmp">
+  <div class="wrap">
+    <span class="eyebrow">Compara</span>
+    <h2>¿Qué cambia <em>con el curso</em>?</h2>
+    <table>
+      <thead><tr><th></th><th>Sin curso</th><th class="hl">Con el curso · $29.990</th></tr></thead>
+      <tbody>
+        <tr><td>Entiendes cómo funciona el calefón por dentro</td><td class="n">A medias</td><td class="hl y">✓</td></tr>
+        <tr><td>Diagnosticas siguiendo la secuencia de encendido</td><td class="n">Adivinando</td><td class="hl y">✓</td></tr>
+        <tr><td>Mides con tester y manómetro</td><td class="n">—</td><td class="hl y">✓</td></tr>
+        <tr><td>Biblioteca de terreno (+100 clases)</td><td class="n">—</td><td class="hl y">✓</td></tr>
+        <tr><td>Tiro forzado: extractor, presostato y placa</td><td class="n">—</td><td class="hl y">✓ Incluido</td></tr>
+        <tr><td>Certificado y comunidad de técnicos</td><td class="n">—</td><td class="hl y">✓</td></tr>
+        <tr><td>Repuestos cambiados sin necesidad</td><td class="n">Frecuente</td><td class="hl y">Menos</td></tr>
+      </tbody>
+    </table>
+    <div class="lpTools">
+      <div class="lpBox" id="lpQuiz">
+        <h3>¿Por dónde empiezo?</h3><p class="m">Responde 3 preguntas y te armamos tu ruta dentro del curso.</p>
+        <div class="lpQ"><b>1. ¿Cuál es tu experiencia?</b><div class="lpOpts" data-q="exp"><button data-v="0">Parto de cero</button><button data-v="1">Reparo lo básico</button><button data-v="2">Trabajo como técnico</button></div></div>
+        <div class="lpQ"><b>2. ¿Te llegan calefones de tiro forzado?</b><div class="lpOpts" data-q="tf"><button data-v="0">No</button><button data-v="1">A veces</button><button data-v="2">Seguido</button></div></div>
+        <div class="lpQ"><b>3. ¿Qué buscas?</b><div class="lpOpts" data-q="obj"><button data-v="0">Aprender desde cero</button><button data-v="1">Diagnosticar más rápido</button><button data-v="2">Ampliar mis servicios</button></div></div>
+        <div class="lpRes" id="lpRes"></div>
+      </div>
+      <div class="lpBox lpCalc">
+        <h3>¿En cuánto recuperas el curso?</h3><p class="m">Calcula con los trabajos que podrías hacer al mes.</p>
+        <label>Trabajos al mes <span id="lpN">4</span></label><input type="range" id="lpRN" min="1" max="20" value="4">
+        <label>Cobro promedio por trabajo <span id="lpV">$45.000</span></label><input type="range" id="lpRV" min="20000" max="100000" step="5000" value="45000">
+        <div class="big" id="lpTot">$180.000</div><small>al mes en mano de obra (referencial)</small>
+        <div class="pay" id="lpPay">El curso se paga con tu primer trabajo.</div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(()=>{const f=n=>'$'+Math.round(n).toLocaleString('es-CL');const P=29990;
+ const N=document.getElementById('lpRN'),V=document.getElementById('lpRV');
+ const up=()=>{const n=+N.value,v=+V.value,k=Math.ceil(P/v);document.getElementById('lpN').textContent=n;document.getElementById('lpV').textContent=f(v);
+  document.getElementById('lpTot').textContent=f(n*v);document.getElementById('lpPay').textContent=k<=1?'El curso se paga con tu primer trabajo.':'El curso se paga con '+k+' trabajos.';};
+ N.oninput=V.oninput=up;up();
+ const A={};document.querySelectorAll('#lpQuiz .lpOpts').forEach(g=>g.querySelectorAll('button').forEach(b=>b.onclick=()=>{g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));A[g.dataset.q]=+b.dataset.v;res();}));
+ function res(){if(Object.keys(A).length<3)return;const r=document.getElementById('lpRes');const pack=false;
+  r.innerHTML=pack?'<b>Te recomendamos el Pack · $49.990</b><p>Curso base más la especialización en tiro forzado, para atender también esos equipos. Ahorras $9.990.</p><a class="btn btn-buy" href="comprar/?curso=packcf">Quiero el pack</a>'
+   :'<b>Tu ruta dentro del curso</b><p>'+(A.exp===0?'Parte por los módulos 0 a 3 para entender el calefón por dentro, y después lo ves aplicado en terreno en la biblioteca.':'Ve directo al método de diagnóstico y a las mediciones con tester; el resto queda como repaso.')+(A.tf>=1?' Y como te llegan calefones de tiro forzado, el módulo de tiro forzado ya viene incluido.':'')+' Todo por $29.990, pago único.</p><a class="btn btn-buy" href="comprar/?curso=calefon">Quiero el curso completo</a>';
+  r.classList.add('on');}
+})();
+</script>
+
+<section id="terreno">
+  <div class="wrap">
+    <span class="eyebrow">Míralo en terreno</span>
+    <h2>Así son las clases <em>de la biblioteca</em></h2>
+    <p class="lead">Fragmentos reales de las clases de terreno: equipos abiertos, mediciones con tester y fallas de verdad.</p>
+    <div class="tgrid">
+      <figure><video controls playsinline preload="none" poster="assets/terreno-bosch.jpg"><source src="assets/terreno-bosch.mp4" type="video/mp4"></video><figcaption><b>Bosch 8 L tiro forzado</b><span>Capacitación: mediciones en el equipo</span></figcaption></figure>
+      <figure><video controls playsinline preload="none" poster="assets/terreno-haceb.jpg"><source src="assets/terreno-haceb.mp4" type="video/mp4"></video><figcaption><b>Haceb 12 L tiro forzado</b><span>Diagnóstico de falla en el transformador</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+<style>
+#terreno .tgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}
+#terreno figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+#terreno video{width:100%;aspect-ratio:16/9;display:block;background:#000;object-fit:cover}
+#terreno figcaption{padding:14px 16px;display:flex;flex-direction:column;gap:2px}#terreno figcaption span{color:var(--muted);font-size:14px}
+@media(max-width:820px){#terreno .tgrid{grid-template-columns:1fr}}
+</style>
 <!-- Catálogo de cursos -->
 <section id="cursos" style="background:var(--navy2)">
   <div class="wrap">
-    <span class="eyebrow">Lo que incluye tu acceso</span>
-    <h2>Tres cursos completos <em>y material extra</em></h2>
-    <p class="lead">Todo en un solo pago. Entras con tu cuenta y avanzas a tu ritmo, desde el celular o el computador.</p>
+    <span class="eyebrow">🎁 Extra incluido</span>
+    <h2>Biblioteca de terreno <em>de regalo</em></h2>
+    <p class="lead">Junto a tu curso recibes más de 100 clases de otros cursos con equipos reales, casos de terreno y manuales en PDF.</p>
     <div class="cat-grid">
       <article class="ccard"><div class="ccover" style="background:radial-gradient(circle at 50% 45%,#1d3a5f,#0b1a2e 75%)"><img src="assets/product-mockup.png" alt="" style="object-fit:contain;padding:10px"><span class="lvl">Desde cero</span></div>
         <div class="cbody"><h3>Calefón de tiro natural</h3><p>Fallas y reparación paso a paso, funcionamiento, mediciones con tester y equipos Junkers, Bosch, Splendid y Orbis.</p>
@@ -921,7 +1064,7 @@ footer.site a{color:#1d1d1f}
 <!-- Aula virtual dentro de la web -->
 <section id="temario">
   <div class="wrap">
-    <span class="eyebrow">Aula virtual</span>
+    <span class="eyebrow">Aula virtual · curso + extra</span>
     <h2>Explora el aula <em>por dentro</em></h2>
     <p class="lead">Todas las lecciones a la vista. La clase marcada como <b style="color:var(--orange2)">GRATIS</b> la puedes ver ahora; el resto se desbloquea al comprar.</p>
     <div class="av-acc" id="avAcc"><span id="avAccTxt">¿Ya eres alumno?</span><span class="av-acc-b" id="avAccB"><a class="av-mini" href="cuenta/?next=/%23temario">Ingresar</a><a class="av-mini pri" href="cuenta/?modo=registro&next=/%23temario">Crear cuenta</a></span></div>
@@ -955,52 +1098,7 @@ footer.site a{color:#1d1d1f}
     <h2>Aprende la <em>lógica</em> del calefón</h2>
     <p class="lead">Cuando entiendes en qué orden funciona cada pieza, encuentras la falla mucho más rápido. Así enciende un calefón ionizado:</p>
     <div class="logic" id="logic">
-      <svg viewBox="0 0 720 340" role="img" aria-label="Animación: el agua mueve la membrana y el microswitch, las pilas alimentan la placa, salta la chispa, se abre la válvula de gas, enciende el quemador y el sensor de llama confirma el encendido">
-        <defs><linearGradient id="lgF" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#bfe3ff"/><stop offset=".5" stop-color="#4da8ff"/><stop offset="1" stop-color="#ff9a3d" stop-opacity=".9"/></linearGradient>
-        <linearGradient id="lgCu" x1="0" x2="1"><stop offset="0" stop-color="#b8612e"/><stop offset=".5" stop-color="#e59a5c"/><stop offset="1" stop-color="#9c4d22"/></linearGradient></defs>
-        <g font-family="inherit" font-size="12" font-weight="700" fill="#9fb0c8">
-          <text x="34" y="30">CAJA DE PILAS</text><text x="300" y="30">PLACA DE ENCENDIDO</text><text x="20" y="268">ENTRADA DE AGUA</text><text x="196" y="334">CUERPO DE AGUA</text><text x="196" y="160">MICROSWITCH</text><text x="430" y="92">INTERCAMBIADOR</text><text x="420" y="176">BUJÍA</text><text x="560" y="176">SENSOR DE LLAMA</text><text x="560" y="334">VÁLVULA DE GAS</text><text x="406" y="290">QUEMADOR</text>
-        </g>
-        <!-- pilas -->
-        <rect x="34" y="40" width="120" height="58" rx="10" fill="#1d2a3d" stroke="#4a6488"/>
-        <g><rect x="48" y="54" width="44" height="30" rx="4" fill="#d9a520"/><rect x="92" y="62" width="5" height="14" rx="1" fill="#bbb"/><rect x="100" y="54" width="44" height="30" rx="4" fill="#d9a520"/><rect x="144" y="62" width="5" height="14" rx="1" fill="#bbb"/></g>
-        <path d="M154 70 H300" stroke="#3a4658" stroke-width="3"/>
-        <path class="lg lg-bat" d="M154 70 H300" stroke="#ffd36a" stroke-width="3" fill="none"/>
-        <!-- placa -->
-        <rect x="300" y="40" width="120" height="58" rx="10" fill="#14361f" stroke="#2f8f4e"/>
-        <g fill="#2f8f4e"><rect x="314" y="52" width="18" height="10" rx="2"/><rect x="340" y="52" width="26" height="10" rx="2"/><rect x="314" y="72" width="40" height="10" rx="2"/><rect x="380" y="62" width="24" height="22" rx="3"/></g>
-        <circle class="lg lg-led" cx="406" cy="50" r="4" fill="#244"/>
-        <!-- agua -->
-        <path class="lg lg-water pipe-w" d="M20 280H200" stroke="#4da8ff" stroke-width="10" stroke-linecap="round" fill="none"/>
-        <rect x="200" y="240" width="84" height="80" rx="12" fill="#2a3a52" stroke="#4a6488"/>
-        <circle cx="242" cy="280" r="22" fill="#111"/><circle class="lg lg-mem" cx="242" cy="280" r="8" fill="#e8e8e8"/>
-        <path d="M284 280 H330 V250" stroke="#4da8ff" stroke-width="8" fill="none" opacity=".35"/>
-        <rect x="222" y="170" width="40" height="26" rx="5" fill="#1e1e1e" stroke="#555"/>
-        <path d="M242 196 V240" stroke="#8a97a8" stroke-width="4"/>
-        <path class="lg lg-lever" d="M236 188 L262 168" stroke="#cfd6df" stroke-width="5" stroke-linecap="round"/>
-        <!-- cables -->
-        <path d="M262 182 C300 182 300 98 330 98" stroke="#3a4658" stroke-width="3" fill="none"/>
-        <path class="lg lg-wire" d="M262 182 C300 182 300 98 330 98" stroke="#ff5d4d" stroke-width="3" fill="none"/>
-        <path d="M390 98 C420 120 446 150 446 186 M410 98 C520 110 600 180 620 262" stroke="#3a4658" stroke-width="3" fill="none"/>
-        <path class="lg lg-wire2" d="M390 98 C420 120 446 150 446 186" stroke="#ff5d4d" stroke-width="3" fill="none"/>
-        <path class="lg lg-wire3" d="M410 98 C520 110 600 180 620 262" stroke="#ff5d4d" stroke-width="3" fill="none"/>
-        <path d="M420 92 C480 120 560 140 574 186" stroke="#3a4658" stroke-width="3" fill="none"/>
-        <path class="lg lg-sense" d="M574 186 C560 140 480 120 420 92" stroke="#25d366" stroke-width="3" fill="none"/>
-        <!-- intercambiador -->
-        <rect x="390" y="104" width="230" height="40" rx="8" fill="url(#lgCu)" opacity=".9"/>
-        <g stroke="#7a3a16" stroke-width="2" opacity=".5"><path d="M404 108v32M420 108v32M436 108v32M452 108v32M468 108v32M484 108v32M500 108v32M516 108v32M532 108v32M548 108v32M564 108v32M580 108v32M596 108v32"/></g>
-        <!-- bujía y sensor -->
-        <rect x="440" y="186" width="6" height="30" rx="2" fill="#eee"/><rect x="452" y="186" width="6" height="30" rx="2" fill="#eee"/>
-        <path class="lg lg-spark" d="M446 216 L454 206 L448 206 L456 196" stroke="#fff6a0" stroke-width="3" fill="none" style="filter:drop-shadow(0 0 6px #ffe680)"/>
-        <rect x="571" y="186" width="6" height="34" rx="2" fill="#d8d8d8"/>
-        <g class="lg lg-ok"><circle cx="600" cy="196" r="13" fill="#25d366"/><path d="M593 196l5 5 9-10" stroke="#04210f" stroke-width="3.5" fill="none" stroke-linecap="round"/></g>
-        <!-- gas -->
-        <rect class="lg lg-valve" x="590" y="262" width="64" height="46" rx="8" fill="#6b5a2e" stroke="#a88a3a"/>
-        <path d="M700 285H654 M590 285H560V252H392" stroke="#5a5040" stroke-width="8" fill="none" stroke-linecap="round"/>
-        <path class="lg lg-gas" d="M700 285H654 M590 285H560V252H392" stroke="#ffd36a" stroke-width="4" fill="none" stroke-linecap="round"/>
-        <rect x="384" y="238" width="196" height="16" rx="6" fill="#5b6575"/>
-        <g class="lg lg-flame"><path d="M404 238q8-36 0-54q14 22 8 54zM430 238q8-36 0-54q14 22 8 54zM456 238q8-36 0-54q14 22 8 54zM482 238q8-36 0-54q14 22 8 54zM508 238q8-36 0-54q14 22 8 54zM534 238q8-36 0-54q14 22 8 54zM560 238q8-36 0-54q14 22 8 54z" fill="url(#lgF)"/></g>
-      </svg>
+      <!-- LOGICA-VIDEO --><video id="logicVid" muted loop playsinline preload="metadata" poster="assets/logica-poster.jpg" aria-label="Clase del curso: secuencia completa de encendido de un calefón ionizado" style="width:100%;max-width:880px;display:block;margin:0 auto;border-radius:14px;aspect-ratio:16/9;background:#0b1a2e"><source src="assets/logica.mp4" type="video/mp4"></video><p style="text-align:center;font-size:13px;color:#94a3b8;margin:10px 0 0">Fragmento de la clase 2.6 · La secuencia completa</p>
       <div class="logic-steps" id="logicSteps"><span>Abres el agua</span><em>→</em><span>Membrana y microswitch</span><em>→</em><span>Pilas activan la placa</span><em>→</em><span>Chispa en la bujía</span><em>→</em><span>Se abre la válvula</span><em>→</em><span>Enciende el quemador</span><em>→</em><span>Sensor confirma la llama</span></div>
     </div>
   </div>
@@ -1021,25 +1119,25 @@ footer.site a{color:#1d1d1f}
 <!-- Precio y pago -->
 <section id="precio" style="background:var(--navy2)">
   <div class="wrap">
-    <span class="eyebrow">Acceso permanente</span>
-    <h2>Un solo pago. <em>Todo incluido.</em></h2>
+    <span class="eyebrow">Preventa</span>
+    <h2>Un solo pago. <em>Curso + biblioteca extra.</em></h2>
     <div class="offer">
       <div>
-        <p class="muted" style="margin:0;font-weight:800;letter-spacing:1px">PRECIO DE LANZAMIENTO</p>
-        <p class="offer-old"><s>$59.990 CLP</s> <span class="discount">50% DCTO</span></p>
+        <p class="muted" style="margin:0;font-weight:800;letter-spacing:1px">PRECIO DE PREVENTA</p>
+        <p class="offer-old"><s>$59.990 CLP</s> <span class="discount">PREVENTA</span></p>
         <div class="big">$29.990 <small>CLP</small></div>
-        <p class="offer-deadline">Oferta válida hasta el 30 de noviembre</p>
-        <p class="next-price">Desde el 1 de diciembre vuelve a <b>$59.990</b>.</p>
+        <p class="offer-deadline">Compra ahora y recibe todo el curso sin pagar más</p>
+        <p class="next-price">Cuando el curso esté completo, el precio sube a <b>$59.990</b>.</p>
         <div class="cd" aria-label="Tiempo restante de la oferta"><div><b data-cd="d">0</b><span>días</span></div><div><b data-cd="h">00</b><span>horas</span></div><div><b data-cd="m">00</b><span>min</span></div><div><b data-cd="s">00</b><span>seg</span></div></div>
         <p class="muted">Pago único · acceso permanente · sin mensualidades</p>
         <ul>
-          <li>Curso de tiro natural: 60 videos en 5 módulos (10 h 21 min)</li>
-          <li>Curso de tiro forzado: 26 videos en 3 módulos (6 h 25 min)</li>
-          <li>Instalación y conversión: 15 videos en 2 módulos (3 h 19 min)</li>
-          <li>Más material: casos complementarios y PDF de apoyo</li>
+          <li><b>Curso «Calefón de cero a técnico»</b>: clases animadas, módulos nuevos sin costo</li>
+          <li>🎁 Extra · Tiro natural: 60 videos de terreno (10 h 21 min)</li>
+          <li>🎁 Extra · Tiro forzado: 26 videos de terreno (6 h 25 min)</li>
+          <li>🎁 Extra · Instalación y conversión: 15 videos (3 h 19 min)</li>
+          <li>Manuales y PDF de apoyo</li>
           <li>Comunidad privada de WhatsApp con +200 técnicos</li>
-          <li>Certificado de finalización al completar el curso</li>
-          <li>Nuevos materiales sin costo adicional</li>
+          <li>Certificado de finalización</li>
         </ul>
       </div>
       <div>
@@ -1105,6 +1203,64 @@ footer.site a{color:#1d1d1f}
   </div>
 </section>
 
+<!-- RESENAS-LANDING -->
+<section id="resenas" hidden>
+  <div class="wrap">
+    <span class="eyebrow">Opiniones de alumnos</span>
+    <h2>Lo que dicen <em>los alumnos</em></h2>
+    <p class="lead" id="rvSum"></p>
+    <div class="rvGrid" id="rvGrid"></div>
+  </div>
+</section>
+<style>
+.rvGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,340px));justify-content:center;gap:16px;margin-top:22px}
+.rvCard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.rvCard .st{color:#f59e0b;font-size:18px;letter-spacing:2px}
+.rvCard p{margin:0;color:var(--text);line-height:1.5;font-size:15px}
+.rvCard .who{display:flex;align-items:center;gap:10px;margin-top:auto;font-weight:700;color:var(--text);font-size:14px}
+.rvCard .rvAv{width:34px;height:34px;border-radius:50%;background:#fff1e6;color:var(--orange);display:grid;place-items:center;font-weight:800}
+.rvCard .ok{font-weight:600;color:var(--muted);font-size:12px}
+#rvSum{color:var(--muted)}
+</style>
+<script type="module">
+import { db } from "./js/firebase.js";
+import { collection, query, where, limit, getDocs } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+try{
+  const s=await getDocs(query(collection(db,'resenas'),where('aprobada','==',true),limit(60)));
+  const R=s.docs.map(d=>d.data()).filter(r=>r.sitio==='calefon')
+    .sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+  if(R.length){
+    const prom=R.reduce((a,r)=>a+(+r.stars||0),0)/R.length;
+    document.getElementById('rvSum').textContent=`${prom.toFixed(1).replace('.',',')} de 5 estrellas · ${R.length} ${R.length===1?'reseña':'reseñas'} de alumnos con cuenta en el aula.`;
+    document.getElementById('rvGrid').innerHTML=R.slice(0,12).map(r=>`<div class="rvCard"><div class="st">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div><p>${esc(r.text)}</p><div class="who"><span class="rvAv">${esc((r.name||'?')[0].toUpperCase())}</span><span>${esc(r.name)}<br><span class="ok">Alumno verificado</span></span></div></div>`).join('');
+    document.getElementById('resenas').hidden=false;
+  }
+}catch(e){ console.warn('Reseñas no disponibles', e); }
+</script>
+
+<!-- WSP-OPINIONES -->
+<section id="opiniones-wsp">
+  <div class="wrap">
+    <span class="eyebrow">Alumnos anteriores</span>
+    <h2>Lo que nos escribieron <em>por WhatsApp</em></h2>
+    <p class="lead">Capturas reales de alumnos de cuando entregábamos la biblioteca por WhatsApp y Drive. Ocultamos sus números por privacidad.</p>
+    <div class="wspGrid">
+      <figure><img src="assets/alumnos/alumno1.webp" alt="Captura de WhatsApp: alumno viendo la clase de uso del multitester" loading="lazy" width="714" height="1599"><figcaption><span class="st">★★★★★</span><b>“Se ve súper… ¡Muchas gracias!”</b><small>Alumno estudiando la clase de multitester</small></figcaption></figure>
+      <figure><img src="assets/alumnos/alumno2.webp" alt="Captura de WhatsApp: alumno mostrando las carpetas del curso en su celular" loading="lazy" width="714" height="1599"><figcaption><span class="st">★★★★★</span><b>“Ya, gracias, todo en orden”</b><small>Acceso confirmado desde el celular</small></figcaption></figure>
+      <figure><img src="assets/alumnos/alumno3.webp" alt="Captura de WhatsApp: alumno confirmando que recibió la biblioteca" loading="lazy" width="714" height="1599"><figcaption><span class="st">★★★★★</span><b>“Ese es”</b><small>Biblioteca completa recibida al instante</small></figcaption></figure>
+    </div>
+  </div>
+</section>
+<style>
+#opiniones-wsp .wspGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+#opiniones-wsp figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:12px}
+#opiniones-wsp img{width:100%;height:420px;object-fit:cover;object-position:center 22%;border-radius:12px;background:#0b141a;display:block}
+#opiniones-wsp figcaption{display:flex;flex-direction:column;gap:4px;padding:0 4px 4px}
+#opiniones-wsp .st{color:#f59e0b;letter-spacing:2px}#opiniones-wsp b{font-size:16px;color:var(--text)}#opiniones-wsp small{color:var(--muted);font-size:13px}
+@media(max-width:820px){#opiniones-wsp .wspGrid{grid-template-columns:repeat(3,78%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}#opiniones-wsp figure{scroll-snap-align:start}#opiniones-wsp img{height:380px}}
+</style>
+
 <section id="faq">
   <div class="wrap">
     <span class="eyebrow">Preguntas frecuentes</span>
@@ -1113,7 +1269,7 @@ footer.site a{color:#1d1d1f}
       <details><summary>¿Sirve si estoy empezando desde cero?</summary><p>Sí. Hay clases de base, como el funcionamiento del calefón, corriente continua y alterna y el uso del tester, antes de pasar a fallas, diagnóstico y equipos por marca.</p></details>
       <details><summary>¿Cómo recibo el acceso?</summary><p>Tocas Comprar, creas tu cuenta con tu Gmail y pagas con Mercado Pago. Tu curso se activa automáticamente y entras al aula al instante, aquí mismo en la web, con el link de la comunidad. Si pagas por transferencia, nos envías el comprobante por WhatsApp y te activamos al tiro.</p></details>
       <details><summary>¿Entrega certificado?</summary><p>Sí. Al completar todas las lecciones del curso, descargas al instante tu certificado de finalización con tu nombre y un código de verificación. Es un certificado de Aprende Calefón: acredita que completaste el curso, pero no reemplaza una licencia SEC ni un título técnico.</p></details>
-      <details><summary>¿Incluye calefones de tiro forzado?</summary><p>Sí. Hay un curso aparte de 26 videos con equipos Bosch, Junkers, Mademsa, Haceb, Rheem y Splendid: presostato, ventilador, placas y mantención.</p></details>
+      <details><summary>¿Incluye calefones de tiro forzado?</summary><p>Sí, todo está incluido en el mismo curso: el módulo animado de tiro forzado (extractor, presostato, placa y mediciones) y, en la biblioteca, 26 videos de terreno con equipos Bosch, Junkers, Mademsa, Haceb, Rheem y Splendid. No pagas nada extra.</p></details>
       <details><summary>¿Puedo verlo en el celular? ¿El acceso caduca?</summary><p>Sí, funciona en celular, tablet o computador. Y no caduca: es un pago único con acceso permanente, y los nuevos materiales se suman sin costo.</p></details>
       <details><summary>¿Qué marcas cubre?</summary><p>Junkers, Bosch, Splendid, Orbis, Rheem, Haceb y Mademsa. Usa el buscador del aula para ver qué hay de cada una.</p></details>
       <details><summary>¿Cómo puedo pagar?</summary><p>Puedes pagar con Mercado Pago o coordinar una transferencia por WhatsApp.</p></details>
@@ -1125,7 +1281,7 @@ footer.site a{color:#1d1d1f}
 <section class="final">
   <div class="wrap">
     <h2>Empieza <em>hoy</em></h2>
-    <p class="lead" style="margin-inline:auto">$29.990 CLP hasta el 30 de noviembre · pago único · acceso permanente a la biblioteca y la comunidad.</p>
+    <p class="lead" style="margin-inline:auto">$29.990 CLP en preventa · pago único · garantía de 30 días · el precio sube cuando el curso esté completo.</p>
     <div class="row">
       <a class="btn btn-buy" href="#precio">Quiero acceder →</a>
       <a class="btn btn-ghost" href="https://wa.me/56993992990?text=Hola%2C%20tengo%20una%20duda%20sobre%20Aprende%20Calef%C3%B3n" target="_blank" rel="noopener">Tengo una duda</a>
@@ -1144,7 +1300,7 @@ footer.site a{color:#1d1d1f}
 <a class="btn wa-float" href="https://wa.me/56993992990?text=Hola%2C%20tengo%20una%20duda%20sobre%20Aprende%20Calef%C3%B3n" target="_blank" rel="noopener" aria-label="¿Dudas? Escríbenos por WhatsApp"><span>¿Dudas? Escríbenos</span></a>
 
 <div class="mbar">
-  <div><b>$29.990</b><small class="mbar-cd">Termina en <span data-cd="short">—</span></small><small class="mbar-sub">Pago único · acceso de por vida</small></div>
+  <div><b>$29.990</b><small class="mbar-sub" style="color:var(--orange2);font-weight:800">Preventa · garantía 30 días</small></div>
   <a class="btn btn-buy" href="comprar/?curso=calefon">Comprar ahora</a>
 </div>
 
@@ -1187,24 +1343,7 @@ function render(){ if(window.aulaGoCat) window.aulaGoCat(st.cat); }
 })();
 </script>
 
-<script>
-// Cuenta regresiva al cierre del precio de lanzamiento (30 nov, 23:59 hora de Chile)
-(()=>{
-  const END=new Date('2026-11-30T23:59:59-03:00').getTime();
-  const pad=n=>String(n).padStart(2,'0');
-  const tick=()=>{
-    let ms=END-Date.now();
-    if(ms<=0){document.documentElement.classList.add('cd-ended');return;}
-    const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;
-    document.querySelectorAll('[data-cd]').forEach(el=>{const k=el.dataset.cd;
-      el.textContent=k==='d'?d:k==='h'?pad(h):k==='m'?pad(m):k==='s'?pad(s):(d>0?`${d}d `:'')+`${pad(h)}h ${pad(m)}m ${pad(s)}s`;});
-    setTimeout(tick,1000-(Date.now()%1000));
-  };
-  tick();
-  const mb=document.querySelector('.mbar-sub'); if(mb) mb.style.display='none';
-  if(document.documentElement.classList.contains('cd-ended')&&mb) mb.style.display='';
-})();
-</script>
+
 
 
 <script>
@@ -1217,8 +1356,9 @@ function render(){ if(window.aulaGoCat) window.aulaGoCat(st.cat); }
   const run=(el,cls)=>el&&new IntersectionObserver(e=>e.forEach(x=>el.classList.toggle(cls,x.isIntersecting)),{threshold:.3}).observe(el);
   run(document.getElementById('lib'),'run');
   const lg=document.getElementById('logic'); run(lg,'run');
-  const steps=[...document.querySelectorAll('#logicSteps span')], T=[0,.12,.25,.38,.49,.56,.68], D=8000; let t0=null;
-  function tick(now){ if(lg.classList.contains('run')){ if(t0===null)t0=now; const p=((now-t0)%D)/D; let k=-1; T.forEach((v,i)=>{if(p>=v&&p<.94)k=i}); steps.forEach((s,i)=>s.classList.toggle('on',i===k)); } else { t0=null; }
+  const steps=[...document.querySelectorAll('#logicSteps span')], V=document.getElementById('logicVid'), T=[3.0,6.07,10.2,13.41,14.9,16.86,18.3], FIN=24.9;
+  if(lg&&V) new IntersectionObserver(e=>e.forEach(x=>{ if(x.isIntersecting){ V.play().catch(()=>{}); } else V.pause(); }),{threshold:.3}).observe(lg);
+  function tick(){ if(V){ const t=V.currentTime; let k=-1; T.forEach((v,i)=>{ if(t>=v&&t<FIN) k=i; }); steps.forEach((s,i)=>s.classList.toggle('on',i===k)); }
     requestAnimationFrame(tick); }
   requestAnimationFrame(tick);
 })();
@@ -1226,9 +1366,10 @@ function render(){ if(window.aulaGoCat) window.aulaGoCat(st.cat); }
 <script type="module">
 const MP_LINK="comprar/?curso=calefon";
 let auth, db, isAdmin, ensureProfile, onAuthStateChanged, signOut, doc, getDoc, setDoc, serverTimestamp;
-const D={"courses":[{"name":"Tiro natural","mods":[{"n":"Curso 1 · Fallas y reparación","l":[{"t":"Fallas y reparación de calefón · Clase 1","id":"1RDzvR6_E2z2QWxv5h-teFqkd8aEFJIGF","d":129},{"t":"Fallas y reparación de calefón · Clase 2","id":"11z2X8tMHCddSkilpOq9qz0NoqnnHFpkX","d":425},{"t":"Fallas y reparación de calefón · Clase 3","id":"1v4t0XAMSrdiLZCnyOPLCQnCFAYjrohUk","d":277},{"t":"Fallas y reparación de calefón · Clase 4","id":"1zXOo0IuS3bcmmoXJbnOEV518-R4D61SP","d":191},{"t":"Fallas y reparación de calefón · Clase 5","id":"1AQbxxAoL1RC0gKALq7qaZimE8k1Ah_mQ","d":368},{"t":"Fallas y reparación de calefón · Clase 6","id":"1KqBjbbQTN44Zz0rvDDezXYigPW8RvAuF","d":439},{"t":"Fallas y reparación de calefón · Clase 7","id":"1fZFdTJ0o2oM_j9l-gW0sJlEA17XMB-m1","d":425},{"t":"Fallas y reparación de calefón · Clase 8","id":"1lag8QhdV6a4hCLkMY6TvrHhgfK_Di_Fh","d":180},{"t":"Fallas y reparación de calefón · Clase 9","id":"1WNXfbN_VcRawl5ALGb9Ujxa2rL1nD70D","d":487},{"t":"Fallas y reparación de calefón · Clase 10","id":"1jGQxK5ufTasvjrLX6W6_MYIibVJB3AIk","d":319},{"t":"Fallas y reparación de calefón · Clase 11","id":"1UVW4c9z79aKJYYtM4AkW5gQs-yjNoBiW","d":475},{"t":"Fallas y reparación de calefón · Clase 12","id":"1RLVInbTNrvm6PGjToauIU9JLtQXjcT55","d":350},{"t":"Corriente continua y corriente alterna","id":"1bD20klnlWtuOCcubrqHEdsEOsbZj91I6","d":199},{"t":"Cómo usar el tester para reparar un calefón","id":"1-oAX4OgcCYDRWyT2H3wtqx3UZSIHW_6X","d":405},{"t":"Reparación de calefón en terreno","id":"1NGmn6zOjBOHfIYRjsBRbj1K_5h34wGjR","d":385},{"t":"Cómo medir corriente continua con multímetro","id":"1rr86EG66uI9mhV6RxIa55OsJr52lH2-8","d":294},{"t":"Cómo saber si un interruptor está malo o un cable cortado","id":"13ws8CW9Ish8bJE0J3v93KCCTxEN3MEAd","d":315},{"t":"No enciende: a veces la pila nueva es el problema","id":"170LY_Vu_MBaWxaw0jDScAP7K7pWIzSoZ","d":227},{"t":"No enciende: una de las causas más comunes","id":"1cdEV6-4bGxENNc-E8MakT3KzEgptDP5B","d":999}]},{"n":"Curso 2 · Clases 1 a 4","l":[{"t":"Clase 1 · El calentador de agua instantáneo","id":"1ZIqnoeyPlXlJa3sTOmA91QEqOq-hCmUT","d":557},{"t":"Clase 2 · Fallas del calentador a gas","id":"158TBTvqzcQRx4wl59BwgBsEJ7bepP5jM","d":563},{"t":"Clase 3 · Agua fría en invierno: causas y solución","id":"1FvN3S3ztVSeTwwrRNiJ3GVXVz5OK8ANI","d":367},{"t":"Clase 4 · El sistema hidráulico y la membrana","id":"1jhTQ9EY_pEqsjUwbtfMCMcHrmWDFCH7j","d":894}]},{"n":"Funcionamiento, mediciones y reparación","l":[{"t":"6 pasos básicos para reparar cualquier calefón","id":"14E9MnGbDxn1j9YDNKv4yHBAlCTZ3VsKi","d":1134},{"t":"Comparación de calentadores de agua Junkers vs Splendid","id":"16CstKYzAXByPhDMZfWRJccbmGGj6D_nZ","d":522},{"t":"Fallo térmico y sonda de ionización","id":"1k9Qe0fySJdkypb-RgjirqRz0iLHSNeHP","d":445},{"t":"Funcionamiento del calefón (Splendid y Junkers)","id":"1US7P4YDr92yH7ijqGpI9VOPPdIy92Hgg","d":888},{"t":"Unboxing: Splendid vs Junkers","id":"1AhVl75kQiFsceRnYteokXHej3KDssa2V","d":1647},{"t":"Capacitación: calefón automodulante","id":"1n2o_iwZo2Plu-n1U0VuzWL3Ah1q2zYgX","d":5176},{"t":"Calibrar perillas del calentador","id":"1Ti5Vre19gWkJt9b80JhwWmOU2RpxWpUH","d":213},{"t":"Reparación Bosch Confort 13BP","id":"1tkgfDd92W-R6qqvo-ymn4mKeT4Xg7Toi","d":685},{"t":"Reparación Cinsa: válvula de gas dañada","id":"1NpMMnhFTkSVbAQHez81Py3y7hNyrU7a4","d":605},{"t":"Cómo funciona un calefón y cómo reparar sus fallas","id":"1Zl7lNsmH4pCAHLiUM6R76k-x8glvaRvf","d":467},{"t":"Encendido paso a paso en calefones multiválvula (Junkers Hydro)","id":"1DlmgizVH_TspYLpiKiXVNHpd2SJ1KRmI","d":106},{"t":"Medición de continuidad en calefones multiválvula","id":"1OZ4l_p9ohYXsprpeYwG8gGdmsK5i1mqL","d":128},{"t":"Medición de resistencia en componentes de calefón multiválvula","id":"136jFGe6D6emeFQ-vH4ZC1TrpAz2vpg4U","d":134},{"t":"Medición de voltaje en calefones multiválvula","id":"1aYF-00euUt6kzylVd_AMngre-cWAFAeV","d":117},{"t":"Reparación de calefón a gas","id":"1xX7L75onj0sxa8g7-eQvxClIKmt1KxZ5","d":293}]},{"n":"Junkers, Bosch y Splendid","l":[{"t":"Falla del calefón: válvula de agua · Parte 1","id":"1ftwrYScviN_T_9mor4otF-6gdZiGv64h","d":422},{"t":"Falla del calefón: válvula de agua · Parte 2","id":"1O5xd4ZLjZCo9yLLrygWDJpg3yHpoiRQO","d":486},{"t":"Válvula de gas Junkers: válvula piloto (roja) y servo (verde)","id":"1GLQm_7vRLnf5c8Mp0MlEDqn_OCYhLmk6","d":434},{"t":"Fallas del calefón Junkers","id":"1vLCpf3N84v4QKQVmb6jsyR9SyTxrA1Vu","d":788},{"t":"Microinterruptor del Junkers MiniMAXX","id":"1mlrFdyE45Ug0GEEXRYb3V3qy5U2hsYt0","d":415},{"t":"Medición de electroválvulas · MiniMAXX","id":"1Fgd11IJdGNkWbPt-vt4-aoHHU8BHb31H","d":100},{"t":"Reparación de Bosch MiniMAXX con válvula dañada","id":"1m6apP2YMRmNe2FBvoH_FEzOT2Q57tDZm","d":828},{"t":"Reparación de calefones Bosch paso a paso","id":"19UARJz6qQpb0DwEnvd6XM0gkcoaV9ncX","d":501},{"t":"Bosch 16 L tiro natural: cambio de la válvula solenoide","id":"1g_d3QrldnUyFl9uXXsiu01zogcBHHnqe","d":1230},{"t":"Códigos de falla · HydroPower Plus","id":"1cII6g77FvCMDZ2G3VmKX8CNpyUfhXzr6","d":134},{"t":"Fallas del calefón Splendid","id":"1o0cVPrz5x6MCXcB0mbic21k4IN28PPRy","d":1119}]},{"n":"Equipos Orbis","l":[{"t":"Orbis 315 PBO: mantención y reparación","id":"10-2D4zeg-aoVuZJ6u7LcDMBgD92Y7t4j","d":826},{"t":"Orbis con botonera: funcionamiento y servicio","id":"1goShOIQWB-3jC8cQzpFwLw-Ebwn8OBHA","d":1197},{"t":"Orbis: no enciende, se apaga, diafragma y cámara de agua","id":"1y2O2ZHaCImkojNoeIlavWJGcTSM7RSKE","d":661},{"t":"Cambio de diafragma con muelle (Volcan / Orbis Ecotermo)","id":"1fAhPrAlBZEr4eC-PpZJ3UJQoU1I7sMX1","d":1129},{"t":"Cambio de diafragma en Orbis a botonera","id":"1WaGZrSpoxS_Pa1C8n7Liwv_uhinZTpNu","d":471},{"t":"Desmontar y mantener el panel de control","id":"1gSFf-h1Rd3giDRlsJjYtl14gwg8NOVJi","d":1223},{"t":"Cómo funciona el diafragma y sus fallas","id":"1AeqDUFKHV97kStsUZI1YHAjkx5tUYxYF","d":1778},{"t":"Orbis no enciende: solución paso a paso","id":"1kcGOEhf9AKiohLu2lkSOPeB3lglVPs0k","d":374},{"t":"Fallas comunes en calefón ionizado (Rheem / Saiar)","id":"1pAU9LMKOnndrnlA-b-7evQ5cIYhNYAx8","d":652},{"t":"Limpieza del piloto en Orbis","id":"1AQv_wbUldVPV8-gUuv163rNMr-oqKu9s","d":286},{"t":"Fuga en el panel o quemador: cambio de junta tórica","id":"1sj6IxopgKl0u06NH_wmTFqEXppLAx6uq","d":382}]}]},{"name":"Tiro forzado","mods":[{"n":"Tiro forzado en general","l":[{"t":"Clásic 12 L: el quemador no enciende","id":"1jbTo3WP_CzPzMDRqnfeQyXi7WTj0deMQ","d":949},{"t":"Mantención del Haceb Smart","id":"1hbbWozfxWUX38UH2tTkVtHwFlpcGuBKt","d":1168},{"t":"Revisión del presostato en tiro forzado","id":"1fF3GAyjQs4EBL7aKCe9X5CNx8ELQ7bGg","d":107}]},{"n":"Junkers, Bosch, Mademsa y Haceb","l":[{"t":"Bosch 16 L tiro forzado · Parte 1","id":"1XNPDvqP-VkUOk12oamfTyFYKA4_Y3Pyk","d":722},{"t":"Bosch 16 L tiro forzado · Parte 2","id":"1ro8SzMuDcYGfaNHMDh0wnIKLzcGiChLm","d":901},{"t":"Bosch 6 L tiro forzado · Parte 1","id":"1yp3Il4oXP3D5txLr8gOSlFY0vN8NxtL_","d":480},{"t":"Bosch 6 L tiro forzado · Parte 2","id":"1GEphQTu5X0Ktg8d9_2cWzXUKFzG0eQJa","d":464},{"t":"Bosch 8 L tiro forzado","id":"1CuWesRpMwv7TMbskcL-WcAgKMxcWZP1v","d":1521},{"t":"Bosch Therm 8000","id":"1hdN_3-2sudyclUSP0eyKlAbihQ5k2KFg","d":543},{"t":"Bosch tiro forzado no enciende","id":"1gFvFzWRNLvCrb8LdD6_K5Tu9EhRqGw-V","d":868},{"t":"Capacitación Haceb Coral","id":"1J67q5olDPyM3rLPrL8qYEG-QSdhaFtyO","d":788},{"t":"Código de error E2 y otros","id":"1AR4r_98CJ5-HUWFltgLtHa8xPP5-6pC9","d":613},{"t":"Feria de capacitación 2021: tecnologías nuevas","id":"1pa02UJNJ3N5ACogCmX4ypV962gfFbO2i","d":1992},{"t":"Haceb 12 L tiro forzado: falla de transformador","id":"1VzK--D_phYfyA51z-_5UvvVj20mZ1V1o","d":615},{"t":"Haceb Coral 10 TF: error 13 y cambio de placa","id":"17IXIWWBOUUQEhSj_tusxPHBwF1swt4Oy","d":572},{"t":"Haceb automodulante · Capacitación 1","id":"1Xx4KWCcwrOOR-pPcshxq0fo95BcBuzxR","d":372},{"t":"Haceb automodulante · Capacitación 2","id":"1W0X1HTBnIWHyjgZc8UtD7maZ_SgTmSQx","d":480},{"t":"Haceb automodulante · Capacitación 3","id":"1lcmyxyeDybCxvQlVF-TH8uclhale_kGe","d":704},{"t":"Junkers HydroWind Plus: instalación y mantención","id":"1MdtYEnKZou_R62Tw5eIgoxeGjQZ0kSrH","d":297},{"t":"Junkers tiro forzado estanco 12 L: mantención","id":"1_E8S2Ey_CRLiWliVw2ymMvXQjME3_3zS","d":176},{"t":"Mantención Mademsa / Haceb tiro forzado","id":"1l-032BEC6FXmG_2vem8JFWTzE5f7hb56","d":1168},{"t":"Prueba de funcionamiento Bosch y Haceb","id":"1fIcEd9JSHdcaqA-Y6-1TOgmgJTaRaz-Y","d":612},{"t":"Vanward / Mademsa: errores E1, E3 y otros","id":"1N_zjf6VEkuD5QtrW_mkakeVRC2Xilfk9","d":585}]},{"n":"Rheem y Splendid","l":[{"t":"Formación técnica Splendid","id":"1lnogiPHsa7oHJhkXhwSpWALLa9bIGA7q","d":2374},{"t":"Rheem con botonera","id":"1sVr3t929JRyDf6MFKJuYOn2TOgFNe63n","d":168},{"t":"Rheem tiro forzado 18-21 L","id":"1qAz0nDKkRDHrgiovyAWqU-PgjlEu95Ng","d":3836}]}]},{"name":"Instalación y conversión","mods":[{"n":"Instalación y normativa","l":[{"t":"Cómo elegir el calefont para la casa","id":"10O6rSpbi7mJsyyAy2XR4VjPLxG9hcZLU","d":103},{"t":"Cómo instalar un calefont I En terreno","id":"19w9k23-2lDgV1zzd7t7V_h2sZAsnyNig","d":386},{"t":"Cambiar un calefón de interior a exterior","id":"1yvrzm7vRrbglw0vZfrMpVgZBPJCY-zuB","d":456},{"t":"Elegir calefón según 1, 2 o 3 servicios","id":"1H0AJobk8RjwFagXESdfFF1DVSNd2Jyh4","d":354},{"t":"Normativas e instalaciones de gas · Parte 1","id":"1E6Gv0OBOZWOuYV5Sci5LzAnXO9rO98zO","d":795},{"t":"Normativas e instalaciones de gas · Parte 2","id":"1hCJVZ9HHUlW1j1Ihym5lb67ZAOO6Bihl","d":795},{"t":"Normativa de instalación de gas (2021)","id":"1pygDnwafNG0z5D02NnxxgKMQUlwAviDk","d":1522},{"t":"Tips prácticos para instalar artefactos a gas","id":"19tgsub1UXiRdsdYXbIc9iJSwKcTdgDQu","d":1337},{"t":"Normativa general de gas en calefones (2023)","id":"1is-hiD6EWOk9ZNQM7DGYjNKvAoNPB17O","d":2507},{"t":"Tecnología y productos Junkers Bosch","id":"1h2pLXQb8qHAQrI42FFNd74WwFwp2TUGE","d":2011},{"t":"Tips de instalación de calefón","id":"1glqgHuqN5qW7yhMuBQe4IN-bk1u9Cu_S","d":268}]},{"n":"Conversión de gas","l":[{"t":"Configurar placa para conversión: HydroWind Plus","id":"1OVlvkgN8XruklUA7X5ocgK-H08Jgdd0e","d":90},{"t":"Configurar placa para conversión: HydroPower Plus","id":"13kKfIC-TlBMFndLfp0jvukkIAkdkm0E4","d":61},{"t":"Cómo convertir un calefón de gas natural a gas licuado","id":"1iYhmFozHLS74b4H6XtqvJ7ihmC7M2EyV","d":581},{"t":"Cambio de inyectores (espreas) de gas natural a gas licuado","id":"1qqqxXLLLQGFKHmS5Hdgv-UrqNa3ZxdJ0","d":691}]}]}],"manuals":[{"n":"Casos complementarios (nuevos subidos)","l":[{"t":"Junkers HydroPower Plus","id":"1vGZYweHCoSMwMOORe_j3lGzpdQSNmdFa","d":88},{"t":"Calorex hace chispa y no enciende: electroválvula","id":"1TizUn1ZX9d1VI680CjO579ZJENH8Qe0u","d":873},{"t":"Calentador 5,5 L · Parte 3","id":"1p6exJ6ZbdROFj3n9v-MlkvjzTMAGeRxN","d":1267},{"t":"Calentador 5,5 L · Parte 1","id":"1Bkb02XDf6xx9OxCVKKHDKykmrLhnEDpp","d":863},{"t":"Clásic 16 TF versión nueva · Parte 1","id":"1JSW_c9d1ODPhfhNOv_yNybltpB7rgAG_","d":324},{"t":"Conversión Bosch tiro forzado y regulador de gas","id":"1EEgXn8TswPWjtSGt3bh34ruXxDGhujqO","d":437},{"t":"La membrana del calefón","id":"1Qe6LzU_iYph8bnOFbI9mYzAdFd15_tld","d":433},{"t":"Junkers HydroPower: hidrogenerador y fallas","id":"1Md5cI7bKKltVNllnhciD6Yj2P8tJtMuL","d":734},{"t":"Calefón Naygas","id":"1lfaJCLzGm91TDIKg60yV-KvfZWiNpUAK","d":425},{"t":"Junkers HydroPower no enciende","id":"1qc1ANo3en2xk8xHlSAm5_iV-EQbHZR-V","d":638},{"t":"Panel de calefont electrónico","id":"1OiwUKoyJt3Ao32D7UfiRKrzTQ2GSAtJe","d":250},{"t":"Parámetros de funcionamiento HydroPower Plus","id":"1IQN1LaOH2Rds3ZPji238qEm4wIpULkyu","d":104},{"t":"Error EA en Junkers HydroCompact: rearme","id":"1u-OkvGS2URMxS9x8ivGMgg7BK_-LCNOU","d":39},{"t":"IRMgas: válvula Tonka","id":"1u4p7n388pvxSjea-iI0FylhHALjVIYr5","d":530},{"t":"Válvula Tonka · Video 4","id":"1kwmxec4KZYc3Ta1zAQH5khbeXOabWNiQ","d":323}]},{"n":"PDF y manuales","l":[{"t":"Manual Vitality 713","id":"1Ts6wA9Kg1DnFNvcGJOXQ0llWVlIL1L1o"},{"t":"Mediciones con tester","id":"13kCBFSzDMe8_O-98RhKWvfE3b5UvF7mV"},{"t":"Clase online: calefón ionizado (PDF)","id":"1JVxJdgqCdSbp15ONQ5VryAMpp1nOebIA"}]}]}, FREE="1RDzvR6_E2z2QWxv5h-teFqkd8aEFJIGF";
+const D={"courses":[{"name":"Tiro natural","mods":[{"n":"Curso 1 · Fallas y reparación","l":[{"t":"Fallas y reparación de calefón · Clase 1","id":"1RDzvR6_E2z2QWxv5h-teFqkd8aEFJIGF","d":129},{"t":"Fallas y reparación de calefón · Clase 2","id":"11z2X8tMHCddSkilpOq9qz0NoqnnHFpkX","d":425},{"t":"Fallas y reparación de calefón · Clase 3","id":"1v4t0XAMSrdiLZCnyOPLCQnCFAYjrohUk","d":277},{"t":"Fallas y reparación de calefón · Clase 4","id":"1zXOo0IuS3bcmmoXJbnOEV518-R4D61SP","d":191},{"t":"Fallas y reparación de calefón · Clase 5","id":"1AQbxxAoL1RC0gKALq7qaZimE8k1Ah_mQ","d":368},{"t":"Fallas y reparación de calefón · Clase 6","id":"1KqBjbbQTN44Zz0rvDDezXYigPW8RvAuF","d":439},{"t":"Fallas y reparación de calefón · Clase 7","id":"1fZFdTJ0o2oM_j9l-gW0sJlEA17XMB-m1","d":425},{"t":"Fallas y reparación de calefón · Clase 8","id":"1lag8QhdV6a4hCLkMY6TvrHhgfK_Di_Fh","d":180},{"t":"Fallas y reparación de calefón · Clase 9","id":"1WNXfbN_VcRawl5ALGb9Ujxa2rL1nD70D","d":487},{"t":"Fallas y reparación de calefón · Clase 10","id":"1jGQxK5ufTasvjrLX6W6_MYIibVJB3AIk","d":319},{"t":"Fallas y reparación de calefón · Clase 11","id":"1UVW4c9z79aKJYYtM4AkW5gQs-yjNoBiW","d":475},{"t":"Fallas y reparación de calefón · Clase 12","id":"1RLVInbTNrvm6PGjToauIU9JLtQXjcT55","d":350},{"t":"Corriente continua y corriente alterna","id":"1bD20klnlWtuOCcubrqHEdsEOsbZj91I6","d":199},{"t":"Cómo usar el tester para reparar un calefón","id":"1-oAX4OgcCYDRWyT2H3wtqx3UZSIHW_6X","d":405},{"t":"Reparación de calefón en terreno","id":"1NGmn6zOjBOHfIYRjsBRbj1K_5h34wGjR","d":385},{"t":"Cómo medir corriente continua con multímetro","id":"1rr86EG66uI9mhV6RxIa55OsJr52lH2-8","d":294},{"t":"Cómo saber si un interruptor está malo o un cable cortado","id":"13ws8CW9Ish8bJE0J3v93KCCTxEN3MEAd","d":315},{"t":"No enciende: a veces la pila nueva es el problema","id":"170LY_Vu_MBaWxaw0jDScAP7K7pWIzSoZ","d":227},{"t":"No enciende: una de las causas más comunes","id":"1cdEV6-4bGxENNc-E8MakT3KzEgptDP5B","d":999}]},{"n":"Curso 2 · Clases 1 a 4","l":[{"t":"Clase 1 · El calentador de agua instantáneo","id":"1ZIqnoeyPlXlJa3sTOmA91QEqOq-hCmUT","d":557},{"t":"Clase 2 · Fallas del calentador a gas","id":"158TBTvqzcQRx4wl59BwgBsEJ7bepP5jM","d":563},{"t":"Clase 3 · Agua fría en invierno: causas y solución","id":"1FvN3S3ztVSeTwwrRNiJ3GVXVz5OK8ANI","d":367},{"t":"Clase 4 · El sistema hidráulico y la membrana","id":"1jhTQ9EY_pEqsjUwbtfMCMcHrmWDFCH7j","d":894}]},{"n":"Funcionamiento, mediciones y reparación","l":[{"t":"6 pasos básicos para reparar cualquier calefón","id":"14E9MnGbDxn1j9YDNKv4yHBAlCTZ3VsKi","d":1134},{"t":"Comparación de calentadores de agua Junkers vs Splendid","id":"16CstKYzAXByPhDMZfWRJccbmGGj6D_nZ","d":522},{"t":"Fallo térmico y sonda de ionización","id":"1k9Qe0fySJdkypb-RgjirqRz0iLHSNeHP","d":445},{"t":"Funcionamiento del calefón (Splendid y Junkers)","id":"1US7P4YDr92yH7ijqGpI9VOPPdIy92Hgg","d":888},{"t":"Unboxing: Splendid vs Junkers","id":"1AhVl75kQiFsceRnYteokXHej3KDssa2V","d":1647},{"t":"Capacitación: calefón automodulante","id":"1n2o_iwZo2Plu-n1U0VuzWL3Ah1q2zYgX","d":5176},{"t":"Calibrar perillas del calentador","id":"1Ti5Vre19gWkJt9b80JhwWmOU2RpxWpUH","d":213},{"t":"Reparación Bosch Confort 13BP","id":"1tkgfDd92W-R6qqvo-ymn4mKeT4Xg7Toi","d":685},{"t":"Reparación Cinsa: válvula de gas dañada","id":"1NpMMnhFTkSVbAQHez81Py3y7hNyrU7a4","d":605},{"t":"Cómo funciona un calefón y cómo reparar sus fallas","id":"1Zl7lNsmH4pCAHLiUM6R76k-x8glvaRvf","d":467},{"t":"Encendido paso a paso en calefones multiválvula (Junkers Hydro)","id":"1DlmgizVH_TspYLpiKiXVNHpd2SJ1KRmI","d":106},{"t":"Medición de continuidad en calefones multiválvula","id":"1OZ4l_p9ohYXsprpeYwG8gGdmsK5i1mqL","d":128},{"t":"Medición de resistencia en componentes de calefón multiválvula","id":"136jFGe6D6emeFQ-vH4ZC1TrpAz2vpg4U","d":134},{"t":"Medición de voltaje en calefones multiválvula","id":"1aYF-00euUt6kzylVd_AMngre-cWAFAeV","d":117},{"t":"Reparación de calefón a gas","id":"1xX7L75onj0sxa8g7-eQvxClIKmt1KxZ5","d":293}]},{"n":"Junkers, Bosch y Splendid","l":[{"t":"Falla del calefón: válvula de agua · Parte 1","id":"1ftwrYScviN_T_9mor4otF-6gdZiGv64h","d":422},{"t":"Falla del calefón: válvula de agua · Parte 2","id":"1O5xd4ZLjZCo9yLLrygWDJpg3yHpoiRQO","d":486},{"t":"Válvula de gas Junkers: válvula piloto (roja) y servo (verde)","id":"1GLQm_7vRLnf5c8Mp0MlEDqn_OCYhLmk6","d":434},{"t":"Fallas del calefón Junkers","id":"1vLCpf3N84v4QKQVmb6jsyR9SyTxrA1Vu","d":788},{"t":"Microinterruptor del Junkers MiniMAXX","id":"1mlrFdyE45Ug0GEEXRYb3V3qy5U2hsYt0","d":415},{"t":"Medición de electroválvulas · MiniMAXX","id":"1Fgd11IJdGNkWbPt-vt4-aoHHU8BHb31H","d":100},{"t":"Reparación de Bosch MiniMAXX con válvula dañada","id":"1m6apP2YMRmNe2FBvoH_FEzOT2Q57tDZm","d":828},{"t":"Reparación de calefones Bosch paso a paso","id":"19UARJz6qQpb0DwEnvd6XM0gkcoaV9ncX","d":501},{"t":"Bosch 16 L tiro natural: cambio de la válvula solenoide","id":"1g_d3QrldnUyFl9uXXsiu01zogcBHHnqe","d":1230},{"t":"Códigos de falla · HydroPower Plus","id":"1cII6g77FvCMDZ2G3VmKX8CNpyUfhXzr6","d":134},{"t":"Fallas del calefón Splendid","id":"1o0cVPrz5x6MCXcB0mbic21k4IN28PPRy","d":1119}]},{"n":"Equipos Orbis","l":[{"t":"Orbis 315 PBO: mantención y reparación","id":"10-2D4zeg-aoVuZJ6u7LcDMBgD92Y7t4j","d":826},{"t":"Orbis con botonera: funcionamiento y servicio","id":"1goShOIQWB-3jC8cQzpFwLw-Ebwn8OBHA","d":1197},{"t":"Orbis: no enciende, se apaga, diafragma y cámara de agua","id":"1y2O2ZHaCImkojNoeIlavWJGcTSM7RSKE","d":661},{"t":"Cambio de diafragma con muelle (Volcan / Orbis Ecotermo)","id":"1fAhPrAlBZEr4eC-PpZJ3UJQoU1I7sMX1","d":1129},{"t":"Cambio de diafragma en Orbis a botonera","id":"1WaGZrSpoxS_Pa1C8n7Liwv_uhinZTpNu","d":471},{"t":"Desmontar y mantener el panel de control","id":"1gSFf-h1Rd3giDRlsJjYtl14gwg8NOVJi","d":1223},{"t":"Cómo funciona el diafragma y sus fallas","id":"1AeqDUFKHV97kStsUZI1YHAjkx5tUYxYF","d":1778},{"t":"Orbis no enciende: solución paso a paso","id":"1kcGOEhf9AKiohLu2lkSOPeB3lglVPs0k","d":374},{"t":"Fallas comunes en calefón ionizado (Rheem / Saiar)","id":"1pAU9LMKOnndrnlA-b-7evQ5cIYhNYAx8","d":652},{"t":"Limpieza del piloto en Orbis","id":"1AQv_wbUldVPV8-gUuv163rNMr-oqKu9s","d":286},{"t":"Fuga en el panel o quemador: cambio de junta tórica","id":"1sj6IxopgKl0u06NH_wmTFqEXppLAx6uq","d":382}]}]},{"name":"Tiro forzado","mods":[{"n":"Tiro forzado en general","l":[{"t":"Clásic 12 L: el quemador no enciende","id":"1jbTo3WP_CzPzMDRqnfeQyXi7WTj0deMQ","d":949},{"t":"Mantención del Haceb Smart","id":"1hbbWozfxWUX38UH2tTkVtHwFlpcGuBKt","d":1168},{"t":"Revisión del presostato en tiro forzado","id":"1fF3GAyjQs4EBL7aKCe9X5CNx8ELQ7bGg","d":107}]},{"n":"Junkers, Bosch, Mademsa y Haceb","l":[{"t":"Bosch 16 L tiro forzado · Parte 1","id":"1XNPDvqP-VkUOk12oamfTyFYKA4_Y3Pyk","d":722},{"t":"Bosch 16 L tiro forzado · Parte 2","id":"1ro8SzMuDcYGfaNHMDh0wnIKLzcGiChLm","d":901},{"t":"Bosch 6 L tiro forzado · Parte 1","id":"1yp3Il4oXP3D5txLr8gOSlFY0vN8NxtL_","d":480},{"t":"Bosch 6 L tiro forzado · Parte 2","id":"1GEphQTu5X0Ktg8d9_2cWzXUKFzG0eQJa","d":464},{"t":"Bosch 8 L tiro forzado","id":"1CuWesRpMwv7TMbskcL-WcAgKMxcWZP1v","d":1521},{"t":"Bosch Therm 8000","id":"1hdN_3-2sudyclUSP0eyKlAbihQ5k2KFg","d":543},{"t":"Bosch tiro forzado no enciende","id":"1gFvFzWRNLvCrb8LdD6_K5Tu9EhRqGw-V","d":868},{"t":"Capacitación Haceb Coral","id":"1J67q5olDPyM3rLPrL8qYEG-QSdhaFtyO","d":788},{"t":"Código de error E2 y otros","id":"1AR4r_98CJ5-HUWFltgLtHa8xPP5-6pC9","d":613},{"t":"Feria de capacitación 2021: tecnologías nuevas","id":"1pa02UJNJ3N5ACogCmX4ypV962gfFbO2i","d":1992},{"t":"Haceb 12 L tiro forzado: falla de transformador","id":"1VzK--D_phYfyA51z-_5UvvVj20mZ1V1o","d":615},{"t":"Haceb Coral 10 TF: error 13 y cambio de placa","id":"17IXIWWBOUUQEhSj_tusxPHBwF1swt4Oy","d":572},{"t":"Haceb automodulante · Capacitación 1","id":"1Xx4KWCcwrOOR-pPcshxq0fo95BcBuzxR","d":372},{"t":"Haceb automodulante · Capacitación 2","id":"1W0X1HTBnIWHyjgZc8UtD7maZ_SgTmSQx","d":480},{"t":"Haceb automodulante · Capacitación 3","id":"1lcmyxyeDybCxvQlVF-TH8uclhale_kGe","d":704},{"t":"Junkers HydroWind Plus: instalación y mantención","id":"1MdtYEnKZou_R62Tw5eIgoxeGjQZ0kSrH","d":297},{"t":"Junkers tiro forzado estanco 12 L: mantención","id":"1_E8S2Ey_CRLiWliVw2ymMvXQjME3_3zS","d":176},{"t":"Mantención Mademsa / Haceb tiro forzado","id":"1l-032BEC6FXmG_2vem8JFWTzE5f7hb56","d":1168},{"t":"Prueba de funcionamiento Bosch y Haceb","id":"1fIcEd9JSHdcaqA-Y6-1TOgmgJTaRaz-Y","d":612},{"t":"Vanward / Mademsa: errores E1, E3 y otros","id":"1N_zjf6VEkuD5QtrW_mkakeVRC2Xilfk9","d":585}]},{"n":"Rheem y Splendid","l":[{"t":"Formación técnica Splendid","id":"1lnogiPHsa7oHJhkXhwSpWALLa9bIGA7q","d":2374},{"t":"Rheem con botonera","id":"1sVr3t929JRyDf6MFKJuYOn2TOgFNe63n","d":168},{"t":"Rheem tiro forzado 18-21 L","id":"1qAz0nDKkRDHrgiovyAWqU-PgjlEu95Ng","d":3836}]}]},{"name":"Instalación y conversión","mods":[{"n":"Instalación y normativa","l":[{"t":"Cómo elegir el calefont para la casa","id":"10O6rSpbi7mJsyyAy2XR4VjPLxG9hcZLU","d":103},{"t":"Cómo instalar un calefont I En terreno","id":"19w9k23-2lDgV1zzd7t7V_h2sZAsnyNig","d":386},{"t":"Cambiar un calefón de interior a exterior","id":"1yvrzm7vRrbglw0vZfrMpVgZBPJCY-zuB","d":456},{"t":"Elegir calefón según 1, 2 o 3 servicios","id":"1H0AJobk8RjwFagXESdfFF1DVSNd2Jyh4","d":354},{"t":"Normativas e instalaciones de gas · Parte 1","id":"1E6Gv0OBOZWOuYV5Sci5LzAnXO9rO98zO","d":795},{"t":"Normativas e instalaciones de gas · Parte 2","id":"1hCJVZ9HHUlW1j1Ihym5lb67ZAOO6Bihl","d":795},{"t":"Normativa de instalación de gas (2021)","id":"1pygDnwafNG0z5D02NnxxgKMQUlwAviDk","d":1522},{"t":"Tips prácticos para instalar artefactos a gas","id":"19tgsub1UXiRdsdYXbIc9iJSwKcTdgDQu","d":1337},{"t":"Normativa general de gas en calefones (2023)","id":"1is-hiD6EWOk9ZNQM7DGYjNKvAoNPB17O","d":2507},{"t":"Tecnología y productos Junkers Bosch","id":"1h2pLXQb8qHAQrI42FFNd74WwFwp2TUGE","d":2011},{"t":"Tips de instalación de calefón","id":"1glqgHuqN5qW7yhMuBQe4IN-bk1u9Cu_S","d":268}]},{"n":"Conversión de gas","l":[{"t":"Configurar placa para conversión: HydroWind Plus","id":"1OVlvkgN8XruklUA7X5ocgK-H08Jgdd0e","d":90},{"t":"Configurar placa para conversión: HydroPower Plus","id":"13kKfIC-TlBMFndLfp0jvukkIAkdkm0E4","d":61},{"t":"Cómo convertir un calefón de gas natural a gas licuado","id":"1iYhmFozHLS74b4H6XtqvJ7ihmC7M2EyV","d":581},{"t":"Cambio de inyectores (espreas) de gas natural a gas licuado","id":"1qqqxXLLLQGFKHmS5Hdgv-UrqNa3ZxdJ0","d":691}]}]}],"manuals":[{"n":"Casos complementarios (nuevos subidos)","l":[{"t":"Junkers HydroPower Plus","id":"1vGZYweHCoSMwMOORe_j3lGzpdQSNmdFa","d":88},{"t":"Calorex hace chispa y no enciende: electroválvula","id":"1TizUn1ZX9d1VI680CjO579ZJENH8Qe0u","d":873},{"t":"Calentador 5,5 L · Parte 3","id":"1p6exJ6ZbdROFj3n9v-MlkvjzTMAGeRxN","d":1267},{"t":"Calentador 5,5 L · Parte 1","id":"1Bkb02XDf6xx9OxCVKKHDKykmrLhnEDpp","d":863},{"t":"Clásic 16 TF versión nueva · Parte 1","id":"1JSW_c9d1ODPhfhNOv_yNybltpB7rgAG_","d":324},{"t":"Conversión Bosch tiro forzado y regulador de gas","id":"1EEgXn8TswPWjtSGt3bh34ruXxDGhujqO","d":437},{"t":"La membrana del calefón","id":"1Qe6LzU_iYph8bnOFbI9mYzAdFd15_tld","d":433},{"t":"Junkers HydroPower: hidrogenerador y fallas","id":"1Md5cI7bKKltVNllnhciD6Yj2P8tJtMuL","d":734},{"t":"Calefón Naygas","id":"1lfaJCLzGm91TDIKg60yV-KvfZWiNpUAK","d":425},{"t":"Junkers HydroPower no enciende","id":"1qc1ANo3en2xk8xHlSAm5_iV-EQbHZR-V","d":638},{"t":"Panel de calefont electrónico","id":"1OiwUKoyJt3Ao32D7UfiRKrzTQ2GSAtJe","d":250},{"t":"Parámetros de funcionamiento HydroPower Plus","id":"1IQN1LaOH2Rds3ZPji238qEm4wIpULkyu","d":104},{"t":"Error EA en Junkers HydroCompact: rearme","id":"1u-OkvGS2URMxS9x8ivGMgg7BK_-LCNOU","d":39},{"t":"IRMgas: válvula Tonka","id":"1u4p7n388pvxSjea-iI0FylhHALjVIYr5","d":530},{"t":"Válvula Tonka · Video 4","id":"1kwmxec4KZYc3Ta1zAQH5khbeXOabWNiQ","d":323}]},{"n":"PDF y manuales","l":[{"t":"Manual Vitality 713","id":"1Ts6wA9Kg1DnFNvcGJOXQ0llWVlIL1L1o"},{"t":"Mediciones con tester","id":"13kCBFSzDMe8_O-98RhKWvfE3b5UvF7mV"},{"t":"Clase online: calefón ionizado (PDF)","id":"1JVxJdgqCdSbp15ONQ5VryAMpp1nOebIA"}]}]}, FREE="1LlPN7p4O2yi_NnXa3ssbsN7lqI2F8aw3";
+const OWN={"name": "⭐ Calefón de cero a técnico", "mods": [{"n": "Módulo 0 · Bienvenida", "l": [{"t": "Bienvenida al curso", "id": "1LlPN7p4O2yi_NnXa3ssbsN7lqI2F8aw3", "d": 34}, {"t": "Qué vas a aprender", "id": "1ccvS2ed514Tw8xFmPMP2qnVtSbTqu48B", "d": 37}, {"t": "Cómo aprovechar el curso", "id": "1ReQgiQxgnNR2YUmxXTJO_5s8JdQc4gQj", "d": 45}]}, {"n": "Módulo 1 · Seguridad y normativa", "l": [{"t": "El monóxido de carbono", "id": "1b9yIg_wwANj8bF-4jzAWsp0vKgpMZtr-", "d": 43}, {"t": "Ventilación y tiro", "id": "1N8MetMFKWwgiCCh8IGN4fVpi3bj7PmzN", "d": 58}, {"t": "Fugas de gas", "id": "1IjyuZeTN6D3PUyzeui_NIggNkY0pTOBo", "d": 35}, {"t": "Normativa: dónde se puede instalar", "id": "1QewbVeAUJbNaRzJ5esND-RgpEjbbmjhJ", "d": 79}]}, {"n": "Módulo 2 · Cómo funciona por dentro", "l": [{"t": "Las partes del calefón", "id": "1giynzBWnaTj34qonohcgvDUDE6Dz_zRu", "d": 43}, {"t": "El circuito del agua", "id": "1YT6k-sfCPLwJUFwIyrBqVggghJxE4Wev", "d": 44}, {"t": "El circuito del gas", "id": "1XRQAWGq7mglBNwFYCDAvzCOwTEm1-7Om", "d": 32}, {"t": "El encendido electrónico", "id": "1YkYS1CETMm_fZXNx4E5FZhCuGnt2XHgO", "d": 33}, {"t": "El intercambiador y la salida de gases", "id": "1fokb6filCtTJHbjrtywxCthsXvjtzzuz", "d": 30}, {"t": "La secuencia completa", "id": "19NyD0ZlZ_jzdyNHjqKt7oNhah9jyW657", "d": 33}]}, {"n": "Módulo 3 · Tipos de calefón", "l": [{"t": "Tiro natural", "id": "1NHGehetwU2WbiMyFjQwD8Wgc9TWhHA_w", "d": 41}, {"t": "Tiro forzado", "id": "1MxS1_mORAkLnxBCgfsSGkY4QWs0_j86q", "d": 39}, {"t": "Ionizado o con piloto", "id": "1_5EFqrtjFLa_7cvwP2UAt4pSmSAW2Uov", "d": 37}, {"t": "Termostáticos y convencionales", "id": "1Dw7_yx2-CoWs_2qpngEu17s0su2lTU0o", "d": 29}, {"t": "Cómo leer la placa", "id": "1LwNGI-07IW8ZI-rS5hr8CT8iGUKWCaQy", "d": 50}, {"t": "Las marcas más comunes", "id": "1PDl0S8tB7JPQBNU1gupLsOLULi55Mk_z", "d": 31}]}, {"n": "Módulo 4 · Herramientas y mediciones", "l": [{"t": "El kit básico", "id": "1z5MFWwQMd46hpGT3yrGPsp-w3a9IOL76", "d": 39}]}]}; D.courses.forEach(c=>{c.name="Extra · "+c.name}); D.courses.unshift(OWN);
 const SECS=[...D.courses.map(c=>({name:c.name,mods:c.mods,doc:false})),{name:'Más material',mods:D.manuals,doc:true}];
-const CERTS=[{key:'calefon',course:'Curso de reparación y mantención de calefones',cis:[0,1,2]}];
+const CERTS=[{key:'calefon',course:'Curso de reparación y mantención de calefones',cis:[1,2,3]}];
 const $=id=>document.getElementById(id);
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -1240,7 +1381,7 @@ const flat=s=>SECS[s].mods.flatMap((m,mi)=>m.l.map((l,li)=>({m:mi,l:li,id:l.id})
 const courseIds=ci=>D.courses[ci].mods.flatMap(m=>m.l.map(l=>l.id));
 const fd=x=>x?Math.floor(x/60)+':'+String(x%60).padStart(2,'0'):''; const fh=x=>{const h=Math.floor(x/3600),m=Math.round(x%3600/60);return h?h+' h '+m+' min':m+' min'}; const sumD=L=>L.reduce((a,l)=>a+(l.d||0),0);
 const pct=ids=>ids.length?Math.round(100*ids.filter(i=>seen.has(i)).length/ids.length):0;
-const FREES=["1RDzvR6_E2z2QWxv5h-teFqkd8aEFJIGF", "14E9MnGbDxn1j9YDNKv4yHBAlCTZ3VsKi", "1fF3GAyjQs4EBL7aKCe9X5CNx8ELQ7bGg"]; const can=id=>active||FREES.includes(id);
+const FREES=["1LlPN7p4O2yi_NnXa3ssbsN7lqI2F8aw3", "1giynzBWnaTj34qonohcgvDUDE6Dz_zRu", "1YT6k-sfCPLwJUFwIyrBqVggghJxE4Wev"]; const can=id=>active||FREES.includes(id);
 const GOALS={"Curso 1 · Fallas y reparación": "Diagnosticar las fallas más comunes del calefón y repararlas paso a paso, midiendo con el tester.", "Curso 2 · Clases 1 a 4": "Entender cómo funciona un calentador instantáneo, su sistema hidráulico y la membrana.", "Funcionamiento, mediciones y reparación": "Aplicar un método de reparación, medir componentes y comparar equipos Junkers y Splendid.", "Junkers, Bosch y Splendid": "Reparar fallas reales de equipos Junkers, Bosch y Splendid: válvula de agua, válvula de gas, microinterruptor y electroválvulas.", "Equipos Orbis": "Mantener y reparar equipos Orbis: diafragma, cámara de agua, botonera y encendido.", "Tiro forzado en general": "Entender qué cambia en un calefón de tiro forzado y revisar el presostato.", "Junkers, Bosch, Mademsa y Haceb": "Trabajar con equipos reales de tiro forzado de Junkers, Bosch, Mademsa y Haceb.", "Rheem y Splendid": "Conocer los equipos de tiro forzado de Rheem y Splendid.", "Instalación y normativa": "Elegir el calefón correcto e instalarlo según la normativa, también de interior a exterior.", "Conversión de gas": "Convertir un calefón de gas natural a gas licuado: cambio de inyectores y configuración de la placa."};
 const leadOk=()=>{try{return !!localStorage.getItem('ac_lead')}catch(e){return false}};
 function save(){ if(!progRef) return; clearTimeout(saveT); saveT=setTimeout(()=>setDoc(progRef,{seen:[...seen],updatedAt:serverTimestamp()},{merge:true}).catch(e=>console.warn(e)),800); }
@@ -1256,7 +1397,7 @@ function list(){ const S=SECS[cur.s], nq=norm(q);
 }
 function player(){ const S=SECS[cur.s], m=S.mods[cur.m], l=m.l[cur.l];
   $('avPlayer').className='av-player'+(S.doc&&can(l.id)?' doc':'');
-  if(can(l.id)){ const S0=SECS[cur.s]; $('avPlayer').innerHTML=`<button type="button" class="av-cover" style="${l.id===FREE?'background-image:linear-gradient(#0006,#000a),url(assets/cover-calefon.jpg)':''}"><span class="pl">▶</span><b>${esc(l.t)}</b><small>${S0.doc?'Abrir documento':(l.d?fd(l.d)+' min · ':'')+(S0.doc?'':'Reproducir')}</small></button>`; $('avPlayer').querySelector('.av-cover').onclick=()=>{ $('avPlayer').innerHTML=`<iframe src="https://drive.google.com/file/d/${l.id}/preview" allow="autoplay; fullscreen" allowfullscreen title="${esc(l.t)}"></iframe>`; }; }
+  if(can(l.id)){ const S0=SECS[cur.s]; $('avPlayer').innerHTML=`<button type="button" class="av-cover" style="${l.id===FREE?'background-image:linear-gradient(#0006,#000a),url(assets/cover-intro.jpg)':''}"><span class="pl">▶</span><b>${esc(l.t)}</b><small>${S0.doc?'Abrir documento':(l.d?fd(l.d)+' min · ':'')+(S0.doc?'':'Reproducir')}</small></button>`; $('avPlayer').querySelector('.av-cover').onclick=()=>{ $('avPlayer').innerHTML=`<iframe src="https://drive.google.com/file/d/${l.id}/preview" allow="autoplay; fullscreen" allowfullscreen title="${esc(l.t)}"></iframe>`; }; }
   else $('avPlayer').innerHTML=`<div class="av-lock"><div><div class="ic">🔒</div><h4>Lección para alumnos</h4><p>${user?'Tu cuenta aún no está activa. Completa tu compra y la activamos.':'Compra el acceso o ingresa con tu cuenta para verla.'}</p>
     <div class="row"><a class="av-mini pri" href="#precio">Comprar $29.990</a>${user?`<a class="av-mini" href="${MP_LINK}" target="_blank" rel="noopener">Pagar con Mercado Pago</a>`:'<a class="av-mini" href="cuenta/?next=/%23temario">Ya compré: ingresar</a>'}</div></div></div>`;
   $('avMeta').textContent=S.doc?`Material · ${m.n}`:`${S.name} · ${m.n} · Lección ${cur.l+1}${l.d?' · '+fd(l.d)+' min':''}`;
@@ -1285,7 +1426,7 @@ function side(){ const ids=flat(cur.s).map(x=>x.id);
     $('avCertRows').querySelectorAll('button[data-c]').forEach(b=>b.onclick=()=>cert(b.dataset.c,b)); }
 }
 function render(loadPlayer=true){ tabs(); list(); if(loadPlayer) player(); side(); }
-window.aulaGoCat=cat=>{ const s=cat==='FORZADO'?1:cat==='INSTALACION'?2:cat==='MATERIAL'?3:0; cur={s,m:0,l:0}; q=''; $('q').value=''; render(true); };
+window.aulaGoCat=cat=>{ const s=cat==='FORZADO'?2:cat==='INSTALACION'?3:cat==='MATERIAL'?4:cat==='NATURAL'?1:0; cur={s,m:0,l:0}; q=''; $('q').value=''; render(true); };
 $('q').addEventListener('input',e=>{ q=e.target.value.trim(); list(); });
 $('avPrev').onclick=()=>{ const f=flat(cur.s),i=f.findIndex(x=>x.m===cur.m&&x.l===cur.l),n=f[i-1]; if(n){cur={s:cur.s,m:n.m,l:n.l};render(true);} };
 $('avNext').onclick=()=>{ const l=SECS[cur.s].mods[cur.m].l[cur.l]; seen.add(l.id); save(); const f=flat(cur.s),i=f.findIndex(x=>x.m===cur.m&&x.l===cur.l),n=f[i+1]; if(n) cur={s:cur.s,m:n.m,l:n.l}; render(true); };
@@ -1329,28 +1470,45 @@ if(onAuthStateChanged) onAuthStateChanged(auth, async u=>{
   account(); render(true);
 });
 </script>
-<script>
-// Al terminar el lanzamiento la web pasa sola al precio normal
-(()=>{ const END=new Date('2026-11-30T23:59:59-03:00').getTime(); if(Date.now()<END) return;
-  const H=document.documentElement; H.classList.add('cd-ended');
-  const WA_BUY='https://wa.me/56993992990?text='+encodeURIComponent('Hola, quiero comprar el acceso a Aprende Calefón');
-  document.querySelectorAll('.topbar').forEach(e=>e.innerHTML='🔥 Aprende Calefón · <b>pago único, acceso permanente</b>');
-  document.querySelectorAll('.discount,.price-deadline,.offer-deadline,.next-price,.cd,.offer-old,.price s,.mbar-cd').forEach(e=>e.style.display='none');
-  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT); let n; while(n=w.nextNode()){ let v=n.nodeValue; if(v.includes('$29.990')) v=v.replaceAll('$29.990','$59.990').replace(' hasta el 30 de noviembre',''); if(v.includes('$49.990')) v=v.replaceAll('$49.990','$119.990'); if(v.includes('PRECIO DE LANZAMIENTO')) v=v.replace('PRECIO DE LANZAMIENTO','ACCESO COMPLETO'); if(v!==n.nodeValue) n.nodeValue=v; }
-  document.querySelectorAll('a[href*="curso=pack"]').forEach(a=>{a.href='https://wa.me/56993992990?text='+encodeURIComponent('Hola, quiero el Pack Aprende Caldera + Aprende Calefón');a.target='_blank';});
-  document.querySelectorAll('a[href*="%2429.990"]').forEach(a=>{a.href=a.href.replace('%2429.990','%2459.990');});
-})();
-</script>
+
 <script>
 (()=>{ const bar=document.querySelector('.mbar'), card=document.getElementById('comprar'); if(!bar||!card) return;
   new IntersectionObserver(e=>bar.classList.toggle('show',!e[0].isIntersecting && e[0].boundingClientRect.top<0),{threshold:0}).observe(card); })();
 </script>
 <script>
 // Eventos del pixel
-trk("ViewContent",{content_name:"Aprende Calefón",content_ids:["calefon"],content_type:"product",value:29990,currency:"CLP"});
+trk("ViewContent",{content_name:"Aprende Calefón: Calefón de cero a técnico",content_ids:["calefon"],content_type:"product",value:29990,currency:"CLP"});
 document.addEventListener("click",function(e){var a=e.target.closest("a,button"); if(!a) return;
   if(a.matches("[data-free-go],.hv-cover,.av-cover")) trk("Lead",{content_name:"Clase gratis"});
   else if((a.getAttribute("href")||"").indexOf("wa.me")>-1) trk("Contact");});
+</script>
+
+<!-- LP-SOCIAL -->
+<div id="lpToast" role="status" aria-live="polite"><span class="ic">✓</span><div id="lpTT"></div><button type="button" aria-label="Cerrar" id="lpX">×</button></div>
+<script type="module">
+import { db } from "./js/firebase.js";
+import { doc, getDoc, collection, query, where, limit, getDocs } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+const MIN=30;
+const hace=ms=>{const m=Math.round((Date.now()-ms)/60000);if(m<60)return 'hace '+Math.max(1,m)+' min';const h=Math.round(m/60);if(h<24)return 'hace '+h+(h===1?' hora':' horas');const d=Math.round(h/24);return 'hace '+d+(d===1?' día':' días');};
+const PROD={calefon:'el curso completo',packcf:'el curso completo',forzado:'el curso completo'};
+try{
+  const s=await getDoc(doc(db,'public','calefon'));
+  const d=s.exists()?s.data():{};
+  if((d.alumnos||0)>=MIN){const c=document.getElementById('lpCount');c.textContent='🎓 Ya son '+d.alumnos+' técnicos inscritos';c.hidden=false;}
+  const R=(d.recientes||[]).filter(x=>x&&x.n&&x.t&&Date.now()-x.t<14*864e5);
+  if(R.length){const T=document.getElementById('lpToast'),X=document.getElementById('lpX');let i=0,stop=false;
+    X.onclick=()=>{stop=true;T.classList.remove('on');};
+    const show=()=>{if(stop||i>=Math.min(R.length,4))return;const x=R[i++];
+      document.getElementById('lpTT').innerHTML='<b></b> se inscribió en '+(PROD[x.c]||'Aprende Calefón')+'<small>'+hace(x.t)+'</small>';
+      document.querySelector('#lpTT b').textContent=x.n;T.classList.add('on');setTimeout(()=>T.classList.remove('on'),6000);setTimeout(show,26000);};
+    setTimeout(show,9000);}
+}catch(e){console.warn('Resumen de compras no disponible',e);}
+try{
+  const q=await getDocs(query(collection(db,'resenas'),where('aprobada','==',true),limit(60)));
+  const R=q.docs.map(x=>x.data()).filter(r=>r.sitio==='calefon');
+  if(R.length){const p=R.reduce((a,r)=>a+(+r.stars||0),0)/R.length,e=document.getElementById('lpStars');
+    e.innerHTML='<i>'+'★'.repeat(Math.round(p))+'☆'.repeat(5-Math.round(p))+'</i> '+p.toFixed(1).replace('.',',')+' · '+R.length+(R.length===1?' reseña':' reseñas');e.hidden=false;}
+}catch(e){}
 </script>
 </body>
 </html>
