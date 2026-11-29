@@ -419,6 +419,12 @@ onAuthStateChanged(auth, async u=>{
 <script type="module">
 import { auth, db, onAuthStateChanged, doc, getDoc } from "../js/firebase.js";
 import { collection, getDocs, limit, query } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+import { app } from "../js/firebase.js";
+import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-functions.js";
+let rkCall=null; try{ rkCall=httpsCallable(getFunctions(app,'us-central1'),'rankUpdate'); }catch(e){}
+let lastSent=-1, rkT=null;
+function sync(){ const n=(window.__seen||new Set()).size; if(!rkCall||!U||n===lastSent) return; lastSent=n; clearTimeout(rkT);
+  rkT=setTimeout(()=>rkCall({site:SITE}).then(r=>{ if(r&&r.data){ rk={...(rk||{}),pts:r.data.pts||0,seen:r.data.seen||0,nivel:r.data.nivel}; perfil(); } }).catch(e=>console.warn('ranking',e)),2500); }
 const SITE='calefon', PTS=15, OWNF='calefon', OTHERF='access';
 const NIV=[[0,'Aprendiz'],[100,'Ayudante'],[300,'Técnico en formación'],[600,'Técnico'],[1000,'Técnico avanzado'],[1500,'Especialista'],[2100,'Experto']];
 const ASK=[10,30,50,75];
@@ -500,14 +506,14 @@ async function ranking(){
   d.querySelectorAll('.gmTabs button').forEach(b=>b.onclick=()=>draw(b.dataset.k)); draw('wk');
 }
 let t=null;
-document.addEventListener('aula:render',()=>{ clearTimeout(t); t=setTimeout(()=>{ if(!U) return; perfil(); continuar(); },60); });
+document.addEventListener('aula:render',()=>{ clearTimeout(t); t=setTimeout(()=>{ if(!U) return; perfil(); continuar(); if(ready) sync(); },60); });
 onAuthStateChanged(auth, async u=>{
   if(!u) return; U=u;
   try{ const p=await getDoc(doc(db,'users',u.uid)); prof=p.exists()?p.data():null; }catch(e){ prof=null; }
   if(!prof||!prof[OWNF]) return;
   try{ const r=await getDoc(doc(db,'resenas',u.uid)); hasRev=r.exists(); }catch(e){ hasRev=true; }
   try{ const r=await getDoc(doc(db,'ranking_'+SITE,u.uid)); rk=r.exists()?r.data():null; }catch(e){ rk=null; }
-  ready=true; perfil(); continuar();
+  ready=true; perfil(); continuar(); sync();
 });
 </script>
 <!-- /AULA-GAMIF -->
