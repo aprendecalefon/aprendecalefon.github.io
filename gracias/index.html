@@ -44,7 +44,7 @@ const qs = new URLSearchParams(location.search);
 const curso = P[qs.get("curso")] ? qs.get("curso") : "calefon";
 const prod = P[curso];
 const pago = qs.get("payment_id") || qs.get("collection_id") || "";
-const precio = Date.now() <= Date.parse("2026-11-30T23:59:59-03:00") ? prod.l : (prod.n || prod.l);
+const precio = Date.now() <= Date.parse("2026-12-05T23:59:59-03:00") ? prod.l : (prod.n || prod.l);
 $("waL").href = "https://wa.me/56993992990?text=" + encodeURIComponent("Hola, acabo de pagar " + prod.t + (pago ? " (pago N° " + pago + ")" : "") + " y aún no se activa mi acceso.");
 // Registrar la compra en el pixel una sola vez (mismo ID que usa el servidor, para no contarla doble)
 const st = qs.get("status") || qs.get("collection_status");
