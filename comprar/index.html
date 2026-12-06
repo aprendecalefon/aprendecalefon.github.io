@@ -36,7 +36,7 @@ const $ = id => document.getElementById(id);
 const qs = new URLSearchParams(location.search);
 const curso = P[qs.get("curso")] ? qs.get("curso") : "calefon";
 const prod = P[curso];
-const lanz = Date.now() <= Date.parse("2026-12-05T23:59:59-03:00");
+const lanz = true; // oferta permanente: siempre precio de oferta
 const precio = lanz ? prod.l : prod.n;
 const fmt = n => "$" + n.toLocaleString("es-CL");
 const wa = "https://wa.me/56993992990?text=" + encodeURIComponent("Hola, quiero comprar " + prod.t);
