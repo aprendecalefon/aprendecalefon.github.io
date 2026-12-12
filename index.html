@@ -1392,12 +1392,12 @@ import { collection, query, where, limit, onSnapshot } from "https://www.gstatic
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 try{
   onSnapshot(query(collection(db,'resenas'),where('aprobada','==',true),limit(60)),s=>{
-    const R=s.docs.map(d=>d.data()).filter(r=>r.sitio==='calefon').sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+    const R=s.docs.map(d=>d.data()).filter(r=>r.sitio==='calefon'||r.sitio==='caldera').sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
     const G=document.getElementById('rvGrid'),S=document.getElementById('rvSum');
     if(!R.length){S.textContent='';G.innerHTML='<div class="rvEmpty">Aún no hay comentarios. Cuando los alumnos dejen su opinión desde el aula, aparecerán aquí automáticamente.</div>';return;}
     const prom=R.reduce((a,r)=>a+(+r.stars||0),0)/R.length;
     S.textContent=`${prom.toFixed(1).replace('.',',')} de 5 estrellas · ${R.length} ${R.length===1?'reseña':'reseñas'} de alumnos con cuenta en el aula.`;
-    G.innerHTML=R.slice(0,12).map(r=>`<div class="rvCard"><div class="st">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div><p>${esc(r.text)}</p><div class="who"><span class="rvAv">${esc((r.name||'?')[0].toUpperCase())}</span><span>${esc(r.name)}<br><span class="ok">Alumno verificado</span></span></div></div>`).join('');
+    G.innerHTML=R.slice(0,12).map(r=>`<div class="rvCard"><div class="st">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</div><p>${esc(r.text)}</p><div class="who"><span class="rvAv">${esc((r.name||'?')[0].toUpperCase())}</span><span>${esc(r.name)}<br><span class="ok">Alumno verificado · ${r.sitio==='caldera'?'Aprende Caldera':'Aprende Calefón'}</span></span></div></div>`).join('');
   },e=>console.warn('Reseñas no disponibles',e));
 }catch(e){ console.warn('Reseñas no disponibles', e); }
 </script>
@@ -1629,7 +1629,7 @@ try{
 }catch(e){console.warn('Resumen de compras no disponible',e);}
 try{
   const q=await getDocs(query(collection(db,'resenas'),where('aprobada','==',true),limit(60)));
-  const R=q.docs.map(x=>x.data()).filter(r=>r.sitio==='calefon');
+  const R=q.docs.map(x=>x.data()).filter(r=>r.sitio==='calefon'||r.sitio==='caldera');
   if(R.length){const p=R.reduce((a,r)=>a+(+r.stars||0),0)/R.length,e=document.getElementById('lpStars');
     e.innerHTML='<i>'+'★'.repeat(Math.round(p))+'☆'.repeat(5-Math.round(p))+'</i> '+p.toFixed(1).replace('.',',')+' · '+R.length+(R.length===1?' reseña':' reseñas');e.hidden=false;}
 }catch(e){}
