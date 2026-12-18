@@ -1281,12 +1281,7 @@ section{background:transparent}
   <div class="mkG"><span>🛡️</span><span><b>Garantía de 7 días:</b> si el curso no te sirve, te devolvemos tu dinero.</span></div>
 </div></section>
 
-<!-- CALEFON-CROSS --><section class="xcS"><div class="mkW"><div class="xcC">
-<img src="assets/pack-calderas.jpg" alt="Pack Calderas: tradicional + condensación" loading="lazy">
-<div class="xcT"><small>¿TAMBIÉN TRABAJAS CON CALDERAS?</small><h3>Conoce Aprende Caldera</h3>
-<p>Dos cursos que se complementan: <b>caldera mural tradicional</b> y <b>caldera de condensación</b>. Componentes, mediciones, fallas y mantención con equipos reales, más de 50 manuales y la misma comunidad de técnicos.</p>
-<div class="xcB"><a class="xcBtn" href="https://aprendecaldera.github.io/#cursos">Ver Aprende Caldera</a><a class="xcL" href="https://aprendecaldera.github.io/#temario">Ver clases de muestra →</a></div></div>
-</div></div></section>
+
 <style>
 .xcS{padding:56px 0}
 .xcC{display:grid;grid-template-columns:minmax(0,260px) 1fr;gap:28px;align-items:center;background:#0E1116;color:#F5F6F4;border-radius:20px;padding:22px;border:1px solid #2A313B}
@@ -1317,18 +1312,6 @@ section{background:transparent}
     <span class="eyebrow">Para llegar más lejos</span>
     <h2>Más opciones <em>para tu oficio</em></h2>
     <div class="extras">
-      <article class="xcard best"><span class="tag">AHORRA</span><h3>Pack Calefón + Caldera</h3>
-        <p>Los dos cursos con una sola cuenta: calefones y calderas murales, con sus certificados y la comunidad.</p>
-        <ul><li>Aprende Calefón: 144 videos + material extra</li><li>Aprende Caldera: 86 videos + 59 manuales</li><li>Comunidad de +200 técnicos</li></ul>
-        <div class="xprice launch-only">$64.990<s>$69.980</s><small>Ahorras $4.990</small></div>
-        <div class="xprice after-launch" style="font-size:22px">Precio especial por WhatsApp</div>
-        <div class="xbtns"><a class="btn btn-buy" href="comprar/?curso=pack">Quiero el pack →</a><a class="xlink" href="https://aprendecaldera.github.io/" target="_blank" rel="noopener">Ver Aprende Caldera ↗</a></div></article>
-      <article class="xcard"><span class="tag" style="background:#ff4d3d;color:#1a0b00">OTRO CURSO</span><h3>Solo Aprende Caldera</h3>
-        <p>¿También trabajas con calderas? Puedes llevar ese curso por separado: caldera mural tradicional y de condensación.</p>
-        <ul><li>86 videos en 2 cursos</li><li>+50 manuales de Baxi, Ariston, Peisa, Immergas y más</li><li>Su propio certificado de finalización</li></ul>
-        <div class="xprice launch-only">$39.990<s>$119.990</s><small>Precio oferta</small></div>
-        <div class="xprice after-launch">$119.990</div>
-        <div class="xbtns"><a class="btn btn-ghost" href="https://aprendecaldera.github.io/" target="_blank" rel="noopener">Ver el curso ↗</a><a class="xlink" href="comprar/?curso=caldera">Comprar con Mercado Pago →</a></div></article>
       <article class="xcard"><span class="tag" style="background:var(--card);color:var(--orange2);border:1px solid var(--line)">1 A 1</span><h3>Asesoría por videollamada</h3>
         <p>Revisamos tu caso, tu equipo o cómo partir en el rubro, directo conmigo. Ideal si quieres ir más rápido.</p>
         <ul><li>Videollamada por WhatsApp o Meet</li><li>Casos de fallas, herramientas o cómo cobrar</li><li>Puedes sumarla a tu compra</li></ul>
@@ -1411,7 +1394,7 @@ import { collection, query, where, limit, onSnapshot } from "https://www.gstatic
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 try{
   onSnapshot(query(collection(db,'resenas'),where('aprobada','==',true),limit(60)),s=>{
-    const R=s.docs.map(d=>d.data()).filter(r=>r.sitio==='calefon'||r.sitio==='caldera').sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+    const R=s.docs.map(d=>d.data()).filter(r=>r.sitio==='calefon').sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
     const G=document.getElementById('rvGrid'),S=document.getElementById('rvSum');
     if(!R.length){S.textContent='';G.innerHTML='<div class="rvEmpty">Aún no hay comentarios. Cuando los alumnos dejen su opinión desde el aula, aparecerán aquí automáticamente.</div>';return;}
     const prom=R.reduce((a,r)=>a+(+r.stars||0),0)/R.length;
@@ -1650,7 +1633,7 @@ try{
   const tot=(d.alumnos||0)+PREV, ult=(d.recientes||[]).filter(x=>x&&x.t&&Date.now()-x.t<90*864e5).sort((p,q)=>q.t-p.t)[0];
   if(window.lpCupos)window.lpCupos(tot);if(tot>=MIN){const c=document.getElementById('lpCount');c.textContent='🎓 Ya son '+tot+' alumnos'+(ult?' · última inscripción '+hace(ult.t):'');c.hidden=false;}
   const seen=new Set();
-  const R=[...(a.recientes||[]),...(b.recientes||[])].filter(x=>x&&x.n&&x.t&&Date.now()-x.t<14*864e5).sort((p,q)=>q.t-p.t)
+  const R=[...(a.recientes||[])].filter(x=>x&&(x.c==='calefon'||x.c==='forzado')).filter(x=>x&&x.n&&x.t&&Date.now()-x.t<14*864e5).sort((p,q)=>q.t-p.t)
     .filter(x=>{const k=x.n+'|'+Math.round(x.t/36e5);if(seen.has(k))return false;seen.add(k);return true;});
   if(R.length){const T=document.getElementById('lpToast'),X=document.getElementById('lpX');let i=0,stop=false;
     X.onclick=()=>{stop=true;T.classList.remove('on');};
@@ -1661,7 +1644,7 @@ try{
 }catch(e){console.warn('Resumen de compras no disponible',e);}
 try{
   const q=await getDocs(query(collection(db,'resenas'),where('aprobada','==',true),limit(60)));
-  const R=q.docs.map(x=>x.data()).filter(r=>r.sitio==='calefon'||r.sitio==='caldera');
+  const R=q.docs.map(x=>x.data()).filter(r=>r.sitio==='calefon');
   if(R.length){const p=R.reduce((a,r)=>a+(+r.stars||0),0)/R.length,e=document.getElementById('lpStars');
     e.innerHTML='<i>'+'★'.repeat(Math.round(p))+'☆'.repeat(5-Math.round(p))+'</i> '+p.toFixed(1).replace('.',',')+' · '+R.length+(R.length===1?' reseña':' reseñas');e.hidden=false;}
 }catch(e){}
