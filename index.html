@@ -81,6 +81,26 @@ dialog{border:0;border-radius:18px;padding:28px;width:min(490px,94%);color:var(-
 .pricebox #timer{font-size:14px;color:var(--copper);margin-top:10px;font-variant-numeric:tabular-nums}
 #tvOwn{margin-top:16px}.pricebox #buy{white-space:normal;text-align:center}.actions a.btn.line:hover{color:var(--navy)}
 @media(max-width:450px){.actions .btn{white-space:normal;line-height:1.28}.summary{font-size:15px}.pre{letter-spacing:.07em}}
+/* Opciones de compra y avisos de inscripciones recientes. */
+.pricebox #buy{margin:19px 0 7px}
+.pricebox .method-note{font-size:14px;line-height:1.5;color:var(--sub);margin:0 auto 16px;max-width:35ch}
+.pricebox .manual-pay{border-top:1px solid var(--border);padding-top:16px;margin-top:10px}
+.pricebox .manual-pay b{display:block;font-size:16px}
+.pricebox .manual-pay .method-note{margin:5px auto 12px}
+.pricebox .wire-link,.pricebox .wire-link:hover{display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;color:#09583f;background:#effaf5;border:1px solid #94cbb7;border-radius:12px;padding:12px 10px;min-height:48px;font-weight:800;font-size:15px;line-height:1.4}
+.pricebox .wire-link:hover{background:#d8f5e8}
+.pricebox .alt{margin:12px 0 16px}
+#lpToast{position:fixed;z-index:38;left:18px;bottom:calc(18px + env(safe-area-inset-bottom));width:min(363px,calc(100% - 36px));display:flex;gap:11px;align-items:center;padding:14px 44px 14px 14px;background:white;border:1px solid var(--border);color:var(--fg);box-shadow:0 8px 32px #08152626;border-radius:16px;line-height:1.4;font-size:14px;animation:purchase-in .25s ease-out}
+#lpToast[hidden],body:has(dialog[open],.links.open) #lpToast{display:none}
+#lpToast .tick{width:34px;height:34px;display:grid;place-items:center;flex:none;border-radius:50%;background:#def7e9;color:#096342}
+#lpToast .tick svg{width:19px;height:19px;stroke-width:2.6}
+#lpToast .purchase-copy{overflow-wrap:anywhere}
+#lpToast small{display:block;color:var(--sub);font-size:13px;margin-top:2px}
+#lpToast button{position:absolute;right:1px;top:1px;width:44px;height:44px;border-radius:12px;color:var(--sub);font-size:23px;line-height:1}
+#lpToast button:hover{color:var(--fg);background:var(--fog)}
+@media(max-width:760px){#lpToast{left:12px;bottom:auto;top:calc(80px + env(safe-area-inset-top));width:calc(100% - 24px);max-width:368px}}
+@keyframes purchase-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#lpToast{animation:none}}
 </style></head>
 <body id="inicio">
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -114,7 +134,7 @@ dialog{border:0;border-radius:18px;padding:28px;width:min(490px,94%);color:var(-
 <section class="tint" id="opiniones"><div class="wrap">
 <div class="between reviewhead"><div><div class="pre">Reseñas del aula</div><h2>Lo que dicen los alumnos</h2></div><div hidden class="flex rating"><b class="bigscore" id="reviewTotal"></b><div><span class="stars" role="img">★★★★★<b style="width:0%">★★★★★</b></span><small id="reviewSub"></small></div></div></div>
 <div class="reviewgrid" id="reviewgrid" aria-live="polite"><p class="faint">Cargando opiniones…</p></div><p class="hint faint">¿Ya eres alumno? <a href="aula/" target="_blank" rel="noopener" class="detailsbtn">Deja tu opinión en el aula</a></p>
-<div class="wahead" id="opiniones-wsp"><h3>Mensajes de WhatsApp</h3><p class="sub">Así recibían el material los primeros alumnos, cuando entregábamos los cursos por Drive. Toca una captura para ampliarla.</p></div>
+<div class="wahead" id="opiniones-wsp"><h3>Mensajes de WhatsApp</h3><p class="sub">Así recibieron las clases por Google Drive algunos de nuestros primeros alumnos. Toca una captura para ampliarla.</p></div>
 <div class="gallery"><button class="wacard" onclick="zoom(0)"><span class="frame"><img style="object-position:50% 48%" alt="Clase de uso del multitester" src="assets/alumnos/alumno1.webp"><svg aria-hidden="true"><use href="#zoom"/></svg></span><span class="descr">“Se ve super… Muchas gracias!!!”<small>Clase de uso del multitester</small></span></button><button class="wacard" onclick="zoom(1)"><span class="frame"><img style="object-position:50% 65%" alt="Acceso desde el celular" src="assets/alumnos/alumno2.webp"><svg aria-hidden="true"><use href="#zoom"/></svg></span><span class="descr">Acceso desde el celular<small>Carpetas del curso en Drive</small></span></button><button class="wacard" onclick="zoom(2)"><span class="frame"><img style="object-position:50% 62%" alt="Biblioteca completa en Drive" src="assets/alumnos/alumno3.webp"><svg aria-hidden="true"><use href="#zoom"/></svg></span><span class="descr">“Ese es”<small>Biblioteca completa en Drive</small></span></button></div></div></section>
 <section class="dark" id="precio"><div class="wrap offer"><div><div class="pre">Acceso permanente</div><h2>Un solo pago por todo el curso.</h2><ul>
 <li><svg aria-hidden="true"><use href="#check"/></svg> 144 videos de instalación, conversión, tiro natural y tiro forzado.</li>
@@ -123,9 +143,17 @@ dialog{border:0;border-radius:18px;padding:28px;width:min(490px,94%);color:var(-
 <li><svg aria-hidden="true"><use href="#check"/></svg> Comunidad de más de 200 técnicos.</li>
 <li><svg aria-hidden="true"><use href="#check"/></svg> Certificado verificable al completar el curso.</li></ul></div>
 <div class="pricebox" id="comprar"><b>Aprende Calefón</b><div><span class="money">$29.990</span> CLP</div><div class="sub">Pago único · Sin mensualidades</div><p id="timer" hidden>La oferta termina en <b id="timeLeft"></b></p>
-<a class="btn" id="buy" href="comprar/?curso=calefon">Inscribirme con Mercado Pago</a><div class="alt"><a href="https://wa.me/56993992990?text=Hola%2C%20quiero%20comprar%20Aprende%20Calef%C3%B3n%20por%20transferencia" target="_blank" rel="noopener">Pagar por transferencia</a><a href="https://wa.me/56993992990?text=Hola%2C%20estoy%20fuera%20de%20Chile%20y%20quiero%20comprar%20Aprende%20Calef%C3%B3n" target="_blank" rel="noopener">¿Estás fuera de Chile?</a></div><div class="flex faint"><svg aria-hidden="true"><use href="#shield"/></svg> Garantía de 7 días</div></div></div></section>
+<a class="btn" id="buy" href="comprar/?curso=calefon">Inscribirme con Mercado Pago</a>
+<p class="method-note">Usa tu cuenta de Google para entrar al aula, guardar tu avance y obtener el certificado.</p>
+<div class="manual-pay">
+  <b>¿Prefieres pagar por transferencia?</b>
+  <p class="method-note">Coordina con Seba por WhatsApp. También puedes recibir las clases por Google Drive sin registrarte en el aula.</p>
+  <a class="wire-link" id="wire" href="https://wa.me/56993992990?text=Hola%20Seba%2C%20quiero%20pagar%20por%20transferencia%20la%20capacitaci%C3%B3n%20de%20calefones%20de%20%2429.990.%20%C2%BFMe%20env%C3%ADas%20los%20datos%20y%20las%20opciones%20de%20acceso%3F" target="_blank" rel="noopener">Coordinar transferencia por WhatsApp</a>
+</div>
+<div class="alt"><a href="https://wa.me/56993992990?text=Hola%2C%20estoy%20fuera%20de%20Chile%20y%20quiero%20comprar%20Aprende%20Calef%C3%B3n" target="_blank" rel="noopener">¿Estás fuera de Chile?</a></div><div class="flex faint"><svg aria-hidden="true"><use href="#shield"/></svg> Garantía de 7 días</div></div></div></section>
 <section class="wrap twocol" id="preguntas"><div><div class="pre">Antes de inscribirte</div><h2>Preguntas frecuentes</h2><div class="by" id="guia"><b>Sebastián Lagos</b><p class="faint">Instalador de gas autorizado SEC Clase 3<br><a href="https://gasfiterialagos.github.io/" target="_blank" rel="noopener">Gasfitería Lagos</a> · Gran Concepción</p></div></div><div class="faq">
-<details><summary>¿Sirve si nunca he trabajado con calefones?</summary><p>Sí. Elige «Parto desde cero» y comienza con las partes del calefón y el circuito del agua. Después compara la explicación animada con los casos en terreno.</p></details><details><summary>¿Qué incluye el curso de tiro forzado?</summary><p>Ya puedes estudiar 33 videos de tiro forzado, con equipos Bosch, Junkers, Haceb, Mademsa, Rheem y Splendid. El módulo animado de tiro forzado está en desarrollo.</p></details><details><summary>¿Dónde veo las clases y cuánto dura el acceso?</summary><p>Las clases son online y el acceso es permanente. Puedes usar celular, tablet o computador con internet. Para acceder al material de pago, usa tu cuenta de Google.</p></details><details><summary>¿Qué acredita el certificado?</summary><p>El certificado verificable acredita que completaste la formación. No reemplaza la licencia SEC.</p></details><details><summary>¿Cómo puedo pagar y qué garantía tengo?</summary><p>Puedes pagar con Mercado Pago o coordinar una transferencia por WhatsApp. Si el curso no te sirve, puedes solicitar la devolución dentro de los primeros 7 días.</p></details></div></section></main>
+<details><summary>¿Sirve si nunca he trabajado con calefones?</summary><p>Sí. Elige «Parto desde cero» y comienza con las partes del calefón y el circuito del agua. Después compara la explicación animada con los casos en terreno.</p></details><details><summary>¿Qué incluye el curso de tiro forzado?</summary><p>Ya puedes estudiar 33 videos de tiro forzado, con equipos Bosch, Junkers, Haceb, Mademsa, Rheem y Splendid. El módulo animado de tiro forzado está en desarrollo.</p></details><details><summary>¿Dónde veo las clases y cuánto dura el acceso?</summary><p>Las clases son online y el acceso es permanente. Puedes usar celular, tablet o computador con internet. Para acceder al material de pago, usa tu cuenta de Google.</p></details><details><summary>¿Qué acredita el certificado?</summary><p>El certificado verificable acredita que completaste la formación. No reemplaza la licencia SEC.</p></details><details><summary>¿Puedo comprar sin crear una cuenta en el aula?</summary><p>Sí. Elige la transferencia por WhatsApp y pide la entrega por Google Drive. Cuando confirmemos el pago, te pediremos tu Gmail para compartir las clases. Si quieres guardar tu avance u obtener el certificado, necesitas una cuenta en el aula.</p></details>
+<details><summary>¿Cómo puedo pagar y qué garantía tengo?</summary><p>Puedes pagar con Mercado Pago o coordinar una transferencia por WhatsApp. Si el curso no te sirve, puedes solicitar la devolución dentro de los primeros 7 días.</p></details></div></section></main>
 <footer><div class="wrap between"><a href="#inicio">Aprende Calefón</a><a class="navfoot" href="https://wa.me/56993992990?text=Hola%2C%20tengo%20una%20duda%20sobre%20Aprende%20Calef%C3%B3n" target="_blank" rel="noopener">¿Dudas? Escríbenos por WhatsApp</a><a href="aula/">Mi aula</a><a href="#muestras">Volver a los videos</a></div></footer>
 <dialog id="movie" aria-labelledby="filmTitle"><div class="between"><div id="filmTitle"></div><button class="x" aria-label="Cerrar video" onclick="$('movie').close()"><svg aria-hidden="true"><use href="#x"/></svg></button></div><video controls playsinline preload="none" id="player"></video><button class="watchMore" id="moreFilm">Ver clases gratis →</button><div class="selector"><button onclick="film(0)">Haceb 12 L</button><button onclick="film(1)">Bosch 8 L</button><button onclick="film(2)">Animación</button></div></dialog>
 <dialog id="photo" aria-label="Captura de WhatsApp"><div class="between"><b id="pt"></b><button class="x" aria-label="Cerrar captura" onclick="$('photo').close()"><svg aria-hidden="true"><use href="#x"/></svg></button></div><figure><img id="pic" alt=""></figure></dialog>
@@ -546,5 +574,78 @@ function renderV2Reviews(list) {
     onSnapshot(approved,snap=>renderV2Reviews(snap.docs.map(doc=>doc.data())),()=>renderV2Reviews(null));
   }catch(err){renderV2Reviews(null)}
 })();
+</script>
+<aside id="lpToast" hidden aria-label="Compras recientes">
+  <span class="tick"><svg aria-hidden="true"><use href="#check"/></svg></span>
+  <div class="purchase-copy" role="status" aria-live="polite" aria-atomic="true">
+    <b id="lpName"></b> compró <span id="lpProduct"></span>
+    <small id="lpAgo"></small>
+  </div>
+  <button type="button" id="lpX" aria-label="Cerrar avisos de compras recientes">×</button>
+</aside>
+<script type="module">
+import { db, doc, getDoc } from "./js/firebase.js";
+const toast = document.getElementById('lpToast');
+const close = document.getElementById('lpX');
+const hiddenKey = 'calefon:avisos-cerrados';
+const day = 86400000;
+const products = new Map([['calefon','Aprende Calefón'],['forzado','Tiro forzado']]);
+function elapsed(ms) {
+  const m = Math.floor(ms / 60000);
+  if (m < 1) return 'Hace menos de un minuto';
+  if (m < 60) return 'Hace ' + m + (m === 1 ? ' minuto' : ' minutos');
+  const h = Math.floor(m / 60);
+  if (h < 24) return 'Hace ' + h + (h === 1 ? ' hora' : ' horas');
+  const d = Math.floor(h / 24);
+  return 'Hace ' + d + (d === 1 ? ' día' : ' días');
+}
+function shortName(name) {
+  const first = typeof name === 'string' ? name.trim().split(/\s+/)[0] : '';
+  return /^[\p{L}][\p{L}'’-]{1,22}$/u.test(first) && !name.includes('@') ? first : 'Alguien';
+}
+function blocked() {
+  if (document.hidden || document.querySelector('dialog[open],.links.open,input:focus,textarea:focus')) return true;
+  const price = document.getElementById('comprar').getBoundingClientRect();
+  return price.top < innerHeight && price.bottom > 0;
+}
+async function recentSales() {
+  try { if (sessionStorage.getItem(hiddenKey)) return; } catch {}
+  const snap = await getDoc(doc(db,'public','calefon'));
+  const list = snap.data()?.recientes;
+  if (!Array.isArray(list)) return;
+  const now = Date.now(), seen = new Set();
+  const sales = list.filter(x => x && products.has(x.c) && typeof x.n === 'string' && x.n.trim())
+    .map(x => ({name: shortName(x.n), product: products.get(x.c), at: Number(x.t?.toMillis?.() ?? x.t)}))
+    .filter(x => Number.isFinite(x.at) && x.at <= now && now - x.at < 14*day)
+    .sort((a,b) => b.at - a.at)
+    .filter(x => {const k = x.name.toLowerCase() + '|' + x.product; if (seen.has(k)) return false; seen.add(k); return true;})
+    .slice(0,4);
+  if (!sales.length) return;
+  let timer, off, stopped = false;
+  function hide() { toast.hidden = true; clearTimeout(off); }
+  function dismiss() {
+    stopped = true; clearTimeout(timer); hide();
+    try { sessionStorage.setItem(hiddenKey, '1'); } catch {}
+  }
+  close.addEventListener('click', dismiss);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) hide(); });
+  window.addEventListener('scroll', () => { if (!toast.hidden && blocked()) hide(); }, {passive:true});
+  function show() {
+    if (stopped || !sales.length) return;
+    if (blocked() || toast.matches(':focus-within')) { timer = setTimeout(show, 5000); return; }
+    const sale = sales.shift(), age = Date.now() - sale.at;
+    if (age >= 0 && age < 14*day) {
+      document.getElementById('lpName').textContent = sale.name;
+      document.getElementById('lpProduct').textContent = sale.product;
+      document.getElementById('lpAgo').textContent = elapsed(age);
+      toast.hidden = false;
+      off = setTimeout(() => { if (!toast.matches(':focus-within')) hide(); }, 6000);
+    }
+    if (sales.length) timer = setTimeout(show, 26000);
+  }
+  close.addEventListener('blur', () => { if (!toast.hidden) off = setTimeout(hide, 2000); });
+  timer = setTimeout(show, 9000);
+}
+recentSales().catch(() => { toast.hidden = true; });
 </script>
 </body></html>
