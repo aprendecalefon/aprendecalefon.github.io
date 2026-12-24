@@ -105,7 +105,7 @@ dialog{border:0;border-radius:18px;padding:28px;width:min(490px,94%);color:var(-
 <body id="inicio">
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
 <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 3Q5 1 7 2L22 11Q23.4 12 22 13L7 22Q5 23 5 21Z"/></symbol><symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5V20Q8 18 12 21Q16 18 22 20V5Q16 3 12 6V21"/></symbol><symbol id="shield" viewBox="0 0 24 24"><path d="M12 2L21 6V12Q20 19 12 22Q4 19 3 12V6Z M8 12L11 15L16 9"/></symbol><symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></symbol><symbol id="check" viewBox="0 0 24 24"><path d="M4 12L10 18L21 6"/></symbol><symbol id="x" viewBox="0 0 24 24"><path d="M5 5L19 19M5 19L19 5"/></symbol><symbol id="more" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol><symbol id="tool" viewBox="0 0 24 24"><path d="M21 5L17 9L14 6L18 2C13 1 9 5 10 10L3 17A2.8 2.8 0 0 0 7 21L14 14C19 15 23 10 21 5Z"/></symbol><symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol><symbol id="zoom" viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M3 15V21H9M15 21H21V15"/></symbol><symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v.1M12 11v5"/></symbol><symbol id="video" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="M16 10L22 6V18L16 14Z"/></symbol><symbol id="view" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21H16M12 17V21M10 7L14 10L10 13Z"/></symbol></svg>
-<header class="dark"><nav class="topnav wrap"><a class="logo" href="#inicio"><img src="assets/aprende-calefon-mark.svg" alt="">Aprende Calefón</a><div class="links" id="links"><a href="#seleccion">Clases gratis</a><a href="#temario">Temario</a><a href="#opiniones">Opiniones</a><a href="#preguntas">Preguntas</a><a href="aula/" class="mob login" target="_blank" rel="noopener">Mi aula</a></div><div class="tools"><a class="flex" target="_blank" rel="noopener" href="aula/"><svg aria-hidden="true"><use href="#book"/></svg> Mi aula</a><a href="#precio" class="btn sm">Inscribirme · $29.990</a><button id="menu" class="mob" aria-expanded="false" aria-label="Menú" aria-controls="links"><svg aria-hidden="true"><use href="#more"/></svg></button></div></nav></header>
+<header class="dark"><nav class="topnav wrap"><a class="logo" href="#inicio"><img src="assets/aprende-calefon-mark.svg" alt="">Aprende Calefón</a><div class="links" id="links"><a href="#seleccion">Clases gratis</a><a href="#temario">Temario</a><a href="#opiniones">Opiniones</a><a href="#preguntas">Preguntas</a><a href="aula/" class="mob login" target="_blank" rel="noopener">Mi aula</a></div><div class="tools"><a class="flex" target="_blank" rel="noopener" href="aula/"><svg aria-hidden="true"><use href="#book"/></svg> Mi aula</a><a href="#comprar" class="btn sm">Inscribirme · $29.990</a><button id="menu" class="mob" aria-expanded="false" aria-label="Menú" aria-controls="links"><svg aria-hidden="true"><use href="#more"/></svg></button></div></nav></header>
 <main>
 <div class="dark" id="muestras"><div class="scene">
 <div class="backdrop" style="background:var(--sensor) 51% center/cover"></div>
@@ -383,7 +383,7 @@ function player(){ const S=SECS[cur.s], m=S.mods[cur.m], l=m.l[cur.l];
     }
   }
   else $('avPlayer').innerHTML=`<div class="av-lock"><div><div class="ic">🔒</div><h4>Lección para alumnos</h4><p>${user?'Tu cuenta aún no está activa. Completa tu compra y la activamos.':'Compra el acceso o ingresa con tu cuenta para verla.'}</p>
-    <div class="row"><a class="av-mini pri" href="#precio">Comprar $29.990</a>${user?`<a class="av-mini" href="${MP_LINK}" target="_blank" rel="noopener">Pagar con Mercado Pago</a>`:'<a class="av-mini" href="cuenta/?next=/aula/">Ya compré: ingresar</a>'}</div></div></div>`;
+    <div class="row"><a class="av-mini pri" href="#comprar">Comprar $29.990</a>${user?`<a class="av-mini" href="${MP_LINK}" target="_blank" rel="noopener">Pagar con Mercado Pago</a>`:'<a class="av-mini" href="cuenta/?next=/aula/">Ya compré: ingresar</a>'}</div></div></div>`;
   $('avMeta').textContent=S.doc?`Material · ${m.n}`:`${S.name} · ${m.n} · Lección ${cur.l+1}${l.d?' · '+fd(l.d)+' min':''}`;
   $('avTitle').textContent=l.t;
 
@@ -444,7 +444,7 @@ function stopVideo(){
 }
 root.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>dialog.close());
 root.addEventListener('click',e=>{
-  if(e.target.closest('a[href="#precio"]')) dialog.close();
+  if(e.target.closest('a[href="#precio"],a[href="#comprar"]')) dialog.close();
 });
 dialog.addEventListener('close',()=>{ if(!dialog.open) stopVideo(); });
 let started=false;
