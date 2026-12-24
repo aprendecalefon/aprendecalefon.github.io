@@ -1,5 +1,68 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="es"><head><meta charset="utf-8">
+<meta name="referrer" content="strict-origin">
+<script>const vincularConsultaAcademia = (function prepararConsulta(win = window, ahora = Date.now, esperaMs = 1200) {
+  const omitir = async () => false;
+  const valido = token => typeof token === "string" && /^[A-Za-z0-9_-]{43}$/.test(token);
+  try {
+    const url = new URL(win.location.href);
+    const academia = url.origin === "https://aprendecalefon.github.io" ? "calefon"
+      : url.origin === "https://aprendecaldera.github.io" ? "caldera" : null;
+    if (!academia) return omitir;
+    const clave = "ac_ref:" + academia;
+    const refs = url.searchParams.getAll("ac_ref");
+    if (refs.length) {
+      // Evitar volver a codificar otros parámetros del enlace original.
+      const otros = url.search.slice(1).split("&").filter(p =>
+        !new URLSearchParams("&" + p).has("ac_ref"));
+      url.search = otros.length ? "?" + otros.join("&") : "";
+      try { win.history.replaceState(win.history.state, "", url.href); } catch {}
+    }
+    const store = win.sessionStorage;
+    if (refs.length) {
+      store.removeItem(clave);
+      if (refs.length !== 1 || !valido(refs[0])) return omitir;
+      store.setItem(clave, JSON.stringify({token: refs[0], inicio: ahora()}));
+    }
+    const leer = () => {
+      const original = store.getItem(clave);
+      if (!original) return null;
+      let info;
+      try { info = JSON.parse(original); } catch {}
+      const edad = ahora() - info?.inicio;
+      if (!valido(info?.token) || !Number.isSafeInteger(info.inicio) ||
+          edad < 0 || edad >= 86400000) {
+        store.removeItem(clave);
+        return null;
+      }
+      return {original, token:info.token};
+    };
+    if (!leer()) return omitir;
+    return async function vincular(invocar) {
+      let reloj;
+      try {
+        const actual = leer();
+        if (!actual) return false;
+        const limite = new Promise(resolve => {
+          reloj = setTimeout(() => resolve(null), esperaMs);
+        });
+        const respuesta = await Promise.race([
+          invocar({academia, token: actual.token}), limite
+        ]);
+        if (respuesta?.data?.ok !== true) return false;
+        if (store.getItem(clave) === actual.original) store.removeItem(clave);
+        return true;
+      } catch {
+        return false;
+      } finally {
+        clearTimeout(reloj);
+      }
+    };
+  } catch {
+    return omitir;
+  }
+})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Comprar · Aprende Calefón</title><meta name="robots" content="noindex">
 <link rel="icon" type="image/svg+xml" href="../assets/aprende-calefon-mark.svg">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -29,7 +92,8 @@ small{display:block;color:var(--mut);margin-top:14px;font-size:13px}[hidden]{dis
   <small>🔒 Pago seguro con Mercado Pago · Tu curso se activa automáticamente al pagar</small>
 </div>
 <script type="module">
-import { auth, onAuthStateChanged, ensureProfile, crearPago } from "../js/firebase.js";
+import { app as academiaApp, auth, onAuthStateChanged, ensureProfile, crearPago } from "../js/firebase.js";
+import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-functions.js";
 const P = {"calefon": {"t": "Aprende Calefón: Calefón de cero a técnico", "l": 29990, "n": 29990, "c": ["calefon"]}, "packcf": {"t": "Pack Calefón: curso base + especialización tiro forzado", "l": 49990, "n": 49990, "c": ["calefon", "forzado"]}, "forzado": {"t": "Especialización tiro forzado", "l": 29990, "n": 29990, "c": ["forzado"]}, "caldera": {"t": "Aprende Caldera", "l": 39990, "n": 119990, "c": ["access"]}, "pack": {"t": "Pack Aprende Caldera + Aprende Calefón", "l": 64990, "n": null, "c": ["access", "calefon"]}, "prueba": {"t": "Prueba de pago", "l": 1000, "n": 1000, "c": ["prueba"]}};
 const SITIO = "calefon";
 const $ = id => document.getElementById(id);
@@ -50,6 +114,12 @@ else onAuthStateChanged(auth, async u => {
   if (!u) { location.href = "../cuenta/?modo=registro&next=" + encodeURIComponent("/comprar/?curso=" + curso); return; }
   try {
     const perfil = await ensureProfile(u);
+    if (typeof vincularConsultaAcademia === "function") {
+      try {
+        await vincularConsultaAcademia(data => httpsCallable(
+          getFunctions(academiaApp, "us-central1"), "vincularConsulta", {timeout: 1200})(data));
+      } catch {}
+    }
     if (prod.c.every(c => perfil[c])) { $("sp").hidden = true; $("pr").hidden = true; $("t").textContent = "¡Ya tienes este curso!"; $("d").textContent = "Tu acceso está activo."; $("ya").hidden = false; return; }
     $("t").textContent = prod.t; $("d").textContent = "Te llevamos a Mercado Pago para pagar.";
     trk("InitiateCheckout", { value: precio, currency: "CLP", content_name: prod.t, content_ids: [curso] });
