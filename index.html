@@ -5,22 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="assets/aprende-calefon-mark.svg">
 <title>Aprende Calefón | Curso de reparación y mantención de calefones</title>
-<meta name="description" content="Aprende a diagnosticar y reparar calefones con equipos reales. Prueba 12 clases gratis, 7 en terreno y 5 animadas. Incluye certificado y comunidad técnica.">
+<meta name="description" content="Aprende a diagnosticar y reparar calefones con equipos reales. Prueba 3 clases gratis, una animada y dos en terreno. Incluye certificado y comunidad técnica.">
 <!-- Vista previa para compartir en WhatsApp / redes -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CL">
 <meta property="og:site_name" content="Aprende Calefón">
 <meta property="og:url" content="https://aprendecalefon.github.io/">
-<meta property="og:title" content="Aprende Calefón | Prueba 12 clases gratis">
-<meta property="og:description" content="Aprende a diagnosticar y reparar calefones con 7 clases en terreno y 5 animadas. Desde cero o para técnicos.">
+<meta property="og:title" content="Aprende Calefón | Prueba 3 clases gratis">
+<meta property="og:description" content="Aprende a diagnosticar y reparar calefones. Conoce sus partes, descubre la función del presostato y sigue un caso real con un Bosch de 6 litros.">
 <meta property="og:image" content="https://aprendecalefon.github.io/assets/terreno-bosch.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="720">
 <meta property="og:image:alt" content="Medición con téster en un calefón Bosch durante una clase en terreno">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Aprende Calefón | Prueba 12 clases gratis">
-<meta name="twitter:description" content="Aprende a diagnosticar y reparar calefones con 7 clases en terreno y 5 animadas. Desde cero o para técnicos.">
+<meta name="twitter:title" content="Aprende Calefón | Prueba 3 clases gratis">
+<meta name="twitter:description" content="Aprende a diagnosticar y reparar calefones. Conoce sus partes, descubre la función del presostato y sigue un caso real con un Bosch de 6 litros.">
 <meta name="twitter:image" content="https://aprendecalefon.github.io/assets/terreno-bosch.jpg">
 <meta name="twitter:image:alt" content="Medición con téster en un calefón Bosch durante una clase en terreno">
 <link rel="canonical" href="https://aprendecalefon.github.io/">
@@ -81,6 +81,15 @@ dialog{border:0;border-radius:18px;padding:28px;width:min(490px,94%);color:var(-
 .pricebox #timer{font-size:14px;color:var(--copper);margin-top:10px;font-variant-numeric:tabular-nums}
 #tvOwn{margin-top:16px}.pricebox #buy{white-space:normal;text-align:center}.actions a.btn.line:hover{color:var(--navy)}
 @media(max-width:450px){.actions .btn{white-space:normal;line-height:1.28}.summary{font-size:15px}.pre{letter-spacing:.07em}}
+#lessons{max-height:none;overflow:visible;padding:0}
+.syllabus .summary{flex-wrap:wrap;gap:6px}
+.syllabus .btn{margin-top:18px}
+.syllabus .extra-lessons{margin-top:8px}
+.extra-lessons summary{font-size:14px;color:var(--copper);min-height:46px;padding:3px 5px}
+.extra-lessons summary:hover{color:var(--navy)}
+.extra-lessons .lessons{padding:3px 5px;scrollbar-gutter:stable}
+.extra-lessons[open] .more-label,.extra-lessons:not([open]) .less-label{display:none}
+@media(max-width:760px){#seleccion .module{display:flex;flex-direction:column}#seleccion .syllabus{order:-1}.syllabus .btn{margin-top:12px}.extra-lessons .lessons{max-height:none;overflow:visible}}
 /* Opciones de compra y avisos de inscripciones recientes. */
 .pricebox #buy{margin:19px 0 7px}
 .pricebox .method-note{font-size:14px;line-height:1.5;color:var(--sub);margin:0 auto 16px;max-width:35ch}
@@ -105,14 +114,14 @@ dialog{border:0;border-radius:18px;padding:28px;width:min(490px,94%);color:var(-
 <body id="inicio">
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
 <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 3Q5 1 7 2L22 11Q23.4 12 22 13L7 22Q5 23 5 21Z"/></symbol><symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5V20Q8 18 12 21Q16 18 22 20V5Q16 3 12 6V21"/></symbol><symbol id="shield" viewBox="0 0 24 24"><path d="M12 2L21 6V12Q20 19 12 22Q4 19 3 12V6Z M8 12L11 15L16 9"/></symbol><symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></symbol><symbol id="check" viewBox="0 0 24 24"><path d="M4 12L10 18L21 6"/></symbol><symbol id="x" viewBox="0 0 24 24"><path d="M5 5L19 19M5 19L19 5"/></symbol><symbol id="more" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol><symbol id="tool" viewBox="0 0 24 24"><path d="M21 5L17 9L14 6L18 2C13 1 9 5 10 10L3 17A2.8 2.8 0 0 0 7 21L14 14C19 15 23 10 21 5Z"/></symbol><symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol><symbol id="zoom" viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M3 15V21H9M15 21H21V15"/></symbol><symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v.1M12 11v5"/></symbol><symbol id="video" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="M16 10L22 6V18L16 14Z"/></symbol><symbol id="view" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21H16M12 17V21M10 7L14 10L10 13Z"/></symbol></svg>
-<header class="dark"><nav class="topnav wrap"><a class="logo" href="#inicio"><img src="assets/aprende-calefon-mark.svg" alt="">Aprende Calefón</a><div class="links" id="links"><a href="#seleccion">Clases gratis</a><a href="#temario">Temario</a><a href="#opiniones">Opiniones</a><a href="#preguntas">Preguntas</a><a href="aula/" class="mob login" target="_blank" rel="noopener">Mi aula</a></div><div class="tools"><a class="flex" target="_blank" rel="noopener" href="aula/"><svg aria-hidden="true"><use href="#book"/></svg> Mi aula</a><a href="#comprar" class="btn sm">Inscribirme · $29.990</a><button id="menu" class="mob" aria-expanded="false" aria-label="Menú" aria-controls="links"><svg aria-hidden="true"><use href="#more"/></svg></button></div></nav></header>
+<header class="dark"><nav class="topnav wrap"><a class="logo" href="#inicio"><img src="assets/aprende-calefon-mark.svg" alt="">Aprende Calefón</a><div class="links" id="links"><a href="#seleccion">3 clases gratis</a><a href="#temario">Temario</a><a href="#opiniones">Opiniones</a><a href="#preguntas">Preguntas</a><a href="aula/" class="mob login" target="_blank" rel="noopener">Mi aula</a></div><div class="tools"><a class="flex" target="_blank" rel="noopener" href="aula/"><svg aria-hidden="true"><use href="#book"/></svg> Mi aula</a><a href="#comprar" class="btn sm">Inscribirme · $29.990</a><button id="menu" class="mob" aria-expanded="false" aria-label="Menú" aria-controls="links"><svg aria-hidden="true"><use href="#more"/></svg></button></div></nav></header>
 <main>
 <div class="dark" id="muestras"><div class="scene">
 <div class="backdrop" style="background:var(--sensor) 51% center/cover"></div>
 <div class="hero wrap"><div><div class="pre">Curso online · 144 videos en la biblioteca</div>
 <h1><span>Aprende a reparar</span> <span>calefones con</span> <span><em>equipos reales.</em></span></h1>
 <p class="lead">Mira qué revisa y qué mide un técnico en terreno. Con las animaciones, entiende qué ocurre dentro del calefón cuando una pieza falla.</p>
-<div class="flex actions"><button class="btn" onclick="film(0)"><svg aria-hidden="true"><use href="#play"/></svg> Ver muestra gratis</button><a class="btn line" href="#seleccion">Ver 12 clases gratis</a></div>
+<div class="flex actions"><a class="btn" href="#comprar">Inscribirme · $29.990</a><a class="btn line" href="#seleccion"><svg aria-hidden="true"><use href="#play"/></svg> Ver 3 clases gratis</a></div>
 <div class="proof"><a hidden class="flex" href="#opiniones"><span class="stars" aria-hidden="true">★★★★★<b style="width:0%">★★★★★</b></span><span id="heroRating"></span></a><i hidden class="sep"></i><span class="flex"><svg aria-hidden="true"><use href="#shield"/></svg> Garantía de 7 días</span></div>
 </div>
 <button class="watch" onclick="film(0)" aria-label="Reproducir muestra de Haceb de 12 litros"><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span><span class="film"><span>Clase en terreno · 0:38</span><b>Haceb 12 L · Falla del transformador</b></span></button>
@@ -123,9 +132,20 @@ dialog{border:0;border-radius:18px;padding:28px;width:min(490px,94%);color:var(-
 <button class="thumb" onclick="film(2)"><span class="shot"><img alt="" src="assets/logica-poster.jpg"><time>0:33</time></span><span><strong>Secuencia de encendido</strong><small>Animación · Vista interior</small></span></button></div></div>
 <div class="brandline"><div class="brands wrap"><span>Marcas que verás<br>en las clases</span><div class="brandicons"><img alt="Junkers" src="assets/brand-assets/junkers.png"><b>BOSCH</b><img alt="Splendid" src="assets/brand-assets/splendid.png"><img alt="Orbis" src="assets/brand-assets/orbis.png"><img alt="Rheem" src="assets/brand-assets/rheem.svg"><img alt="Mademsa" src="assets/brand-assets/mademsa.png"></div></div></div>
 <section id="seleccion" class="tint"><div class="wrap">
-<div class="title"><div class="pre">12 clases gratis</div><div class="between"><div><h2>¿Por dónde quieres empezar?</h2><p class="sub">Elige tu nivel y te mostramos por qué clase empezar. Toca un título para ver la clase completa.</p></div>
+<div class="title"><div class="pre">3 clases gratis</div><div class="between"><div><h2>¿Por dónde quieres empezar?</h2><p class="sub">Elige tu nivel y toca una de las tres clases para verla completa.</p></div>
 <div class="selector" aria-label="Nivel de experiencia"><button id="basic" onclick="route(false)"><svg aria-hidden="true"><use href="#book"/></svg> Parto desde cero</button><button id="pro" onclick="route(true)"><svg aria-hidden="true"><use href="#tool"/></svg> Ya soy técnico</button></div></div></div>
-<div class="module"><div class="dark route" id="route"></div><div class="syllabus"><div class="between summary"><span>Clases seleccionadas</span><span class="tag">7 en terreno · 5 animadas</span></div><div class="lessons" id="lessons"></div></div></div>
+<div class="module">
+  <div class="dark route" id="route"></div>
+  <div class="syllabus">
+    <div class="between summary"><span>Clases destacadas</span><span class="tag">1 animada · 2 en terreno</span></div>
+    <div class="lessons" id="lessons"></div>
+    <a class="btn" href="#comprar">Inscribirme · $29.990</a>
+    <details class="extra-lessons">
+      <summary><span class="more-label">Ver más clases gratis</span><span class="less-label">Ocultar clases adicionales</span></summary>
+      <div class="lessons" id="extraLessons"></div>
+    </details>
+  </div>
+</div>
 <p class="hint faint"><svg aria-hidden="true"><use href="#info"/></svg> Si el video no carga, selecciona «Abrir en Drive» en el aula.</p></div></section>
 <section id="temario"><div class="wrap twocol"><div><div class="pre">Biblioteca técnica</div><h2>Busca por falla, marca o componente.</h2><p class="sub">¿Te llegó un equipo que no enciende? Busca el modelo y encuentra las clases relacionadas desde tu celular.</p>
 <div class="nums"><div><b>144</b>videos</div><div><b>+22 h</b>de contenido</div><div><b>33</b>de tiro forzado</div></div>
@@ -152,7 +172,7 @@ dialog{border:0;border-radius:18px;padding:28px;width:min(490px,94%);color:var(-
 </div>
 <div class="alt"><a href="https://wa.me/56993992990?text=Hola%2C%20estoy%20fuera%20de%20Chile%20y%20quiero%20comprar%20Aprende%20Calef%C3%B3n" target="_blank" rel="noopener">¿Estás fuera de Chile?</a></div><div class="flex faint"><svg aria-hidden="true"><use href="#shield"/></svg> Garantía de 7 días</div></div></div></section>
 <section class="wrap twocol" id="preguntas"><div><div class="pre">Antes de inscribirte</div><h2>Preguntas frecuentes</h2><div class="by" id="guia"><b>Sebastián Lagos</b><p class="faint">Instalador de gas autorizado SEC Clase 3<br><a href="https://gasfiterialagos.github.io/" target="_blank" rel="noopener">Gasfitería Lagos</a> · Gran Concepción</p></div></div><div class="faq">
-<details><summary>¿Sirve si nunca he trabajado con calefones?</summary><p>Sí. Elige «Parto desde cero» y comienza con las partes del calefón y el circuito del agua. Después compara la explicación animada con los casos en terreno.</p></details><details><summary>¿Qué incluye el curso de tiro forzado?</summary><p>Ya puedes estudiar 33 videos de tiro forzado, con equipos Bosch, Junkers, Haceb, Mademsa, Rheem y Splendid. El módulo animado de tiro forzado está en desarrollo.</p></details><details><summary>¿Dónde veo las clases y cuánto dura el acceso?</summary><p>Las clases son online y el acceso es permanente. Puedes usar celular, tablet o computador con internet. Para acceder al material de pago, usa tu cuenta de Google.</p></details><details><summary>¿Qué acredita el certificado?</summary><p>El certificado verificable acredita que completaste la formación. No reemplaza la licencia SEC.</p></details><details><summary>¿Puedo comprar sin crear una cuenta en el aula?</summary><p>Sí. Elige la transferencia por WhatsApp y pide la entrega por Google Drive. Cuando confirmemos el pago, te pediremos tu Gmail para compartir las clases. Si quieres guardar tu avance u obtener el certificado, necesitas una cuenta en el aula.</p></details>
+<details><summary>¿Sirve si nunca he trabajado con calefones?</summary><p>Sí. Elige «Parto desde cero» y empieza con «Las partes del calefón». Después puedes ver para qué sirve el presostato y seguir un caso en terreno con un Bosch de 6 litros.</p></details><details><summary>¿Qué incluye el curso de tiro forzado?</summary><p>Ya puedes estudiar 33 videos de tiro forzado, con equipos Bosch, Junkers, Haceb, Mademsa, Rheem y Splendid. El módulo animado de tiro forzado está en desarrollo.</p></details><details><summary>¿Dónde veo las clases y cuánto dura el acceso?</summary><p>Las clases son online y el acceso es permanente. Puedes usar celular, tablet o computador con internet. Para acceder al material de pago, usa tu cuenta de Google.</p></details><details><summary>¿Qué acredita el certificado?</summary><p>El certificado verificable acredita que completaste la formación. No reemplaza la licencia SEC.</p></details><details><summary>¿Puedo comprar sin crear una cuenta en el aula?</summary><p>Sí. Elige la transferencia por WhatsApp y pide la entrega por Google Drive. Cuando confirmemos el pago, te pediremos tu Gmail para compartir las clases. Si quieres guardar tu avance u obtener el certificado, necesitas una cuenta en el aula.</p></details>
 <details><summary>¿Cómo puedo pagar y qué garantía tengo?</summary><p>Puedes pagar con Mercado Pago o coordinar una transferencia por WhatsApp. Si el curso no te sirve, puedes solicitar la devolución dentro de los primeros 7 días.</p></details></div></section></main>
 <footer><div class="wrap between"><a href="#inicio">Aprende Calefón</a><a class="navfoot" href="https://wa.me/56993992990?text=Hola%2C%20tengo%20una%20duda%20sobre%20Aprende%20Calef%C3%B3n" target="_blank" rel="noopener">¿Dudas? Escríbenos por WhatsApp</a><a href="aula/">Mi aula</a><a href="#muestras">Volver a los videos</a></div></footer>
 <dialog id="movie" aria-labelledby="filmTitle"><div class="between"><div id="filmTitle"></div><button class="x" aria-label="Cerrar video" onclick="$('movie').close()"><svg aria-hidden="true"><use href="#x"/></svg></button></div><video controls playsinline preload="none" id="player"></video><button class="watchMore" id="moreFilm">Ver clases gratis →</button><div class="selector"><button onclick="film(0)">Haceb 12 L</button><button onclick="film(1)">Bosch 8 L</button><button onclick="film(2)">Animación</button></div></dialog>
@@ -167,7 +187,7 @@ const freeIds=["1LlPN7p4O2yi_NnXa3ssbsN7lqI2F8aw3","1ccvS2ed514Tw8xFmPMP2qnVtSbT
 
 const vids=['assets/terreno-haceb.mp4','assets/terreno-bosch.mp4','assets/logica.mp4'],titles=['Haceb 12 L · Falla del transformador','Bosch 8 L · Mediciones con tester','Secuencia de encendido · Animación sin audio'],player=$('player');
 function film(i){const v=$('movie');if(!v.open)v.showModal();$('filmTitle').textContent=titles[i];player.src=vids[i];
-$('moreFilm').textContent=['Ver gratis Haceb automodulante · Capacitación 1 (6:12) →','Ver las clases gratis en terreno →','Ver las clases animadas gratis →'][i];
+$('moreFilm').textContent=i===0?'Ver también Haceb automodulante · Capacitación 1 (6:12) →':'Ver las 3 clases gratis →';
 $('moreFilm').onclick=()=>{v.close();if(i===0)detail(11);else{route(i===1);$('seleccion').scrollIntoView()}};
 player.setAttribute('aria-label',titles[i]);[...v.querySelectorAll('.selector button')].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));player.play().catch(()=>{})}
 $('movie').onclose=()=>{player.pause();player.removeAttribute("src");player.load()};
@@ -184,12 +204,17 @@ function detail(j){
 }
 function route(pro){
 $('pro').setAttribute('aria-pressed',pro);$('basic').setAttribute('aria-pressed',!pro);
-const seq=pro?[11,10,9,8,7,5,6,3,4,0,1,2]:[3,4,5,6,7,8,9,10,11,0,1,2];
+// Los índices de lessons y freeIds también se usan en el buscador y el aula.
+const featured=pro?[9,10,3]:[3,9,10];
+const extra=pro?[11,8,7,5,6,4,0,1,2]:[4,5,6,7,8,11,0,1,2];
 const k=pro?1:2;
-$('route').innerHTML='<button class="featureplay" onclick="film('+k+')" aria-label="Reproducir '+titles[k]+'"><img alt="" src="'+(pro?'assets/terreno-bosch.jpg':'assets/logica-poster.jpg')+'"><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span><span class="badge">'+(pro?'Bosch 8 L · 0:12':'Animación · 0:33')+'</span></button><h3>'+(pro?'Del síntoma al diagnóstico':'¿Qué pasa al abrir la llave?')+'</h3><p>'+(pro?'Compara mediciones en equipos reales. Empieza con tiro forzado y luego revisa casos de encendido en tiro natural.':'Sigue la secuencia de encendido con una animación. Luego conoce los componentes y observa cómo se revisa un equipo en terreno.')+'</p><button class="meta" onclick="film('+k+')"><svg aria-hidden="true"><use href="#play"/></svg> '+(pro?'Ver mediciones en terreno':'Ver secuencia animada')+'</button>';
-$('lessons').innerHTML=seq.map(j=>{const [m,s,t,d]=lessons[j];return '<button class="item" onclick="detail('+j+')"><span class="mini '+(m?'':'blue')+'">'+(m?'<svg aria-hidden="true"><use href="#tool"/></svg>':'<svg aria-hidden="true"><use href="#view"/></svg>')+'</span><span class="it"><small>'+(m?mods[m]+' · '+'Clase gratis':'Animación · Clase gratis')+'</small>'+t+'</span><time>'+d+'</time></button>'}).join('');$('lessons').scrollTop=0;
+$('route').innerHTML='<button class="featureplay" onclick="film('+k+')" aria-label="Reproducir '+titles[k]+'"><img alt="" src="'+(pro?'assets/terreno-bosch.jpg':'assets/logica-poster.jpg')+'"><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span><span class="badge">'+(pro?'Bosch 8 L · 0:12':'Animación · 0:33')+'</span></button><h3>'+(pro?'Del síntoma al diagnóstico':'¿Qué pasa al abrir la llave?')+'</h3><p>'+(pro?'Repasa la función del presostato y sigue el diagnóstico en terreno en un Bosch de 6 litros.':'Conoce las partes del calefón en una animación. Luego descubre para qué sirve el presostato y cómo se revisa un equipo en terreno.')+'</p><button class="meta" onclick="film('+k+')"><svg aria-hidden="true"><use href="#play"/></svg> '+(pro?'Ver muestra en terreno':'Ver muestra animada')+'</button>';
+const lessonRow=j=>{const [m,s,t,d]=lessons[j];return '<button class="item" onclick="detail('+j+')"><span class="mini '+(m?'':'blue')+'">'+(m?'<svg aria-hidden="true"><use href="#tool"/></svg>':'<svg aria-hidden="true"><use href="#view"/></svg>')+'</span><span class="it"><small>'+(m?mods[m]+' · '+'Clase gratis':'Animación · Clase gratis')+'</small>'+t+'</span>'+(d?'<time>'+d+'</time>':'')+'</button>'};
+$('lessons').innerHTML=featured.map(lessonRow).join('');
+$('extraLessons').innerHTML=extra.map(lessonRow).join('');
+$('extraLessons').scrollTop=0;
 }
-route(location.hash!=='#desde-cero');function byHash(){if(['#desde-cero','#tecnico'].includes(location.hash)){route(location.hash==='#tecnico');$('seleccion').scrollIntoView()}}window.addEventListener('hashchange',byHash);byHash()
+route(location.hash==='#tecnico');function byHash(){if(['#desde-cero','#tecnico'].includes(location.hash)){route(location.hash==='#tecnico');$('seleccion').scrollIntoView()}}window.addEventListener('hashchange',byHash);byHash()
 let mod=0;const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/tester|multitester|multimetro/g,"medidor").replace(/calefont/g,"calefon").replace(/hidropower/g,"hydropower").replace(/(\d+)\s*l\b/g,'$1l').replace(/[^a-z0-9]+/g,' ').trim();
 const titlesDb=db.map(([m,s,t])=>norm(mods[m]+' '+t)),blocks=db.map(([m,s,t])=>norm(s));
 $('filters').innerHTML=mods.map((m,i)=>'<button onclick="mod='+i+';findClass()">'+m+' <span>'+db.filter(v=>!i||v[0]===i).length+'</span></button>').join('');
