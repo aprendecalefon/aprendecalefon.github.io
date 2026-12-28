@@ -1,0 +1,77 @@
+#opiniones {
+  --review-note: #48576b;
+  --review-border: #dfe5ee;
+  background: #f7f8fa;
+  color: #0b121c;
+  color-scheme: light;
+}
+#opiniones .reviewhead, #opiniones .rating, #opiniones .user, #opiniones .verify { display:flex; align-items:center }
+#opiniones .reviewhead { justify-content:space-between; gap:24px; flex-wrap:wrap; margin-bottom:32px }
+#opiniones .kicker {color:#ab460b}
+#opiniones .reviewhead h2 { max-width:16ch }
+#opiniones .rating { gap:16px }
+#opiniones .bigscore { font-size:clamp(2.6rem,4.2vw,4rem); font-weight:800; line-height:1; letter-spacing:-.055em }
+#opiniones .stars {display:inline-block; position:relative; white-space:nowrap; font:20px/1 Arial,sans-serif; color:#d9dfe9; letter-spacing:1px}
+#opiniones .stars b {position:absolute; inset:0 auto 0 0; overflow:hidden; color:#f58a18; font-weight:400}
+#opiniones .rating .stars {font-size:1.4rem}
+#opiniones small, #opiniones .faint, #opiniones .sub, #opiniones .verify {color:var(--review-note)}
+#opiniones small {display:block; font-weight:600}
+#opiniones .reviewgrid, #opiniones .gallery {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(12px,1.4vw,22px)}
+#opiniones .review, #opiniones .wacard {
+  border-radius:18px;
+  border:1px solid var(--review-border);
+  background:white;
+  box-shadow:0 12px 36px -23px #0b172727;
+}
+#opiniones .review {display:flex; flex-direction:column; justify-content:space-between; gap:20px; padding:clamp(20px,1.8vw,28px)}
+#opiniones .review:only-child {grid-column:1/-1}
+#opiniones .reviewgrid:has(.review:nth-child(2):last-child) {grid-template-columns:repeat(2,minmax(0,1fr))}
+#opiniones .review:first-child:has(~ .review:nth-child(5)) {grid-row:span 2; justify-content:space-around; background:linear-gradient(145deg,#fff9f3,#fff 80%); border-color:#f1d8c6}
+#opiniones blockquote {margin:12px 0 0; text-wrap:pretty; color:#263346; font-size:1rem; line-height:1.6; letter-spacing:-.015em}
+#opiniones .review:first-child blockquote {font-size:clamp(1.06rem,1.46vw,1.48rem); font-weight:600}
+#opiniones .user {gap:12px; font-size:.92rem}
+#opiniones .verify {font-size:.79rem; gap:5px}
+#opiniones .verify svg {width:15px; height:15px; color:#147253}
+#opiniones .avatar {display:grid; place-items:center; background:#fff0df; color:#994312; font-weight:800; width:42px; height:42px; flex:none; border-radius:50%}
+#opiniones .review:nth-child(even) .avatar {background:#e1eaf8; color:#2b4e86}
+#opiniones .review:nth-child(3n) .avatar {background:#daf2eb; color:#186350}
+#opiniones .hint {margin-top:19px; font-size:.94rem}
+#opiniones .detailsbtn {color:#9b3c04; font-weight:750; text-decoration:underline; text-underline-offset:4px}
+#opiniones .wahead {margin:clamp(36px,4vw,64px) 0 21px}
+#opiniones .wahead h3 {font-size:clamp(1.5rem,2vw,2rem); margin:0; line-height:1.2; letter-spacing:-.045em; font-weight:800}
+#opiniones .wahead p {margin-top:9px}
+#opiniones .wacard {display:flex; flex-direction:column; text-align:left; overflow:hidden}
+#opiniones .frame {display:block; position:relative; width:100%; height:clamp(134px,13vw,187px); background:#12202e; overflow:hidden}
+#opiniones .frame img {display:block; width:100%; height:100%; object-fit:cover}
+#opiniones .frame svg {position:absolute; right:12px; top:12px; width:34px; height:34px; padding:8px; background:#0b111ace; color:white; border-radius:9px}
+#opiniones .descr {display:block; padding:16px 18px; font-weight:750; letter-spacing:-.02em}
+#opiniones .descr small {margin-top:4px; font-weight:500}
+#opiniones dialog {color:#f7f8fa; width:min(94%,510px); color-scheme:dark}
+#opiniones dialog img {display:block; width:100%; max-height:calc(90vh - 105px); max-height:calc(90dvh - 105px); object-fit:contain; margin-top:12px; border-radius:12px}
+@media (hover:hover) and (pointer:fine) {
+  #opiniones .wacard {transition:transform .32s var(--ease), box-shadow .32s ease}
+  #opiniones .frame img {transition:transform .55s var(--ease)}
+  #opiniones .wacard:hover {transform:translateY(-4px); box-shadow:0 16px 32px -18px #10234147}
+  #opiniones .wacard:hover img {transform:scale(1.05)}
+}
+@media (max-width:960px) {
+  #opiniones .reviewgrid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #opiniones .review:first-child:has(~ .review:nth-child(5)) {grid-row:auto; grid-column:1/-1}
+  #opiniones .descr {padding:13px}
+}
+@media (max-width:835px) {
+  #opiniones .block {max-width:620px}
+  #opiniones .gallery {grid-template-columns:1fr}
+  #opiniones .wacard {flex-direction:row; align-items:center}
+  #opiniones .frame {width:32%; height:105px; flex:none}
+  #opiniones .frame svg {width:28px; height:28px; top:auto; right:8px; bottom:8px; padding:6px}
+  #opiniones .descr {font-size:.94rem}
+  #opiniones .reviewhead {gap:20px; margin-bottom:24px}
+  #opiniones .review {gap:15px}
+}
+@media (max-width:610px) {
+  #opiniones .reviewgrid, #opiniones .reviewgrid:has(.review:nth-child(2):last-child) {grid-template-columns:1fr}
+  #opiniones .rating .stars {font-size:1.18rem}
+  #opiniones .reviewhead h2 {max-width:none}
+  #opiniones .wahead p {font-size:.94rem}
+}
