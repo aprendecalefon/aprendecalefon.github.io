@@ -27,14 +27,14 @@
 <meta name="theme-color" content="#090e16">
 <meta name="referrer" content="strict-origin">
 <link rel="preload" as="font" type="font/ttf" href="assets/800.ttf" crossorigin>
-<script>document.documentElement.classList.toggle('quiet',matchMedia('(prefers-reduced-motion: reduce)').matches||!!navigator.connection?.saveData);</script>
-<link rel="stylesheet" href="assets/estudio-28.css">
+<link rel="preload" as="image" href="assets/terreno-bosch.jpg" fetchpriority="high">
+<link rel="stylesheet" href="assets/portada-fluida.css">
 <link rel="stylesheet" href="assets/resenas-28.css">
 <script src="js/pixel.js" defer></script>
 <script defer src="assets/clase.js"></script>
 <script defer src="assets/curso-28.js"></script>
 <script defer src="assets/resenas-28.js"></script>
-<script defer src="assets/estudio-28.js"></script>
+<script defer src="assets/portada-fluida.js"></script>
 </head>
 <body id="inicio">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -69,11 +69,11 @@
  <div class="showcase">
   <div class="stageframe">
    <div class="reel">
-    <div class="footage" aria-hidden="true"><video muted playsinline preload="none" poster="assets/terreno-bosch.jpg"></video></div>
+    <div class="footage" aria-hidden="true"><video muted playsinline loop preload="metadata" src="assets/portada-fluida.mp4" poster="assets/terreno-bosch.jpg"></video><img alt="" src="assets/terreno-bosch.jpg" fetchpriority="high"></div>
     <button class="watch" aria-label="Reproducir mediciones con tester"><span class="playBubble"><svg><use href="#play"/></svg></span>
      <span class="filmTitle"><small>En terreno · Bosch 8 L</small><b>Mediciones con tester</b></span>
     </button>
-    <button id="pause" aria-label="Pausar animaciones"><svg viewBox="0 0 24 24"><path d="M9 6V18M15 6V18" stroke-width="3.6"/></svg></button>
+    <button id="pause" aria-label="Pausar efectos"><svg viewBox="0 0 24 24"><path d="M9 6V18M15 6V18" stroke-width="3.6"/></svg></button>
     <span class="index" aria-hidden="true">01 <i></i> 03</span>
     <div class="slices" role="group" aria-label="Elegir avance del curso"><button aria-label="Mediciones con tester" aria-pressed="true"></button><button aria-label="Secuencia de encendido" aria-pressed="false"></button><button aria-label="Falla del transformador" aria-pressed="false"></button></div>
    </div>
