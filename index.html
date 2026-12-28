@@ -24,233 +24,114 @@
 <meta name="twitter:image" content="https://aprendecalefon.github.io/assets/terreno-bosch.jpg">
 <meta name="twitter:image:alt" content="Medición con téster en un calefón Bosch durante una clase en terreno">
 <link rel="canonical" href="https://aprendecalefon.github.io/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<meta name="theme-color" content="#090e16">
+<meta name="referrer" content="strict-origin">
+<link rel="preload" as="font" type="font/ttf" href="assets/800.ttf" crossorigin>
+<script>document.documentElement.classList.toggle('quiet',matchMedia('(prefers-reduced-motion: reduce)').matches||!!navigator.connection?.saveData);</script>
+<link rel="stylesheet" href="assets/estudio-28.css">
+<link rel="stylesheet" href="assets/resenas-28.css">
 <script src="js/pixel.js" defer></script>
-<style>
-:root{--navy:#0b111a;--fg:#111b2a;--orange:#ff772c;--copper:#b4450b;--sub:#4f5f71;--border:#dce2e9;--fog:#f4f6f9;--pale:#ffede1;scroll-behavior:smooth;scroll-padding-top:20px}
-*{box-sizing:border-box}
-body,h1,h2,h3,p,blockquote,ul,figure{margin:0}
-body{background:white;color:var(--fg);font:500 16px/1.6 Manrope,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-h1,h2,h3,strong,b{font-weight:800}h1,h2,h3{line-height:1.1;letter-spacing:-.045em;text-wrap:balance}
-h1{font-size:clamp(45px,4.53vw,70px);letter-spacing:-.052em;line-height:1.055;margin:19px 0 22px}
-h2{font-size:clamp(33px,3vw,48px);margin:11px 0 15px}h3{font-size:22px;line-height:1.25}
-a,button{font:inherit;cursor:pointer;transition:color .2s,background .2s,box-shadow .2s,border-color .2s,transform .2s;color:inherit;text-decoration:none;font-weight:700}
-input{font:inherit;color:inherit;min-width:0}button{border:none;padding:0;background:none}a:hover,button:hover{color:var(--copper)}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #1591ef;outline-offset:3px}button:active{transform:translateY(1px)}
-details summary{cursor:pointer}img{display:block;max-width:100%}svg{fill:none;stroke:currentColor;stroke-width:1.85;stroke-linejoin:round;stroke-linecap:round;width:20px;height:20px;flex-shrink:0;vertical-align:middle}button svg{pointer-events:none}
-.wrap{width:89%;max-width:1240px;margin-inline:auto}
-.flex,.between,.btn,.pre,.logo,.topnav,.tags,.tools,.proof,.selector,.search,.filters,.badge,.pills,.meta,.user,.caps,.item,.featureplay{display:flex;align-items:center;gap:12px}.between,.topnav{justify-content:space-between}
-.dark{color:white;background:var(--navy)}.dark a:hover,.dark button:hover{color:#ffa672}
-header{position:relative;z-index:3;border-bottom:1px solid #ffffff1a}.topnav{height:76px}.logo{gap:7px;font-size:22px;font-weight:800;letter-spacing:-.055em;white-space:nowrap}.logo img{height:39px;max-width:36px}.links{display:flex;gap:clamp(16px,2.5vw,44px);font-size:14px;color:#e2e6ef}.links a{font-weight:600}.tools{gap:20px;font-size:14px}.tools .flex{gap:7px}.tools svg{width:17px}.mob{display:none}
-.btn{background:var(--orange);border-radius:10px;padding:15px 21px;color:#190e06;font-weight:800;font-size:15px;line-height:1.5;gap:9px;justify-content:center;white-space:nowrap}
-.btn:hover,.dark .btn:hover{background:#ff9656;color:#190e06;box-shadow:0 6px 20px #ff782925}
-.btn.sm{padding:11px 19px;font-size:14px}.btn.line{color:white;background:#11172299;border:1px solid #ffffff52}.btn.line:hover{background:#fff}
-.pre{font-size:12px;text-transform:uppercase;font-weight:800;letter-spacing:.14em;gap:10px;color:var(--copper)}.pre:before{content:"";height:2px;background:var(--orange);width:25px}.dark .pre{color:#ff955a}
-.scene{position:relative;overflow:hidden;isolation:isolate}.backdrop{position:absolute;width:65%;height:100%;inset:0 0 0 auto;z-index:-1;background:#080c13}.backdrop img{width:100%;height:100%;object-fit:cover;object-position:51% 50%}.backdrop:before{position:absolute;inset:0;content:"";background:linear-gradient(90deg,var(--navy) 0%,#0b111aec 8%,#0b111a77 28%,#08111912 63%,#10141b22),linear-gradient(0deg,#0b111a 0%,#0b111a7d 16%,#0b111a08 55%,#0b111a22 100%)}
-.hero{display:grid;grid-template-columns:51% 49%;align-items:center;padding:clamp(48px,4.6vw,76px) 0 48px}
-h1 span{display:block}em{font-style:normal;color:#ff853f}.lead{color:#d7dde6;font-size:clamp(16px,1.28vw,19px);max-width:505px;line-height:1.63;font-weight:500;text-wrap:pretty}
-.actions{margin:28px 0 20px;flex-wrap:wrap}.proof{font-size:14px;color:#d7dce6;flex-wrap:wrap;gap:11px}.proof>a,.proof span{gap:7px}.proof>a{color:white}.proof svg{width:17px;height:17px}.sep{height:15px;border-left:1px solid #ffffff50}.stars{display:inline-block;position:relative;white-space:nowrap;letter-spacing:2px;font:20px/1 Arial;color:#dfe3ea;letter-spacing:1px}.stars b{position:absolute;inset:0 auto 0 0;overflow:hidden;color:#ffa126;font-weight:400}.proof .stars{font-size:16px;color:#586272}.proof .stars b{color:#ffb241}
-.watch{align-self:stretch;position:relative;text-align:left;color:white}.watch:hover .play,.thumb:hover .play{transform:scale(1.08);background:white;color:#14212b}.play{display:grid;place-items:center;transition:.2s;border-radius:50%;background:white;width:72px;height:72px;color:#151c26;box-shadow:0 0 0 9px #ffffff37,0 4px 16px #16161633}.play svg{width:36%;height:36%;margin-left:4%}.watch .play{position:absolute;top:calc(50% - 36px);left:calc(51% - 36px)}.film{position:absolute;bottom:4px;right:0;text-align:right;text-shadow:0 1px 5px #0008;color:white}.film b{display:block;font-size:20px;letter-spacing:-.025em}.film span{font-size:13px;letter-spacing:.05em;font-weight:600;color:#f6f7fa}.film span:before{content:"";display:inline-block;background:var(--orange);width:8px;height:8px;border-radius:50%;margin-right:7px}
-.reel{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:4px 0 33px}.thumb{border:1px solid #ffffff27;background:#ffffff09;padding:10px;border-radius:13px;display:flex;gap:15px;align-items:center;text-align:left;min-width:0}.thumb:hover,.dark .thumb:hover{border-color:var(--orange);color:#fff;background:#202939}.shot{width:35%;max-width:139px;position:relative;overflow:hidden;border-radius:7px;background:#030912;aspect-ratio:1.63;flex-shrink:0}.shot img{width:100%;height:100%;object-fit:cover}.shot time{position:absolute;bottom:3px;right:4px;border-radius:4px;background:#06090def;font:600 12px Manrope;padding:0 5px;color:white}.thumb strong{font-size:clamp(14px,1.14vw,17px);display:block;line-height:1.3;letter-spacing:-.018em}.thumb small{color:#bfccdc;font-weight:500;display:block;margin-top:5px;font-size:13px;line-height:1.4}
-.brandline{border-bottom:1px solid #e7eaf0}.brands{display:flex;gap:30px;align-items:center;justify-content:space-between;padding:30px 0}.brands span{font-size:13px;font-weight:700;color:#677382;line-height:1.35}.brandicons{width:81%;display:flex;align-items:center;justify-content:space-between}.brandicons img{width:13%;height:34px;object-fit:contain}.brandicons b{font:900 24px Arial;letter-spacing:-1px;color:#e31e27}
-section{padding:78px 0}.tint{background:var(--fog)}.sub{color:var(--sub);max-width:700px}.title{margin-bottom:28px}.title h2{margin-bottom:10px}.title .between{align-items:end}.faint{font-size:14px;color:var(--sub);line-height:1.5}.selector{gap:6px;background:#e7ecf2;padding:5px;border-radius:13px;flex-shrink:0}.selector button{border-radius:9px;color:#455365;font-size:14px;padding:11px 17px;display:flex;align-items:center;justify-content:center;gap:8px}.selector [aria-pressed=true]{background:#fff;color:#152032;box-shadow:0 2px 6px #101a2f14}.selector button[aria-pressed=true] svg{color:var(--copper)}
-.module{border:1px solid var(--border);border-radius:20px;display:grid;grid-template-columns:44% 56%;overflow:hidden;background:white;box-shadow:0 9px 32px #11223c07}.route{background:linear-gradient(135deg,#192433,#0b1019);padding:30px;display:flex;flex-direction:column;justify-content:center}.route h3{margin:20px 0 9px;font-size:26px}.route p{font-size:16px;color:#ccd5e1}.featureplay{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:12px;background:#162133;overflow:hidden}.featureplay img{width:100%;height:100%;object-fit:cover}.featureplay .play{position:absolute;top:calc(50% - 24px);left:calc(50% - 24px);width:48px;height:48px}.badge{position:absolute;bottom:11px;left:11px;background:#070c14db;color:white;border-radius:6px;font-size:12px;padding:4px 9px}.meta{color:#ff9b60;font-size:14px;font-weight:700;margin-top:16px}.meta svg{width:18px}
-.syllabus{padding:26px;min-width:0}.summary{font-weight:800;font-size:16px;margin-bottom:6px}.tag{font-size:12px;background:#f0f3f6;color:#415065;padding:4px 8px;border-radius:6px;white-space:nowrap;font-weight:700}.lessons{max-height:370px;overflow:auto;padding-right:8px;scrollbar-width:thin}.item{display:flex;width:100%;border-bottom:1px solid #e4e8ee;padding:15px 4px;text-align:left;line-height:1.35;font-size:15px;gap:14px;border-radius:0}.item:hover{background:#fff8f4;color:#8a3706}.item small{font-size:12px;color:#5b687a;display:block;margin-bottom:5px;font-weight:600;line-height:1.4}.item .it{flex:1}.item time{font-size:13px;color:var(--sub);font-weight:600;white-space:nowrap}.mini{width:37px;height:37px;flex-shrink:0;border-radius:10px;display:grid;place-items:center;background:#ffefe3;color:#bf4b0c}.mini.blue{background:#edf3fc;color:#2859a4}.mini svg{width:18px}.hint{margin-top:16px;display:flex;gap:9px;align-items:start}.hint svg{width:18px;margin-top:1px}.twocol{display:grid;grid-template-columns:35fr 59fr;align-items:start;gap:6%}
-.nums{margin-top:25px;display:flex;gap:0}.nums div{padding:0 18px;border-left:1px solid var(--border);font-size:13px;color:var(--sub)}.nums div:first-child{padding:0 18px 0 0;border-left:0}.nums b{display:block;font-size:29px;color:var(--fg);line-height:1.35;letter-spacing:-.045em}
-.example{margin-top:29px}.example>strong{display:block;font-size:15px;margin-bottom:10px}.example button{display:flex;gap:9px;align-items:center;text-align:left;padding:7px 0;color:var(--copper);font-size:15px}.example svg{width:16px}
-.explorer{padding:23px;background:#fff;border:1px solid var(--border);border-radius:17px;box-shadow:0 9px 25px #11223c09;min-width:0}
-.search{padding:12px 14px;border-radius:10px;border:1px solid #aeb9ca}.search:focus-within{outline:2px solid var(--orange);outline-offset:1px}.search input{background:none;border:none;outline:0;flex:1;font-size:16px}.filters{gap:6px;margin:15px 0;flex-wrap:wrap}.filters button{font-size:13px;border-radius:7px;padding:8px 10px;background:#f1f4f8}.filters button[aria-pressed=true]{background:var(--fg);color:white}.filters button span{font-size:12px;opacity:.84;font-weight:600}.results{max-height:315px;overflow:auto;margin-top:5px;scrollbar-width:thin;padding-right:5px}.results .item{padding:13px 3px}.results .ico{color:#697688;width:18px}.detailsbtn{font-weight:700;color:var(--copper);font-size:14px;text-decoration:underline;text-underline-offset:3px}
-.reviewhead{align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:30px}.reviewhead h2{margin-bottom:0}.rating{gap:15px}.bigscore{font-size:50px;letter-spacing:-.06em;line-height:1}.rating .stars{font-size:22px}.rating small{display:block;font-weight:600;color:var(--sub)}.reviewgrid{display:grid;grid-template-columns:1.23fr 1fr 1fr;gap:17px}.review{background:white;padding:23px;border-radius:16px;border:1px solid #e0e5ec;display:flex;flex-direction:column;justify-content:space-between;gap:20px}.review:first-child{grid-row:span 2;padding:28px}.review:first-child blockquote{font-size:18px;letter-spacing:-.015em}.review blockquote{margin-top:10px;text-wrap:pretty}.user{gap:11px;font-size:14px}.user b{display:block}.user .verify{display:flex;font-size:12px;gap:5px;color:var(--sub);align-items:center}.verify svg{width:15px;height:15px;color:#147253}.avatar{display:grid;place-items:center;color:#96410f;background:var(--pale);width:40px;height:40px;border-radius:50%;font-weight:800}.review:nth-child(even) .avatar{background:#e1eaf8;color:#2b4e86}.review:nth-child(3) .avatar{background:#daf2eb;color:#186350}
-.wahead{margin:38px 0 18px}.wahead h3{font-size:24px}.wahead p{margin-top:7px}.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.wacard{display:block;text-align:left;border-radius:15px;overflow:hidden;background:white;border:1px solid var(--border)}.wacard:hover{transform:translateY(-2px);box-shadow:0 6px 19px #07121e12}.wacard img{width:100%;height:100%;object-fit:cover}.wacard .frame{display:block;height:175px;overflow:hidden;position:relative}.frame svg{position:absolute;right:12px;top:12px;box-sizing:content-box;padding:7px;background:#0b111aea;color:white;border-radius:8px}.wacard .descr{display:block;padding:16px 19px}.descr small{display:block;color:var(--sub);font-weight:500;font-size:13px;margin-top:4px}
-.offer{display:grid;grid-template-columns:1.2fr 1fr;gap:8%;align-items:center}.offer .pricebox{background:#fff;color:var(--fg);padding:33px;border-radius:17px}.money{font-weight:800;letter-spacing:-.05em;font-size:47px;line-height:1.4}.pricebox .btn{margin:22px 0 15px;width:100%}.offer ul{list-style:none;padding:0;margin-top:22px}.offer li{display:flex;gap:10px;margin-bottom:12px;align-items:baseline;color:#e4eaf0}.offer li svg{color:var(--orange);transform:translateY(4px)}.offer p{color:#c4cfdd}.pricebox .flex{gap:7px;justify-content:center}.pricebox .flex svg{width:17px}.by{margin-top:26px}.by b{font-size:17px}.by p{margin-top:3px}.faq details{border-bottom:1px solid var(--border);padding:19px 0}.faq details:first-child{padding-top:5px}summary{font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:20px}summary::-webkit-details-marker{display:none}summary:after{content:"+";font-size:24px;font-weight:500}details[open] summary:after{content:"−"}details p{margin:12px 22px 2px 0;color:var(--sub)}
-footer{padding:26px 0;color:var(--sub);font-size:14px;background:var(--fog)}footer .between{flex-wrap:wrap}footer a{font-size:15px}
-dialog{border:0;border-radius:18px;padding:28px;width:min(490px,94%);color:var(--fg);max-height:94dvh}dialog::backdrop{background:#050c17ce;backdrop-filter:blur(4px)}body:has(dialog[open]){overflow:hidden}.x{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#f0f2f6;color:var(--fg);flex-shrink:0}.x:hover{background:#dfe5ed}dialog h3{margin-top:14px;font-size:26px}dialog p{margin:13px 0 22px;color:var(--sub)}dialog .btn{width:100%}
-#movie{width:min(93vw,940px,142vh);color:white;background:var(--navy);padding:0;overflow:auto}#movie video{width:100%;display:block;max-height:65dvh;aspect-ratio:16/9;background:#020507}#movie>.between{padding:15px 19px}#filmTitle{font-size:17px;line-height:1.3;font-weight:700}#movie .selector{background:#1b2431;margin:9px;justify-content:stretch}#movie .selector button{color:#e7ecf1;flex:1}#movie .selector button[aria-pressed=true]{color:white;background:#354356}#photo{width:min(95vw,450px,47vh);padding:0;background:#0b111a;max-height:96dvh;color:white}#photo .between{padding:8px 12px;font-size:14px}#photo img{width:100%;margin-top:-24%}#photo figure{overflow:hidden}#photo .x,#movie .x{background:#ffffff25;color:#fff}.off,[hidden]{display:none!important}
-
-@media(max-width:1150px){.wrap{width:92%}.links{gap:20px}.tools{gap:15px}.hero{grid-template-columns:54% 46%;padding:44px 0}.actions{gap:8px}.btn{font-size:14px;padding:14px 16px}.thumb{gap:10px}.reel{gap:10px}.title .between{flex-wrap:wrap;align-items:center}.twocol{gap:4%;grid-template-columns:36fr 60fr}.nums div{padding:0 12px}.reviewgrid{gap:12px}.review,.review:first-child{padding:20px}.review:first-child blockquote{font-size:17px}.wacard .frame{height:145px}.section,section{padding:58px 0}}
-@media(max-width:960px){.mob{display:grid;place-items:center;width:35px;height:42px}.links{display:none}.links.open{display:grid;position:absolute;top:100%;left:0;right:0;background:var(--navy);gap:0;padding:0 5% 20px;border-bottom:1px solid #ffffff30;box-shadow:0 24px 30px #0003}.links a{padding:13px 0;border-top:1px solid #ffffff20}.topnav{height:67px}.hero{grid-template-columns:56% 44%;padding:36px 0}.backdrop{width:64%}.backdrop:before{background:linear-gradient(90deg,var(--navy),#0b111ac7 19%,#0b111a33 57%),linear-gradient(0deg,#0b111a,transparent 60%)}.film b{font-size:17px}.play{width:59px;height:59px}.watch .play{left:calc(50% - 29px);top:calc(50% - 29px)}.lead{max-width:415px}.thumb{gap:8px;align-items:flex-start;flex-direction:column;padding:11px}.shot{width:100%;max-width:none;aspect-ratio:2.6}.thumb small{margin-top:2px}.proof{font-size:13px;gap:8px}.module{grid-template-columns:43% 57%}.route,.syllabus,.explorer{padding:18px}.reviewgrid{grid-template-columns:1fr 1fr}.review:first-child{grid-column:1/-1;grid-row:auto}.nums{flex-wrap:wrap}.nums div{font-size:12px;padding:0 8px}.nums b{font-size:22px}.nums div:first-child{padding-right:8px}.twocol{display:block}.example{margin:18px 0;display:flex;gap:15px;flex-wrap:wrap;align-items:center}.example>strong{display:none}.faq{margin-top:23px}.offer{gap:4%}.item{gap:8px;font-size:14px}.brandicons b{font-size:18px}.brandicons img{height:28px}.brands{padding:22px 0}.wacard .descr{padding:12px}.wacard .frame{height:123px}}
-@media(max-width:760px){.wrap{width:90%}.topnav .tools .flex{display:none}.logo{font-size:19px;gap:4px}.logo img{height:31px}.topnav{height:61px}.tools{gap:8px}.btn.sm{padding:9px 12px;font-size:13px}.hero{display:flex;flex-direction:column;align-items:stretch;gap:21px;padding:32px 0 0}.hero h1{font-size:clamp(36px,8.6vw,53px);margin:14px 0}.hero .lead{max-width:100%;font-size:16px}.pre{font-size:11px;letter-spacing:.12em}.actions{margin:20px 0 13px;display:grid;grid-template-columns:1fr 1fr}.actions .btn{padding:14px 5px;font-size:14px;gap:5px}.proof{font-size:13px}.proof .stars{font-size:14px}.proof .flex{gap:6px}.backdrop{display:none}.watch{background:linear-gradient(0deg,#050a13f5,#070e1500 60%),var(--sensor) center/cover;border-radius:15px;aspect-ratio:1.84;border:1px solid #ffffff3d}.watch .play{width:46px;height:46px;left:calc(50% - 23px);top:calc(46% - 23px);box-shadow:0 0 0 5px #ffffff40}.film{text-align:left;left:15px;bottom:13px;line-height:1.35}.film b{font-size:16px}.film span{font-size:12px;letter-spacing:.03em}.reel{padding:11px 0 24px;gap:7px;grid-template-columns:repeat(2,1fr)}.reel .thumb:first-child{display:none}.reel .thumb{padding:7px;gap:7px;border-radius:11px}.shot{aspect-ratio:2.35}.thumb strong{font-size:13px}.thumb small{font-size:12px}.tools .mob{width:30px}.brands{display:block}.brands span{display:none}.brandicons{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:14px 22px;place-items:center}.brandicons img{width:90%;height:23px}.brandicons b{font-size:19px}.title{margin-bottom:18px}.title .between{display:block}.selector{margin-top:15px;display:grid;grid-template-columns:1fr 1.25fr}.selector button{padding:10px 3px;font-size:14px;gap:5px}.selector svg{width:16px}.module,.offer{display:block}.route h3{font-size:22px}.route p{font-size:15px}.route{padding:20px}.summary{flex-wrap:wrap;gap:5px}.meta{margin-top:13px}.route .featureplay{aspect-ratio:2.05}.item time{font-size:12px}.syllabus{padding:16px 13px}.lessons{padding:0;max-height:330px}.hint{font-size:13px}.nums div{padding:0 18px;font-size:13px}.nums div:first-child{padding-right:18px}.nums b{font-size:26px}.example{gap:0 12px}.example button{font-size:14px;gap:6px}.explorer{padding:14px}.filters{gap:6px}.filters button{padding:8px 9px}.reviewgrid{grid-template-columns:1fr}.reviewhead .rating{margin-top:0}.bigscore{font-size:40px}.reviewhead{gap:14px;margin-bottom:20px}.review{gap:14px}.review .stars{font-size:17px}.gallery{grid-template-columns:1fr;gap:10px}.wacard{display:flex;align-items:center}.wacard .frame{width:30%;height:105px;flex-shrink:0}.frame svg{height:15px;width:15px;top:auto;right:6px;bottom:6px;padding:5px}.wacard .descr{font-size:15px}.offer .pricebox{margin-top:23px;padding:23px}.offer li{font-size:15px}.money{font-size:40px}.faq summary{gap:10px}section{padding:45px 0}h2{font-size:32px}.sub{font-size:15px}.caps{flex-wrap:wrap}#movie .selector{grid-template-columns:repeat(3,1fr);display:grid}#movie .selector button{font-size:12px}.faint{font-size:13px}#filmTitle{font-size:15px}#movie>.between{padding:10px 12px}#photo{width:min(94vw,47vh)}.navfoot{font-size:13px}}
-@media(max-width:398px){.actions .btn{font-size:13px}.proof{gap:6px;font-size:12px}.proof .stars{letter-spacing:0}.proof svg{width:14px}.actions svg{width:15px}.selector svg{display:none}.logo{font-size:17px}.pre{font-size:10px}.hero h1{font-size:clamp(30px,9.3vw,38px)}.nums div{padding:0 11px}.nums div:first-child{padding-right:12px}.offer .pricebox{padding:17px}.actions{gap:6px}.hero .lead{font-size:15px}}
-@media(max-width:350px){.actions svg{display:none}.proof .sep{display:none}.actions .btn{font-size:12px}.hero .lead{font-size:14px}.tools{gap:5px}.logo{font-size:16px}.topnav{gap:4px}.selector button{font-size:13px}}@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*{transition:none!important}}
-.links .login{display:none}.dark .meta:hover{color:#ffc499}.thumb .shot{border:1px solid #ffffff12}@media(max-width:760px){.links.open .login{display:block}.topnav .btn.sm{font-size:12px;padding:10px}.topnav .logo{font-size:17px}.topnav .tools{gap:5px}}@media(max-width:375px){.topnav .btn.sm{font-size:11px;padding:9px 6px}.topnav .logo{font-size:15px}.topnav .logo img{height:24px}.topnav{gap:1px}}@media(min-width:961px) and (max-height:720px){.topnav{height:64px}.hero{padding:32px 0}.hero h1{font-size:min(4.4vw,55px);margin:13px 0 17px}.actions{margin:20px 0 15px}.reel{padding-bottom:24px}}@media(max-width:760px){.reel .thumb:nth-child(2) .shot img{object-position:50% 63%}}
-.watchMore{font-size:15px;padding:13px 16px 5px;color:#ffaf76;text-align:left;width:100%}
-.free{color:var(--copper)}.pricebox .alt{display:flex;flex-wrap:wrap;justify-content:center;gap:5px 14px;margin:0 0 18px;color:#263855}
-.alt a{font-size:14px;text-decoration:underline;text-underline-offset:3px}.alt a:hover{color:var(--copper)}
-.pricebox #timer{font-size:14px;color:var(--copper);margin-top:10px;font-variant-numeric:tabular-nums}
-#tvOwn{margin-top:16px}.pricebox #buy{white-space:normal;text-align:center}.actions a.btn.line:hover{color:var(--navy)}
-@media(max-width:450px){.actions .btn{white-space:normal;line-height:1.28}.summary{font-size:15px}.pre{letter-spacing:.07em}}
-#lessons{max-height:none;overflow:visible;padding:0}
-.syllabus .summary{flex-wrap:wrap;gap:6px}
-.syllabus .btn{margin-top:18px}
-.syllabus .extra-lessons{margin-top:8px}
-.extra-lessons summary{font-size:14px;color:var(--copper);min-height:46px;padding:3px 5px}
-.extra-lessons summary:hover{color:var(--navy)}
-.extra-lessons .lessons{padding:3px 5px;scrollbar-gutter:stable}
-.extra-lessons[open] .more-label,.extra-lessons:not([open]) .less-label{display:none}
-@media(max-width:760px){#seleccion .module{display:flex;flex-direction:column}#seleccion .syllabus{order:-1}.syllabus .btn{margin-top:12px}.extra-lessons .lessons{max-height:none;overflow:visible}}
-/* Opciones de compra y avisos de inscripciones recientes. */
-.pricebox #buy{margin:19px 0 7px}
-.pricebox .method-note{font-size:14px;line-height:1.5;color:var(--sub);margin:0 auto 16px;max-width:35ch}
-.pricebox .manual-pay{border-top:1px solid var(--border);padding-top:16px;margin-top:10px}
-.pricebox .manual-pay b{display:block;font-size:16px}
-.pricebox .manual-pay .method-note{margin:5px auto 12px}
-.pricebox .wire-link,.pricebox .wire-link:hover{display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;color:#09583f;background:#effaf5;border:1px solid #94cbb7;border-radius:12px;padding:12px 10px;min-height:48px;font-weight:800;font-size:15px;line-height:1.4}
-.pricebox .wire-link:hover{background:#d8f5e8}
-.pricebox .alt{margin:12px 0 16px}
-#lpToast{position:fixed;z-index:38;left:18px;bottom:calc(18px + env(safe-area-inset-bottom));width:min(363px,calc(100% - 36px));display:flex;gap:11px;align-items:center;padding:14px 44px 14px 14px;background:white;border:1px solid var(--border);color:var(--fg);box-shadow:0 8px 32px #08152626;border-radius:16px;line-height:1.4;font-size:14px;animation:purchase-in .25s ease-out}
-#lpToast[hidden],body:has(dialog[open],.links.open) #lpToast{display:none}
-#lpToast .tick{width:34px;height:34px;display:grid;place-items:center;flex:none;border-radius:50%;background:#def7e9;color:#096342}
-#lpToast .tick svg{width:19px;height:19px;stroke-width:2.6}
-#lpToast .purchase-copy{overflow-wrap:anywhere}
-#lpToast small{display:block;color:var(--sub);font-size:13px;margin-top:2px}
-#lpToast button{position:absolute;right:1px;top:1px;width:44px;height:44px;border-radius:12px;color:var(--sub);font-size:23px;line-height:1}
-#lpToast button:hover{color:var(--fg);background:var(--fog)}
-@media(max-width:760px){#lpToast{left:12px;bottom:auto;top:calc(80px + env(safe-area-inset-top));width:calc(100% - 24px);max-width:368px}}
-@keyframes purchase-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){#lpToast{animation:none}}
-</style><script defer src="assets/clase.js"></script>
-<link rel="stylesheet" href="assets/academia-26.css">
+<script defer src="assets/clase.js"></script>
+<script defer src="assets/curso-28.js"></script>
+<script defer src="assets/resenas-28.js"></script>
+<script defer src="assets/estudio-28.js"></script>
 </head>
 <body id="inicio">
-<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
-<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 3Q5 1 7 2L22 11Q23.4 12 22 13L7 22Q5 23 5 21Z"/></symbol><symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5V20Q8 18 12 21Q16 18 22 20V5Q16 3 12 6V21"/></symbol><symbol id="shield" viewBox="0 0 24 24"><path d="M12 2L21 6V12Q20 19 12 22Q4 19 3 12V6Z M8 12L11 15L16 9"/></symbol><symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></symbol><symbol id="check" viewBox="0 0 24 24"><path d="M4 12L10 18L21 6"/></symbol><symbol id="x" viewBox="0 0 24 24"><path d="M5 5L19 19M5 19L19 5"/></symbol><symbol id="more" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol><symbol id="tool" viewBox="0 0 24 24"><path d="M21 5L17 9L14 6L18 2C13 1 9 5 10 10L3 17A2.8 2.8 0 0 0 7 21L14 14C19 15 23 10 21 5Z"/></symbol><symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol><symbol id="zoom" viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M3 15V21H9M15 21H21V15"/></symbol><symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v.1M12 11v5"/></symbol><symbol id="video" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="M16 10L22 6V18L16 14Z"/></symbol><symbol id="view" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21H16M12 17V21M10 7L14 10L10 13Z"/></symbol></svg>
-<header class="dark"><nav class="topnav wrap"><a class="logo" href="#inicio"><img src="assets/aprende-calefon-mark.svg" alt="">Aprende Calefón</a><div class="links" id="links"><a href="#seleccion">3 clases gratis</a><a href="#temario">Ver aula</a><a href="#opiniones">Opiniones</a><a href="#preguntas">Preguntas</a><a href="aula/" class="mob login" target="_blank" rel="noopener">Mi aula</a></div><div class="tools"><a class="flex" target="_blank" rel="noopener" href="aula/"><svg aria-hidden="true"><use href="#book"/></svg> Mi aula</a><a href="#comprar" class="btn sm">Inscribirme · $29.990</a><button id="menu" class="mob" aria-expanded="false" aria-label="Menú" aria-controls="links"><svg aria-hidden="true"><use href="#more"/></svg></button></div></nav></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4a1.4 1.4 0 0 1 2-1l13 8a1.4 1.4 0 0 1 0 2L8 21a1.4 1.4 0 0 1-2-1z"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v15q6-2 10 1 4-3 10-1V5q-6-2-10 1v15"/></symbol>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 2C8 5 5 5 3 5v6q0 7 9 11 9-4 9-11V5q-5 0-9-3Z"/><path d="m8 12 3 3 5-6"/></symbol>
+<symbol id="cube" viewBox="0 0 24 24"><path d="M3 7 12 2l9 5v10l-9 5-9-5V7Zm0 0 9 5 9-5m-9 5v10M7.5 4.5l9 5"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zm0 5 10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol id="middle" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 6h8M8 9h8M8 12h8M9 17h.1m5.9 0h.1"/></symbol>
+<symbol id="rotate" viewBox="0 0 24 24"><path d="M19 8c2 1 3 2.1 3 4 0 3-4 5-10 5S2 15 2 12s4-5 10-5h3m-3-3 3 3-3 3M12 14v6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 6"/></symbol>
+</svg>
+<header><nav class="wrap top" aria-label="Principal">
+ <a class="logo" href="#inicio"><img src="assets/aprende-calefon-mark.svg" width="32" height="36" alt="">Aprende Calefón</a>
+ <div id="menu"><a href="#muestras">El curso</a><a href="#seleccion">Clases gratis</a><a href="#temario">Temario</a><a href="#opiniones">Opiniones</a><a href="#dudas">Preguntas</a><a class="moblogin" href="aula/">Mi aula</a></div>
+ <div class="navEnd"><a class="login" href="aula/"><svg><use href="#book"/></svg>Mi aula</a><a class="cta mini" href="#comprar">Inscribirme</a><button id="burger" aria-label="Menú" aria-controls="menu" aria-expanded="false"><span></span><span></span></button></div>
+</nav><div id="avance"></div></header>
 <main>
-<div class="dark" id="muestras"><div class="scene">
-  <div class="hero wrap">
-    <div class="acIntro">
-      <div class="pre">Curso online · Tiro natural y forzado</div>
-      <h1>Aprende a reparar<br><em>calefones.</em></h1>
-      <p class="lead">Explora el calefón en 3D, entiende cómo funciona y aprende a diagnosticar fallas con un tester en equipos reales.</p>
-      <a class="acJump" href="#temario"><span><strong>165 clases</strong><small>21 animadas y 144 videos técnicos</small></span><b>Ver aula <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></b></a>
-      <div class="acValue"><strong>$29.990</strong><span>CLP · Pago único<small>Acceso permanente</small></span></div>
-      <div class="flex actions"><a class="btn" href="#comprar">Quiero inscribirme</a><a class="btn line" href="#seleccion"><svg aria-hidden="true"><use href="#play"/></svg> Ver 3 clases gratis</a></div>
-      <div class="proof"><a hidden class="flex" href="#opiniones"><span class="stars" aria-hidden="true">★★★★★<b style="width:0%">★★★★★</b></span><span id="heroRating"></span></a><i hidden class="sep"></i><span class="flex"><svg aria-hidden="true"><use href="#shield"/></svg> Garantía de 7 días</span></div>
-    </div>
-    <div class="acModel" id="acModel">
-      <div class="acMachine">
-        <button type="button" id="acMagnify" aria-label="Ampliar modelo 3D del calefón"><canvas aria-hidden="true" id="acHeater"></canvas></button>
-        <svg class="partGuides" viewBox="0 0 100 100" aria-hidden="true"></svg>
-        <button type="button" aria-label="Explorar intercambiador y serpentín" data-point="0" hidden>+</button>
-        <button type="button" aria-label="Explorar quemadores" data-point="1" hidden>+</button>
-        <button type="button" aria-label="Explorar perillas" data-point="2" hidden>+</button>
-      </div>
-      <div class="acModelActions"><button type="button" data-cover aria-pressed="false">Ver con tapa</button><button id="acRotate" type="button" aria-haspopup="dialog"><b>3D</b> Girar el calefón</button></div>
-      <span data-guide>Toca los puntos para explorar el equipo</span>
-    </div>
+<section class="hero" aria-labelledby="principal">
+ <div class="lines" aria-hidden="true"></div>
+ <div class="wrap stage">
+ <div class="intro">
+  <p class="kicker">Curso online <i></i> Tiro natural y forzado</p>
+  <h1 id="principal"><span><b>Aprende a</b></span> <span><b>reparar</b></span> <span><b><em>calefones.</em></b></span></h1>
+  <p class="lead">Diagnostica fallas, aprende a medir con tester y haz mantenciones paso a paso con equipos reales.</p>
+  <div class="actions"><a class="cta" href="#seleccion"><svg><use href="#play"/></svg>Ver 3 clases gratis</a><a class="cta secondary" href="#comprar">Inscribirme <span>·</span> $29.990</a></div>
+  <div class="assure"><svg><use href="#shield"/></svg>Pago único <i></i> Acceso permanente <i></i> 7 días de garantía</div>
+  <a id="heroRating" href="#opiniones" hidden></a>
+ </div>
+ <div class="showcase">
+  <div class="stageframe">
+   <div class="reel">
+    <div class="footage" aria-hidden="true"><video muted playsinline preload="none" poster="assets/terreno-bosch.jpg"></video></div>
+    <button class="watch" aria-label="Reproducir mediciones con tester"><span class="playBubble"><svg><use href="#play"/></svg></span>
+     <span class="filmTitle"><small>En terreno · Bosch 8 L</small><b>Mediciones con tester</b></span>
+    </button>
+    <button id="pause" aria-label="Pausar animaciones"><svg viewBox="0 0 24 24"><path d="M9 6V18M15 6V18" stroke-width="3.6"/></svg></button>
+    <span class="index" aria-hidden="true">01 <i></i> 03</span>
+    <div class="slices" role="group" aria-label="Elegir avance del curso"><button aria-label="Mediciones con tester" aria-pressed="true"></button><button aria-label="Secuencia de encendido" aria-pressed="false"></button><button aria-label="Falla del transformador" aria-pressed="false"></button></div>
+   </div>
   </div>
-  <dialog id="acTurn" aria-labelledby="acTurnTitle">
-    <div class="between"><h2 id="acTurnTitle">El calefón por dentro</h2><button class="x" aria-label="Cerrar modelo" onclick="this.closest('dialog').close()"><svg aria-hidden="true"><use href="#x"/></svg></button></div>
-    <div id="acViewer"></div>
-    <button class="btn" type="button" id="acSequence">Ver el encendido · 33 s</button>
-  </dialog>
+ </div>
+ </div>
+ <div class="wrap ribbon">
+  <a href="#temario" class="stats" aria-label="Explorar el temario de 165 clases"><span><strong><b>165</b></strong> clases</span><span><strong><b>21</b></strong> módulos</span><span><strong>+<b>22</b> h</strong> de video</span></a>
+  <button id="show3d"><svg><use href="#cube"/></svg> Ver calefón 3D <svg viewBox="0 0 24 24"><path d="M5 19 19 5M5 5H19V19"/></svg></button>
+ </div>
+</section>
+<section id="muestras" class="wrap block">
+ <div class="sectionHead enter"><div><p class="kicker">Dentro del curso</p><h2>De la animación<br>al equipo real.</h2></div><p>Mira cómo se enciende un calefón por dentro. Después, acompáñame a buscar la falla en dos equipos reales.</p></div>
+ <div class="clips enter">
+ <button data-clip="0"><span class="screen"><img loading="lazy" src="assets/logica-poster.jpg" alt=""><span class="playBubble"><svg><use href="#play"/></svg></span><time>0:33</time></span><small>Animación 3D</small><b>La secuencia de encendido</b></button>
+ <button data-clip="1"><span class="screen"><img loading="lazy" src="assets/terreno-bosch.jpg" alt=""><span class="playBubble"><svg><use href="#play"/></svg></span><time>0:12</time></span><small>Bosch de 8 litros</small><b>Mediciones con tester</b></button>
+ <button data-clip="2"><span class="screen"><img loading="lazy" src="assets/terreno-haceb.jpg" alt=""><span class="playBubble"><svg><use href="#play"/></svg></span><time>0:38</time></span><small>Haceb de 12 litros</small><b>Falla del transformador</b></button>
+ </div>
+</section>
+<section id="seleccion" class="light">
+ <div class="wrap block enter">
+ <div class="sectionHead"><div><p class="kicker">3 clases gratis</p><h2>Elige tu primera clase.</h2></div><div class="levels"><button aria-pressed="true" data-level="0">Parto desde cero</button><button aria-pressed="false" data-level="1">Ya soy técnico</button></div></div>
+ <div class="sampler">
+  <button class="still" id="preview"><img src="assets/agua.jpg" alt="" loading="lazy"><span class="playBubble"><svg><use href="#play"/></svg></span><span id="stillCaption">Las partes del calefón</span></button>
+  <div class="pick"><p id="recommend"></p><div id="offers"></div>
+  <details id="extra"><summary>Ver otras 9 clases gratis</summary><div id="more"></div></details></div>
+ </div></div>
+</section>
+<div id="marcas"><div id="ac-muestra-aula"></div></div>
+<section id="opiniones"></section>
+<section id="precio"><div class="lines" aria-hidden="true"></div>
+<div class="wrap block offer enter">
+<div><p class="kicker">Curso completo</p><h2>Aprende a diagnosticar <br>con criterio.</h2>
+ <ul><li>21 clases animadas y 144 videos técnicos de instalación, conversión, tiro natural y tiro forzado.</li><li>Actualizaciones sin costo.</li><li>Manuales y guía de mediciones con tester.</li><li>Comunidad de más de 200 técnicos.</li><li>Certificado verificable al completar el curso en el aula.</li></ul>
+ <a href="#opiniones" class="reviews">Leer las reseñas de los alumnos</a></div>
+ <div class="price" id="comprar"><div><strong>$29.990</strong> CLP</div><p>Un solo pago. Acceso permanente.</p><a id="buy" class="cta" href="comprar/?curso=calefon">Inscribirme con Mercado Pago</a>
+ <a id="wire" target="_blank" rel="noopener" class="cta secondary" href="https://wa.me/56993992990?text=Hola%20Seba%2C%20quiero%20pagar%20por%20transferencia%20la%20capacitaci%C3%B3n%20de%20calefones%20de%20%2429.990.%20%C2%BFMe%20env%C3%ADas%20los%20datos%20y%20las%20opciones%20de%20acceso%3F">Coordinar transferencia por WhatsApp</a>
+ <p class="guarantee"><svg><use href="#shield"/></svg>7 días de garantía</p><small>Usa tu cuenta de Google para guardar tu avance y obtener el certificado en el aula. Si pagas por transferencia, también puedes pedir las clases por Google Drive.</small>
+ <div class="outside"><a href="https://wa.me/56993992990?text=Hola%2C%20estoy%20fuera%20de%20Chile%20y%20quiero%20comprar%20Aprende%20Calef%C3%B3n" target="_blank" rel="noopener">¿Estás fuera de Chile?</a></div></div>
 </div>
-
-<div class="reel wrap">
-<button class="thumb" onclick="film(0)"><span class="shot"><img alt="" src="assets/terreno-haceb.jpg"><time>0:38</time></span><span><strong>Falla del transformador</strong><small>Haceb 12 L · Tiro forzado</small></span></button>
-<button class="thumb" onclick="film(1)"><span class="shot"><img alt="" src="assets/terreno-bosch.jpg"><time>0:12</time></span><span><strong>Mediciones con tester</strong><small>Bosch 8 L · Tiro forzado</small></span></button>
-<button class="thumb" onclick="film(2)"><span class="shot"><img alt="" src="assets/logica-poster.jpg"><time>0:33</time></span><span><strong>Secuencia de encendido</strong><small>Animación · Vista interior</small></span></button></div></div>
-<div id="temario"><div id="buscador"><div id="ac-muestra-aula"></div></div></div>
-<script src="assets/academia-26.js"></script>
-<div class="acBenefits"><div class="wrap">
- <span>Más de 22 horas<small>Animaciones y casos en terreno</small></span>
- <span>Guía de mediciones<small>Aprende a usar el tester</small></span>
- <span>Comunidad<small>Comparte dudas con técnicos</small></span>
- <span>Certificado verificable<small>Al completar el curso en el aula</small></span>
-</div></div>
-<section id="seleccion" class="tint"><div class="wrap">
-<div class="title"><div class="pre">3 clases gratis</div><div class="between"><div><h2>¿Por dónde quieres empezar?</h2><p class="sub">Elige tu nivel y toca una de las tres clases para verla completa.</p></div>
-<div class="selector" aria-label="Nivel de experiencia"><button id="basic" onclick="route(false)"><svg aria-hidden="true"><use href="#book"/></svg> Parto desde cero</button><button id="pro" onclick="route(true)"><svg aria-hidden="true"><use href="#tool"/></svg> Ya soy técnico</button></div></div></div>
-<div class="module">
-  <div class="dark route" id="route"></div>
-  <div class="syllabus">
-    <div class="between summary"><span>Clases destacadas</span><span class="tag">1 animada · 2 en terreno</span></div>
-    <div class="lessons" id="lessons"></div>
-    <a class="btn" href="#comprar">Inscribirme · $29.990</a>
-    <details class="extra-lessons">
-      <summary><span class="more-label">Ver más clases gratis</span><span class="less-label">Ocultar clases adicionales</span></summary>
-      <div class="lessons" id="extraLessons"></div>
-    </details>
-  </div>
-</div>
-<p class="hint faint"><svg aria-hidden="true"><use href="#info"/></svg> Si el video no carga, selecciona «Abrir en Drive» en el aula.</p></div></section>
-<section class="tint" id="opiniones"><div class="wrap">
-<div class="between reviewhead"><div><div class="pre">Reseñas del aula</div><h2>Lo que dicen los alumnos</h2></div><div hidden class="flex rating"><b class="bigscore" id="reviewTotal"></b><div><span class="stars" role="img">★★★★★<b style="width:0%">★★★★★</b></span><small id="reviewSub"></small></div></div></div>
-<div class="reviewgrid" id="reviewgrid" aria-live="polite"><p class="faint">Cargando opiniones…</p></div><p class="hint faint">¿Ya eres alumno? <a href="aula/" target="_blank" rel="noopener" class="detailsbtn">Deja tu opinión en el aula</a></p>
-<div class="wahead" id="opiniones-wsp"><h3>Mensajes de WhatsApp</h3><p class="sub">Así recibieron las clases por Google Drive algunos de nuestros primeros alumnos. Toca una captura para ampliarla.</p></div>
-<div class="gallery"><button class="wacard" onclick="zoom(0)"><span class="frame"><img style="object-position:50% 48%" alt="Clase de uso del multitester" src="assets/alumnos/alumno1.webp"><svg aria-hidden="true"><use href="#zoom"/></svg></span><span class="descr">“Se ve super… Muchas gracias!!!”<small>Clase de uso del multitester</small></span></button><button class="wacard" onclick="zoom(1)"><span class="frame"><img style="object-position:50% 65%" alt="Acceso desde el celular" src="assets/alumnos/alumno2.webp"><svg aria-hidden="true"><use href="#zoom"/></svg></span><span class="descr">Acceso desde el celular<small>Carpetas del curso en Drive</small></span></button><button class="wacard" onclick="zoom(2)"><span class="frame"><img style="object-position:50% 62%" alt="Biblioteca completa en Drive" src="assets/alumnos/alumno3.webp"><svg aria-hidden="true"><use href="#zoom"/></svg></span><span class="descr">“Ese es”<small>Biblioteca completa en Drive</small></span></button></div></div></section>
-<section class="dark" id="precio"><div class="wrap offer"><div><div class="pre">Acceso permanente</div><h2>165 clases en un solo pago.</h2><ul>
-<li><svg aria-hidden="true"><use href="#check"/></svg> 144 videos de instalación, conversión, tiro natural y tiro forzado.</li>
-<li><svg aria-hidden="true"><use href="#check"/></svg> Curso animado con 21 lecciones disponibles y actualizaciones sin costo.</li>
-<li><svg aria-hidden="true"><use href="#check"/></svg> Manuales y guía de mediciones con tester.</li>
-<li><svg aria-hidden="true"><use href="#check"/></svg> Comunidad de más de 200 técnicos.</li>
-<li><svg aria-hidden="true"><use href="#check"/></svg> Certificado verificable al completar el curso.</li></ul></div>
-<div class="pricebox" id="comprar"><b>Aprende Calefón</b><div><span class="money">$29.990</span> CLP</div><div class="sub">Pago único · Sin mensualidades</div>
-<a class="btn" id="buy" href="comprar/?curso=calefon">Inscribirme con Mercado Pago</a>
-<p class="method-note">Usa tu cuenta de Google para entrar al aula, guardar tu avance y obtener el certificado.</p>
-<div class="manual-pay">
-  <b>¿Prefieres pagar por transferencia?</b>
-  <p class="method-note">Coordina con Seba por WhatsApp. También puedes recibir las clases por Google Drive sin registrarte en el aula.</p>
-  <a class="wire-link" id="wire" href="https://wa.me/56993992990?text=Hola%20Seba%2C%20quiero%20pagar%20por%20transferencia%20la%20capacitaci%C3%B3n%20de%20calefones%20de%20%2429.990.%20%C2%BFMe%20env%C3%ADas%20los%20datos%20y%20las%20opciones%20de%20acceso%3F" target="_blank" rel="noopener">Coordinar transferencia por WhatsApp</a>
-</div>
-<div class="alt"><a href="https://wa.me/56993992990?text=Hola%2C%20estoy%20fuera%20de%20Chile%20y%20quiero%20comprar%20Aprende%20Calef%C3%B3n" target="_blank" rel="noopener">¿Estás fuera de Chile?</a></div><div class="flex faint"><svg aria-hidden="true"><use href="#shield"/></svg> Garantía de 7 días</div></div></div></section>
-<section class="wrap twocol" id="preguntas"><div><div class="pre">Antes de inscribirte</div><h2>Preguntas frecuentes</h2><div class="by" id="guia"><b>Sebastián Lagos</b><p class="faint">Instalador de gas autorizado SEC Clase 3<br><a href="https://gasfiterialagos.github.io/" target="_blank" rel="noopener">Gasfitería Lagos</a> · Gran Concepción</p></div></div><div class="faq">
-<details><summary>¿Sirve si nunca he trabajado con calefones?</summary><p>Sí. Elige «Parto desde cero» y empieza con «Las partes del calefón». Después puedes ver para qué sirve el presostato y seguir un caso en terreno con un Bosch de 6 litros.</p></details><details><summary>¿Qué incluye el curso de tiro forzado?</summary><p>Ya puedes estudiar 33 videos de tiro forzado, con equipos Bosch, Junkers, Haceb, Mademsa, Rheem y Splendid. El módulo animado de tiro forzado está en desarrollo.</p></details><details><summary>¿Dónde veo las clases y cuánto dura el acceso?</summary><p>Las clases son online y el acceso es permanente. Puedes usar celular, tablet o computador con internet. Para acceder al material de pago, usa tu cuenta de Google.</p></details><details><summary>¿Qué acredita el certificado?</summary><p>El certificado verificable acredita que completaste la formación. No reemplaza la licencia SEC.</p></details><details><summary>¿Puedo comprar sin crear una cuenta en el aula?</summary><p>Sí. Elige la transferencia por WhatsApp y pide la entrega por Google Drive. Cuando confirmemos el pago, te pediremos tu Gmail para compartir las clases. Si quieres guardar tu avance u obtener el certificado, necesitas una cuenta en el aula.</p></details>
-<details><summary>¿Cómo puedo pagar y qué garantía tengo?</summary><p>Puedes pagar con Mercado Pago o coordinar una transferencia por WhatsApp. Si el curso no te sirve, puedes solicitar la devolución dentro de los primeros 7 días.</p></details></div></section></main>
-<footer><div class="wrap between"><a href="#inicio">Aprende Calefón</a><a class="navfoot" href="https://wa.me/56993992990?text=Hola%2C%20tengo%20una%20duda%20sobre%20Aprende%20Calef%C3%B3n" target="_blank" rel="noopener">¿Dudas? Escríbenos por WhatsApp</a><a href="aula/">Mi aula</a><a href="#muestras">Volver a los videos</a></div></footer>
-<dialog id="movie" aria-labelledby="filmTitle"><div class="between"><div id="filmTitle"></div><button class="x" aria-label="Cerrar video" onclick="$('movie').close()"><svg aria-hidden="true"><use href="#x"/></svg></button></div><video controls playsinline preload="none" id="player"></video><button class="watchMore" id="moreFilm">Ver clases gratis →</button><div class="selector"><button onclick="film(0)">Haceb 12 L</button><button onclick="film(1)">Bosch 8 L</button><button onclick="film(2)">Animación</button></div></dialog>
-<dialog id="photo" aria-label="Captura de WhatsApp"><div class="between"><b id="pt"></b><button class="x" aria-label="Cerrar captura" onclick="$('photo').close()"><svg aria-hidden="true"><use href="#x"/></svg></button></div><figure><img id="pic" alt=""></figure></dialog>
-<dialog id="modal" aria-labelledby="mh"><div class="between"><div class="pre" id="mt"></div><button class="x" aria-label="Cerrar ficha" onclick="$('modal').close()"><svg aria-hidden="true"><use href="#x"/></svg></button></div><h3 id="mh"></h3><p id="mp"></p><button class="btn" id="ma"></button></dialog>
-
-<script>
-const $=s=>document.getElementById(s),mods=['Todos','Instalación','Conversión','Tiro natural','Tiro forzado'],db=[[1,"Herramientas","Herramientas y aparatos de medición",""],[1,"Herramientas","Herramientas para tu maleta · Parte 2",""],[1,"Herramientas","Herramientas para grifería y cañerías de cobre",""],[1,"Herramientas","Prensaestopas M10, M12 y M20",""],[1,"Instalación y normativa","Cómo elegir el calefont para la casa","1:43"],[1,"Instalación y normativa","Cómo instalar un calefont I En terreno","6:26"],[1,"Instalación y normativa","Cambiar un calefón de interior a exterior","7:36"],[1,"Instalación y normativa","Elegir calefón según 1, 2 o 3 servicios","5:54"],[1,"Instalación y normativa","Normativas e instalaciones de gas · Parte 1","13:15"],[1,"Instalación y normativa","Normativas e instalaciones de gas · Parte 2","13:15"],[1,"Instalación y normativa","Normativa de instalación de gas (2021)","25:22"],[1,"Instalación y normativa","Tips prácticos para instalar artefactos a gas","22:17"],[1,"Instalación y normativa","Normativa general de gas en calefones (2023)","41:47"],[1,"Instalación y normativa","Tecnología y productos Junkers Bosch","33:31"],[1,"Instalación y normativa","Tips de instalación de calefón","4:28"],[1,"Presión y caudal","Presión de gas de entrada y caudal de agua caliente · Rheem 11 L",""],[1,"Malas instalaciones y mantención","Malas instalaciones",""],[1,"Malas instalaciones y mantención","Calefón deteriorado por falta de mantención y mal ducto de evacuación",""],[1,"Malas instalaciones y mantención","No te olvides de la mantención del calefón",""],[2,"Conversión de gas","Configurar placa para conversión: HydroWind Plus","1:30"],[2,"Conversión de gas","Configurar placa para conversión: HydroPower Plus","1:01"],[2,"Conversión de gas","Cómo convertir un calefón de gas natural a gas licuado","9:41"],[2,"Conversión de gas","Cambio de inyectores (espreas) de gas natural a gas licuado","11:31"],[2,"Conversión de gas","Conversión Bosch tiro forzado y regulador de gas","7:17"],[2,"Conversión de gas","Medidas de inyectores y vástago a gas natural",""],[3,"Curso 1 · Fallas y reparación","Fallas y reparación de calefón · Clase 1","2:09"],[3,"Curso 1 · Fallas y reparación","Fallas y reparación de calefón · Clase 2","7:05"],[3,"Curso 1 · Fallas y reparación","Fallas y reparación de calefón · Clase 3","4:37"],[3,"Curso 1 · Fallas y reparación","Fallas y reparación de calefón · Clase 4","3:11"],[3,"Curso 1 · Fallas y reparación","Fallas y reparación de calefón · Clase 5","6:08"],[3,"Curso 1 · Fallas y reparación","Fallas y reparación de calefón · Clase 6","7:19"],[3,"Curso 1 · Fallas y reparación","Fallas y reparación de calefón · Clase 7","7:05"],[3,"Curso 1 · Fallas y reparación","Fallas y reparación de calefón · Clase 8","3:00"],[3,"Curso 1 · Fallas y reparación","Fallas y reparación de calefón · Clase 9","8:07"],[3,"Curso 1 · Fallas y reparación","Fallas y reparación de calefón · Clase 10","5:19"],[3,"Curso 1 · Fallas y reparación","Fallas y reparación de calefón · Clase 11","7:55"],[3,"Curso 1 · Fallas y reparación","Fallas y reparación de calefón · Clase 12","5:50"],[3,"Curso 1 · Fallas y reparación","Corriente continua y corriente alterna","3:19"],[3,"Curso 1 · Fallas y reparación","Cómo usar el tester para reparar un calefón","6:45"],[3,"Curso 1 · Fallas y reparación","Reparación de calefón en terreno","6:25"],[3,"Curso 1 · Fallas y reparación","Cómo medir corriente continua con multímetro","4:54"],[3,"Curso 1 · Fallas y reparación","Cómo saber si un interruptor está malo o un cable cortado","5:15"],[3,"Curso 1 · Fallas y reparación","No enciende: a veces la pila nueva es el problema","3:47"],[3,"Curso 1 · Fallas y reparación","No enciende: una de las causas más comunes","16:39"],[3,"Curso 2 · Clases 1 a 4","Clase 1 · El calentador de agua instantáneo","9:17"],[3,"Curso 2 · Clases 1 a 4","Clase 2 · Fallas del calentador a gas","9:23"],[3,"Curso 2 · Clases 1 a 4","Clase 3 · Agua fría en invierno: causas y solución","6:07"],[3,"Curso 2 · Clases 1 a 4","Clase 4 · El sistema hidráulico y la membrana","14:54"],[3,"En general: funcionamiento y reparación","6 pasos básicos para reparar cualquier calefón","18:54"],[3,"En general: funcionamiento y reparación","Comparación de calentadores de agua Junkers vs Splendid","8:42"],[3,"En general: funcionamiento y reparación","Fallo térmico y sonda de ionización","7:25"],[3,"En general: funcionamiento y reparación","Funcionamiento del calefón (Splendid y Junkers)","14:48"],[3,"En general: funcionamiento y reparación","Unboxing: Splendid vs Junkers","27:27"],[3,"En general: funcionamiento y reparación","Capacitación: calefón automodulante","86:16"],[3,"En general: funcionamiento y reparación","Calibrar perillas del calentador","3:33"],[3,"En general: funcionamiento y reparación","Reparación Bosch Confort 13BP","11:25"],[3,"En general: funcionamiento y reparación","Reparación Cinsa: válvula de gas dañada","10:05"],[3,"En general: funcionamiento y reparación","Cómo funciona un calefón y cómo reparar sus fallas","7:47"],[3,"En general: funcionamiento y reparación","Encendido paso a paso en calefones multiválvula (Junkers Hydro)","1:46"],[3,"En general: funcionamiento y reparación","Medición de continuidad en calefones multiválvula","2:08"],[3,"En general: funcionamiento y reparación","Medición de resistencia en componentes de calefón multiválvula","2:14"],[3,"En general: funcionamiento y reparación","Medición de voltaje en calefones multiválvula","1:57"],[3,"En general: funcionamiento y reparación","Reparación de calefón a gas","4:53"],[3,"En general: funcionamiento y reparación","La membrana del calefón","7:13"],[3,"En general: funcionamiento y reparación","Panel de calefont electrónico","4:10"],[3,"En general: funcionamiento y reparación","Calorex hace chispa y no enciende: electroválvula","14:33"],[3,"En general: funcionamiento y reparación","Calentador 5,5 L · Parte 1","14:23"],[3,"En general: funcionamiento y reparación","Calentador 5,5 L · Parte 3","21:07"],[3,"En general: funcionamiento y reparación","Reemplazar el tornillo base de la electroválvula",""],[3,"Mediciones con tester","Medición del portapilas: voltaje continuo",""],[3,"Mediciones con tester","Medición de las bujías de encendido",""],[3,"Mediciones con tester","Medición de la sonda de ionización",""],[3,"Mediciones con tester","Sonda de ionización: medir la señal en microamperios",""],[3,"Mediciones con tester","Medición de la termocupla y su bobina",""],[3,"Mediciones con tester","Probar con una pila la bobina de la termocupla (llama piloto)",""],[3,"Mediciones con tester","Voltaje continuo en los conectores de las electroválvulas",""],[3,"Mediciones con tester","Resistencia y continuidad de la electroválvula · Splendid",""],[3,"Mediciones con tester","Voltaje de las válvulas de gas · Junkers MiniMAXX WR",""],[3,"Mediciones con tester","Prueba de resistencia de las válvulas de gas · Junkers WR",""],[3,"Válvula Tonka","IRMgas: válvula Tonka","8:50"],[3,"Válvula Tonka","Válvula Tonka · Video 4","5:23"],[3,"Válvula Tonka","Splendid Master con válvula Tonka",""],[3,"Junkers, Bosch y Splendid","Falla del calefón: válvula de agua · Parte 1","7:02"],[3,"Junkers, Bosch y Splendid","Falla del calefón: válvula de agua · Parte 2","8:06"],[3,"Junkers, Bosch y Splendid","Válvula de gas Junkers: válvula piloto (roja) y servo (verde)","7:14"],[3,"Junkers, Bosch y Splendid","Fallas del calefón Junkers","13:08"],[3,"Junkers, Bosch y Splendid","Microinterruptor del Junkers MiniMAXX","6:55"],[3,"Junkers, Bosch y Splendid","Medición de electroválvulas · MiniMAXX","1:40"],[3,"Junkers, Bosch y Splendid","Reparación de Bosch MiniMAXX con válvula dañada","13:48"],[3,"Junkers, Bosch y Splendid","Reparación de calefones Bosch paso a paso","8:21"],[3,"Junkers, Bosch y Splendid","Bosch 16 L tiro natural: cambio de la válvula solenoide","20:30"],[3,"Junkers, Bosch y Splendid","Códigos de falla · HydroPower Plus","2:14"],[3,"Junkers, Bosch y Splendid","Fallas del calefón Splendid","18:39"],[3,"Junkers, Bosch y Splendid","Junkers HydroPower Plus","1:28"],[3,"Junkers, Bosch y Splendid","Parámetros de funcionamiento HydroPower Plus","1:44"],[3,"Junkers, Bosch y Splendid","Junkers HydroPower: hidrogenerador y fallas","12:14"],[3,"Junkers, Bosch y Splendid","Junkers HydroPower no enciende","10:38"],[3,"Junkers, Bosch y Splendid","Error EA en Junkers HydroCompact: rearme","0:39"],[3,"Junkers, Bosch y Splendid","Funcionamiento de las válvulas de gas · Junkers MiniMAXX WR",""],[3,"Junkers, Bosch y Splendid","Cambio del módulo de encendido · Splendid Master 11 L",""],[3,"Equipos Orbis","Orbis 315 PBO: mantención y reparación","13:46"],[3,"Equipos Orbis","Orbis con botonera: funcionamiento y servicio","19:57"],[3,"Equipos Orbis","Orbis: no enciende, se apaga, diafragma y cámara de agua","11:01"],[3,"Equipos Orbis","Cambio de diafragma con muelle (Volcan / Orbis Ecotermo)","18:49"],[3,"Equipos Orbis","Cambio de diafragma en Orbis a botonera","7:51"],[3,"Equipos Orbis","Desmontar y mantener el panel de control","20:23"],[3,"Equipos Orbis","Cómo funciona el diafragma y sus fallas","29:38"],[3,"Equipos Orbis","Orbis no enciende: solución paso a paso","6:14"],[3,"Equipos Orbis","Fallas comunes en calefón ionizado (Rheem / Saiar)","10:52"],[3,"Equipos Orbis","Limpieza del piloto en Orbis","4:46"],[3,"Equipos Orbis","Fuga en el panel o quemador: cambio de junta tórica","6:22"],[4,"Tiro forzado en general","Clásic 12 L: el quemador no enciende","15:49"],[4,"Tiro forzado en general","Mantención del Haceb Smart","19:28"],[4,"Tiro forzado en general","Revisión del presostato en tiro forzado","1:47"],[4,"Tiro forzado en general","Función del presostato",""],[4,"Tiro forzado en general","Clásic 16 TF versión nueva · Parte 1","5:24"],[4,"Mediciones con tester","Voltaje alterno de entrada · Junkers HydroWind Easy 10 L",""],[4,"Mediciones con tester","Voltaje de las electroválvulas · HydroWind Easy 10 L",""],[4,"Mediciones con tester","Electroválvula del HydroWind Easy 10 L",""],[4,"Mediciones con tester","Precaución: voltaje alto en el extractor",""],[4,"Junkers, Bosch, Mademsa y Haceb","Bosch 16 L tiro forzado · Parte 1","12:02"],[4,"Junkers, Bosch, Mademsa y Haceb","Bosch 16 L tiro forzado · Parte 2","15:01"],[4,"Junkers, Bosch, Mademsa y Haceb","Bosch 6 L tiro forzado · Parte 1","8:00"],[4,"Junkers, Bosch, Mademsa y Haceb","Bosch 6 L tiro forzado · Parte 2","7:44"],[4,"Junkers, Bosch, Mademsa y Haceb","Bosch 8 L tiro forzado","25:21"],[4,"Junkers, Bosch, Mademsa y Haceb","Bosch Therm 8000","9:03"],[4,"Junkers, Bosch, Mademsa y Haceb","Bosch tiro forzado no enciende","14:28"],[4,"Junkers, Bosch, Mademsa y Haceb","Capacitación Haceb Coral","13:08"],[4,"Junkers, Bosch, Mademsa y Haceb","Código de error E2 y otros","10:13"],[4,"Junkers, Bosch, Mademsa y Haceb","Feria de capacitación 2021: tecnologías nuevas","33:12"],[4,"Junkers, Bosch, Mademsa y Haceb","Haceb 12 L tiro forzado: falla de transformador","10:15"],[4,"Junkers, Bosch, Mademsa y Haceb","Haceb Coral 10 TF: error 13 y cambio de placa","9:32"],[4,"Junkers, Bosch, Mademsa y Haceb","Haceb automodulante · Capacitación 1","6:12"],[4,"Junkers, Bosch, Mademsa y Haceb","Haceb automodulante · Capacitación 2","8:00"],[4,"Junkers, Bosch, Mademsa y Haceb","Haceb automodulante · Capacitación 3","11:44"],[4,"Junkers, Bosch, Mademsa y Haceb","Junkers HydroWind Plus: instalación y mantención","4:57"],[4,"Junkers, Bosch, Mademsa y Haceb","Junkers tiro forzado estanco 12 L: mantención","2:56"],[4,"Junkers, Bosch, Mademsa y Haceb","Mantención Mademsa / Haceb tiro forzado","19:28"],[4,"Junkers, Bosch, Mademsa y Haceb","Prueba de funcionamiento Bosch y Haceb","10:12"],[4,"Junkers, Bosch, Mademsa y Haceb","Vanward / Mademsa: errores E1, E3 y otros","9:45"],[4,"Junkers, Bosch, Mademsa y Haceb","Mademsa / Haceb: pruebas de funcionamiento",""],[4,"Rheem y Splendid","Formación técnica Splendid","39:34"],[4,"Rheem y Splendid","Rheem con botonera","2:48"],[4,"Rheem y Splendid","Rheem tiro forzado 18-21 L","63:56"]];
-const pick=[38,39,50,96,114,122,132],lessons=[['Bienvenida al curso','0:34'],['Qué vas a aprender','0:37'],['Cómo aprovechar el curso','0:45'],['Las partes del calefón','0:43'],['El circuito del agua','0:44']].map(v=>[0,'Curso animado',...v]).concat(pick.map(i=>db[i]));
-
-const freeIds=["1LlPN7p4O2yi_NnXa3ssbsN7lqI2F8aw3","1ccvS2ed514Tw8xFmPMP2qnVtSbTqu48B","1ReQgiQxgnNR2YUmxXTJO_5s8JdQc4gQj","1giynzBWnaTj34qonohcgvDUDE6Dz_zRu","1YT6k-sfCPLwJUFwIyrBqVggghJxE4Wev","1-oAX4OgcCYDRWyT2H3wtqx3UZSIHW_6X","1NGmn6zOjBOHfIYRjsBRbj1K_5h34wGjR","1k9Qe0fySJdkypb-RgjirqRz0iLHSNeHP","1qc1ANo3en2xk8xHlSAm5_iV-EQbHZR-V","1fprr6hTtC6nyH5uhgCCBZ7u0eFvfnCyq","1yp3Il4oXP3D5txLr8gOSlFY0vN8NxtL_","1Xx4KWCcwrOOR-pPcshxq0fo95BcBuzxR"];
-
-const vids=['assets/terreno-haceb.mp4','assets/terreno-bosch.mp4','assets/logica.mp4'],titles=['Haceb 12 L · Falla del transformador','Bosch 8 L · Mediciones con tester','Secuencia de encendido · Animación sin audio'],player=$('player');
-function film(i){const v=$('movie');if(!v.open)v.showModal();$('filmTitle').textContent=titles[i];player.src=vids[i];
-$('moreFilm').textContent=i===0?'Ver también Haceb automodulante · Capacitación 1 (6:12) →':'Ver las 3 clases gratis →';
-$('moreFilm').onclick=()=>{v.close();if(i===0)detail(11);else{route(i===1);$('seleccion').scrollIntoView()}};
-player.setAttribute('aria-label',titles[i]);[...v.querySelectorAll('.selector button')].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));player.play().catch(()=>{})}
-$('movie').onclose=()=>{player.pause();player.removeAttribute("src");player.load()};
-function show(tag,title,body,action,fn){$('mt').textContent=tag;$('mh').textContent=title;$('mp').textContent=body;$('ma').textContent=action;$('ma').onclick=()=>{$('modal').close();fn()};$('modal').showModal()}
-function zoom(i){let p=document.querySelectorAll('.wacard img')[i];$('pic').src=p.src;$('pic').alt=p.alt;$('pt').textContent=p.alt;$('photo').showModal()}
-document.querySelectorAll("dialog").forEach(d=>d.addEventListener("click",e=>{if(e.target!==d)return;let r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}))
-function toggleMenu(on){$('links').classList.toggle("open",on);$('menu').setAttribute("aria-expanded",on)}
-$('menu').onclick=()=>toggleMenu(!$('links').classList.contains("open"));$('links').onclick=()=>toggleMenu(false);document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleMenu(false)});
-function detail(j){
-  const id=freeIds[j];
-  if(!id)return;
-  window.openClassroom(id);
-  window.trk?.("Lead",{content_name:"Clase gratis",content_category:j<5?"Animación":"Terreno"});
-}
-function route(pro){
-$('pro').setAttribute('aria-pressed',pro);$('basic').setAttribute('aria-pressed',!pro);
-// Los índices de lessons y freeIds también se usan en el buscador y el aula.
-const featured=pro?[9,10,3]:[3,9,10];
-const extra=pro?[11,8,7,5,6,4,0,1,2]:[4,5,6,7,8,11,0,1,2];
-const k=pro?1:2;
-$('route').innerHTML='<button class="featureplay" onclick="film('+k+')" aria-label="Reproducir '+titles[k]+'"><img alt="" src="'+(pro?'assets/terreno-bosch.jpg':'assets/logica-poster.jpg')+'"><span class="play"><svg aria-hidden="true"><use href="#play"/></svg></span><span class="badge">'+(pro?'Bosch 8 L · 0:12':'Animación · 0:33')+'</span></button><h3>'+(pro?'Del síntoma al diagnóstico':'¿Qué pasa al abrir la llave?')+'</h3><p>'+(pro?'Repasa la función del presostato y sigue el diagnóstico en terreno en un Bosch de 6 litros.':'Conoce las partes del calefón en una animación. Luego descubre para qué sirve el presostato y cómo se revisa un equipo en terreno.')+'</p><button class="meta" onclick="film('+k+')"><svg aria-hidden="true"><use href="#play"/></svg> '+(pro?'Ver muestra en terreno':'Ver muestra animada')+'</button>';
-const lessonRow=j=>{const [m,s,t,d]=lessons[j];return '<button class="item" onclick="detail('+j+')"><span class="mini '+(m?'':'blue')+'">'+(m?'<svg aria-hidden="true"><use href="#tool"/></svg>':'<svg aria-hidden="true"><use href="#view"/></svg>')+'</span><span class="it"><small>'+(m?mods[m]+' · '+'Clase gratis':'Animación · Clase gratis')+'</small>'+t+'</span>'+(d?'<time>'+d+'</time>':'')+'</button>'};
-$('lessons').innerHTML=featured.map(lessonRow).join('');
-$('extraLessons').innerHTML=extra.map(lessonRow).join('');
-$('extraLessons').scrollTop=0;
-}
-route(location.hash==='#tecnico');function byHash(){if(['#desde-cero','#tecnico'].includes(location.hash)){route(location.hash==='#tecnico');$('seleccion').scrollIntoView()}}window.addEventListener('hashchange',byHash);byHash()
-const hashMap={'#planes':'temario','#faq':'preguntas','#resenas':'opiniones','#equipos':'muestras','#metodo':'seleccion','#gratis':'seleccion','#clases':'seleccion','#extras':'preguntas','#lpCmp':'precio'};
-function oldLink(){
- if(['#temario','#planes','#buscador','#aula'].includes(location.hash)&&window.acExplorar){
-    requestAnimationFrame(()=>window.acExplorar());return;
- }
- const id=hashMap[location.hash];if(id)$(id).scrollIntoView()}
-oldLink();window.addEventListener('hashchange',oldLink);
-document.addEventListener("DOMContentLoaded",()=>{
- window.trk?.("ViewContent",{content_name:"Aprende Calefón: Calefón de cero a técnico",content_ids:["calefon"],content_type:"product",value:29990,currency:"CLP"});
-});
-document.addEventListener("click",e=>{if(e.target.closest('a[href*="wa.me"]'))window.trk?.("Contact")});
-</script>
+</section>
+<section id="dudas" class="light"><div class="wrap block faq enter"><div><p class="kicker">Antes de inscribirte</p><h2>Preguntas <br>frecuentes.</h2><p class="teacher" id="guia"><strong>Sebastián Lagos</strong><br>Instalador de gas autorizado SEC Clase 3<br><a href="https://gasfiterialagos.github.io/" target="_blank" rel="noopener">Gasfitería Lagos</a> · Gran Concepción</p></div><div id="answers"><details><summary>¿Sirve si nunca he trabajado con calefones?</summary><p>Sí. Elige «Parto desde cero» y empieza con «Las partes del calefón». Después puedes ver para qué sirve el presostato y seguir un caso en terreno con un Bosch de 6 litros.</p></details><details><summary>¿Qué incluye el curso de tiro forzado?</summary><p>Ya puedes estudiar 33 videos de tiro forzado, con equipos Bosch, Junkers, Haceb, Mademsa, Rheem y Splendid. El módulo animado de tiro forzado está en desarrollo.</p></details><details><summary>¿Dónde veo las clases y cuánto dura el acceso?</summary><p>Las clases son online y el acceso es permanente. Puedes usar celular, tablet o computador con internet. Para acceder al material de pago, usa tu cuenta de Google.</p></details><details><summary>¿Qué acredita el certificado?</summary><p>El certificado verificable acredita que completaste la formación. No reemplaza la licencia SEC.</p></details><details><summary>¿Puedo comprar sin crear una cuenta en el aula?</summary><p>Sí. Elige la transferencia por WhatsApp y pide la entrega por Google Drive. Cuando confirmemos el pago, te pediremos tu Gmail para compartir las clases. Si quieres guardar tu avance u obtener el certificado, necesitas una cuenta en el aula.</p></details><details><summary>¿Cómo puedo pagar y qué garantía tengo?</summary><p>Puedes pagar con Mercado Pago o coordinar una transferencia por WhatsApp. Si el curso no te sirve, puedes solicitar la devolución dentro de los primeros 7 días.</p></details></div></div></section>
+</main>
+<footer class="wrap"><a class="logo" href="#inicio"><img src="assets/aprende-calefon-mark.svg" width="32" height="36" alt="">Aprende Calefón</a><a href="aula/">Mi aula</a><a href="#opiniones">Reseñas</a><a class="navfoot" href="https://wa.me/56993992990?text=Hola%2C%20tengo%20una%20duda%20sobre%20Aprende%20Calef%C3%B3n" target="_blank" rel="noopener">Consultas por WhatsApp</a><a href="#inicio">Volver al inicio</a></footer>
+<dialog id="cinema" aria-labelledby="movieTitle">
+ <div class="dialogTop"><h2 id="movieTitle"></h2><button aria-label="Cerrar video" id="closeVideo"><svg><use href="#close"/></svg></button></div>
+ <div id="player"></div><div class="dialogBottom"><button id="moreFilm" type="button">Ver las 3 clases gratis</button><a id="goPrice" class="cta mini" href="#comprar">Ver inscripción</a></div>
+</dialog>
+<dialog id="viewer" aria-labelledby="viewTitle">
+ <div class="dialogTop"><h2 id="viewTitle">Calefón interactivo</h2><button aria-label="Cerrar vista 3D" id="close3d"><svg><use href="#close"/></svg></button></div>
+ <div id="acViewer">
+  <button data-cover aria-pressed="false">Ver con tapa</button>
+  <canvas tabindex="0" aria-label="Gira el calefón con el dedo o las flechas"></canvas>
+  <div class="acTurns"><button data-turn="-30" aria-label="Girar a la izquierda">↶</button><button data-turn="detail">Acercar al cuerpo de agua y gas</button><button data-turn="30" aria-label="Girar a la derecha">↷</button></div>
+  <p data-explain></p>
+ </div>
+ <p id="noViewer" hidden>La vista 3D no se pudo cargar. <button>Ver la secuencia de encendido</button></p>
+</dialog>
 <style>
 #classroom{width:min(1180px,96vw);max-width:96vw;max-height:94vh;max-height:94dvh;
  padding:0;border:0;border-radius:18px;background:white;color:#111b2a;overflow:auto;overscroll-behavior:contain}
@@ -527,87 +408,6 @@ window.openClassroom=(id=FREE)=>{
 
 })();
 </script>
-<script type="module">
-// Pass the Firestore snapshot's document data, or null on a failed read.
-function renderV2Reviews(list) {
-  const grid = document.getElementById('reviewgrid');
-  if (!grid) return;
-  const rows = (list || []).filter(r =>
-    r?.sitio === 'calefon' && r.aprobada === true &&
-    Number.isInteger(+r.stars) && +r.stars >= 1 && +r.stars <= 5
-  ).sort((a,b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
-  const n = rows.length;
-  const mean = n ? rows.reduce((sum, r) => sum + Number(r.stars), 0) / n : 0;
-  const score = n ? mean.toFixed(1).replace('.', ',') : '';
-  const setText = (id, text) => {
-    const el = document.getElementById(id);
-    if (el) el.textContent = text;
-  };
-  setText('reviewTotal', score);
-  setText('reviewSub', n ? n + (n === 1 ? ' opinión verificada' : ' opiniones verificadas') : '');
-  setText('heroRating', n ? score + ' · ' + n + (n === 1 ? ' reseña' : ' reseñas') : '');
-  document.querySelectorAll('.rating, .proof a[href="#opiniones"], .proof .sep')
-    .forEach(el => el.hidden = !n);
-  document.querySelectorAll('.rating .stars b, .proof .stars b')
-    .forEach(el => el.style.width = (mean * 20) + '%');
-  document.querySelector('.rating .stars')?.setAttribute('aria-label', score + ' sobre 5');
-  const el = (tag, cls, value) => {
-    const node = document.createElement(tag);
-    if (cls) node.className = cls;
-    if (value != null) node.textContent = String(value);
-    return node;
-  };
-  if (!n) {
-    const notice = el('p', 'sub', list ? 'Aún no hay reseñas publicadas.' : 'No se pudieron cargar las reseñas. Vuelve a intentarlo más tarde.');
-    notice.style.gridColumn = '1 / -1';
-    grid.replaceChildren(notice);
-    return;
-  }
-  const visible = rows.slice(0, 12);
-  // The double-height card can accommodate the longest of the latest comments.
-  const length = r => String(r.text ?? '').length;
-  const featured = visible.reduce((a, b) => length(b) > length(a) ? b : a);
-  visible.unshift(visible.splice(visible.indexOf(featured), 1)[0]);
-  grid.replaceChildren(...visible.map(r => {
-    const name = String(r.name ?? '').trim() || 'Alumno';
-    const initials = name.split(/\s+/).slice(0, 2).map(s => Array.from(s)[0]).join('').toUpperCase();
-    const card = el('article', 'review');
-    card.style.overflowWrap = 'anywhere';
-    const content = el('div');
-    const stars = el('span', 'stars', '★★★★★');
-    stars.setAttribute('role', 'img');
-    stars.setAttribute('aria-label', Number(r.stars) + ' de 5 estrellas');
-    const fill = el('b', '', '★★★★★');
-    fill.style.width = (Number(r.stars) * 20) + '%';
-    stars.append(fill);
-    content.append(stars, el('blockquote', '', r.text));
-    const user = el('div', 'user');
-    const details = el('div');
-    const verify = el('span', 'verify');
-    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    const use = document.createElementNS(svg.namespaceURI, 'use');
-    use.setAttribute('href', '#shield');
-    svg.setAttribute('aria-hidden', 'true');
-    svg.append(use);
-    verify.append(svg, ' Alumno verificado');
-    details.append(el('b', '', name), verify);
-    user.append(el('span', 'avatar', initials), details);
-    card.append(content, user);
-    return card;
-  }));
-}
-
-(async()=>{
-  try {
-    const [{db},{collection,query,where,onSnapshot}]=await Promise.all([
-      import("./js/firebase.js"),
-      import("https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js")
-    ]);
-    const approved=query(collection(db,'resenas'),where('aprobada','==',true),where('sitio','==','calefon'));
-    onSnapshot(approved,snap=>renderV2Reviews(snap.docs.map(doc=>doc.data())),()=>renderV2Reviews(null));
-  }catch(err){renderV2Reviews(null)}
-})();
-</script>
 <aside id="lpToast" hidden aria-label="Compras recientes">
   <span class="tick"><svg aria-hidden="true"><use href="#check"/></svg></span>
   <div class="purchase-copy" role="status" aria-live="polite" aria-atomic="true">
@@ -637,8 +437,8 @@ function shortName(name) {
   return /^[\p{L}][\p{L}'’-]{1,22}$/u.test(first) && !name.includes('@') ? first : 'Alguien';
 }
 function blocked() {
-  if (document.hidden || document.getElementById('ac-muestra-aula')?.shadowRoot?.querySelector('dialog[open],input:focus') || document.querySelector('dialog[open],.links.open,input:focus,textarea:focus')) return true;
-  const price = document.getElementById('comprar').getBoundingClientRect();
+  if (document.hidden || document.getElementById('ac-muestra-aula')?.shadowRoot?.querySelector('dialog[open],input:focus') || document.querySelector('dialog[open],#menu.open,input:focus,textarea:focus')) return true;
+  const price = document.getElementById('precio').getBoundingClientRect();
   return price.top < innerHeight && price.bottom > 0;
 }
 async function recentSales() {
@@ -681,4 +481,11 @@ async function recentSales() {
 }
 recentSales().catch(() => { toast.hidden = true; });
 </script>
-</body></html>
+<script>
+document.addEventListener("DOMContentLoaded",()=>{
+ window.trk?.("ViewContent",{content_name:"Aprende Calefón: Calefón de cero a técnico",content_ids:["calefon"],content_type:"product",value:29990,currency:"CLP"});
+});
+document.addEventListener("click",e=>{if(e.target.closest('a[href*="wa.me"]'))window.trk?.("Contact")});
+</script>
+</body>
+</html>
