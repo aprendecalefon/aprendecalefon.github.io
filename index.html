@@ -5,22 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="assets/aprende-calefon-mark.svg">
 <title>Aprende Calefón | Curso de reparación y mantención de calefones</title>
-<meta name="description" content="Aprende a diagnosticar y reparar calefones con equipos reales. Prueba 3 clases gratis, una animada y dos en terreno. Incluye certificado y comunidad técnica.">
+<meta name="description" content="Aprende a diagnosticar, reparar, instalar, mantener y convertir calefones. 165 clases online con animaciones y casos en terreno. Pago único de $29.990 CLP.">
 <!-- Vista previa para compartir en WhatsApp / redes -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CL">
 <meta property="og:site_name" content="Aprende Calefón">
 <meta property="og:url" content="https://aprendecalefon.github.io/">
-<meta property="og:title" content="Aprende Calefón | Prueba 3 clases gratis">
-<meta property="og:description" content="Aprende a diagnosticar y reparar calefones. Conoce sus partes, descubre la función del presostato y sigue un caso real con un Bosch de 6 litros.">
+<meta property="og:title" content="Aprende Calefón | Curso completo por $29.990 CLP">
+<meta property="og:description" content="Aprende a diagnosticar fallas antes de cambiar piezas. 165 clases online, comunidad técnica y certificado. Pago único y acceso permanente.">
 <meta property="og:image" content="https://aprendecalefon.github.io/assets/terreno-bosch.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="720">
 <meta property="og:image:alt" content="Medición con téster en un calefón Bosch durante una clase en terreno">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Aprende Calefón | Prueba 3 clases gratis">
-<meta name="twitter:description" content="Aprende a diagnosticar y reparar calefones. Conoce sus partes, descubre la función del presostato y sigue un caso real con un Bosch de 6 litros.">
+<meta name="twitter:title" content="Aprende Calefón | Curso completo por $29.990 CLP">
+<meta name="twitter:description" content="Aprende a diagnosticar fallas antes de cambiar piezas. 165 clases online, comunidad técnica y certificado. Pago único y acceso permanente.">
 <meta name="twitter:image" content="https://aprendecalefon.github.io/assets/terreno-bosch.jpg">
 <meta name="twitter:image:alt" content="Medición con téster en un calefón Bosch durante una clase en terreno">
 <link rel="canonical" href="https://aprendecalefon.github.io/">
@@ -30,6 +30,38 @@
 <link rel="preload" as="image" href="assets/terreno-bosch.jpg" fetchpriority="high">
 <link rel="stylesheet" href="assets/portada-fluida.css">
 <link rel="stylesheet" href="assets/resenas-28.css">
+<style>
+.actions{flex-wrap:wrap;margin-bottom:12px}
+.actions .cta,.price .cta{white-space:normal;text-align:center;line-height:1.3;padding-block:10px}
+.sample-link{display:flex;width:fit-content;gap:7px;align-items:center;min-height:44px;margin-top:3px;font-size:.92rem;font-weight:700;color:#d0d9e5;text-decoration:underline;text-underline-offset:4px}
+.sample-link svg{width:15px;height:15px}
+.sample-link:hover{color:#ffa96e}
+.price>small{margin:8px 0 18px}
+.pick .cta{width:fit-content;max-width:100%;margin-top:18px;white-space:normal;text-align:center;padding-block:10px}
+@media(max-width:359px){.actions .cta{flex:1 1 auto;font-size:.8rem}}
+</style>
+<script>
+// El checkout ya valida y consume esta referencia tras iniciar sesión.
+// Quítala de la URL antes de que se inicialice el píxel; conserva los demás parámetros.
+(() => {
+  if (location.origin !== 'https://aprendecalefon.github.io') return;
+  const refs = new URLSearchParams(location.search).getAll('ac_ref');
+  if (!refs.length) return;
+  const key = 'ac_ref:calefon';
+  const rest = location.search.slice(1).split('&').filter(p => !new URLSearchParams('&'+p).has('ac_ref'));
+  try {
+    const clean = new URL(location.href);
+    clean.search = rest.length ? '?' + rest.join('&') : '';
+    history.replaceState(history.state, '', clean.href);
+  } catch {}
+  try {
+    sessionStorage.removeItem(key);
+    if (refs.length === 1 && /^[A-Za-z0-9_-]{43}$/.test(refs[0])) {
+      sessionStorage.setItem(key, JSON.stringify({token: refs[0], inicio: Date.now()}));
+    }
+  } catch {}
+})();
+</script>
 <script src="js/pixel.js" defer></script>
 <script defer src="assets/clase.js"></script>
 <script defer src="assets/curso-28.js"></script>
@@ -61,9 +93,10 @@
  <div class="intro">
   <p class="kicker">Curso online <i></i> Tiro natural y forzado</p>
   <h1 id="principal"><span><b>Aprende a</b></span> <span><b>reparar</b></span> <span><b><em>calefones.</em></b></span></h1>
-  <p class="lead">Diagnostica fallas, aprende a medir con tester y haz mantenciones paso a paso con equipos reales.</p>
-  <div class="actions"><a class="cta" href="#seleccion"><svg><use href="#play"/></svg>Ver 3 clases gratis</a><a class="cta secondary" href="#comprar">Inscribirme <span>·</span> $29.990</a></div>
+  <p class="lead">Aprende a medir con tester y a detectar la falla antes de cambiar piezas. Incluye mantención, instalación y conversión de gas.</p>
+  <div class="actions"><a class="cta" href="comprar/?curso=calefon" aria-label="Inscribirme · $29.990 con Mercado Pago">Inscribirme · $29.990</a><a class="cta secondary" href="https://wa.me/56993992990?text=Hola%20Seba%2C%20quiero%20pagar%20por%20transferencia%20la%20capacitaci%C3%B3n%20de%20calefones%20de%20%2429.990.%20%C2%BFMe%20env%C3%ADas%20los%20datos%20y%20las%20opciones%20de%20acceso%3F" target="_blank" rel="noopener" aria-label="Transferencia por WhatsApp">Transferencia ↗</a></div>
   <div class="assure"><svg><use href="#shield"/></svg>Pago único <i></i> Acceso permanente <i></i> 7 días de garantía</div>
+  <a class="sample-link" href="#seleccion"><svg aria-hidden="true"><use href="#play"/></svg>Ver 3 clases gratis</a>
   <a id="heroRating" href="#opiniones" hidden></a>
  </div>
  <div class="showcase">
@@ -99,7 +132,8 @@
  <div class="sampler">
   <button class="still" id="preview"><img src="assets/agua.jpg" alt="" loading="lazy"><span class="playBubble"><svg><use href="#play"/></svg></span><span id="stillCaption">Las partes del calefón</span></button>
   <div class="pick"><p id="recommend"></p><div id="offers"></div>
-  <details id="extra"><summary>Ver otras 9 clases gratis</summary><div id="more"></div></details></div>
+  <details id="extra"><summary>Ver otras 9 clases gratis</summary><div id="more"></div></details>
+  <a class="cta mini" href="#comprar">Inscribirme · $29.990</a></div>
  </div></div>
 </section>
 <div id="marcas"><div id="ac-muestra-aula"></div></div>
@@ -109,9 +143,12 @@
 <div><p class="kicker">Curso completo</p><h2>Aprende a diagnosticar <br>con criterio.</h2>
  <ul><li>21 clases animadas y 144 videos técnicos de instalación, conversión, tiro natural y tiro forzado.</li><li>Actualizaciones sin costo.</li><li>Manuales y guía de mediciones con tester.</li><li>Comunidad de más de 200 técnicos.</li><li>Certificado verificable al completar el curso en el aula.</li></ul>
  <a href="#opiniones" class="reviews">Leer las reseñas de los alumnos</a></div>
- <div class="price" id="comprar"><div><strong>$29.990</strong> CLP</div><p>Un solo pago. Acceso permanente.</p><a id="buy" class="cta" href="comprar/?curso=calefon">Inscribirme con Mercado Pago</a>
- <a id="wire" target="_blank" rel="noopener" class="cta secondary" href="https://wa.me/56993992990?text=Hola%20Seba%2C%20quiero%20pagar%20por%20transferencia%20la%20capacitaci%C3%B3n%20de%20calefones%20de%20%2429.990.%20%C2%BFMe%20env%C3%ADas%20los%20datos%20y%20las%20opciones%20de%20acceso%3F">Coordinar transferencia por WhatsApp</a>
- <p class="guarantee"><svg><use href="#shield"/></svg>7 días de garantía</p><small>Usa tu cuenta de Google para guardar tu avance y obtener el certificado en el aula. Si pagas por transferencia, también puedes pedir las clases por Google Drive.</small>
+ <div class="price" id="comprar"><div><strong>$29.990</strong> CLP</div><p>Curso completo · Pago único · Acceso permanente</p>
+ <a id="buy" class="cta" href="comprar/?curso=calefon" aria-describedby="buyHelp">Pagar con Mercado Pago</a>
+ <small id="buyHelp">Ingresa o crea tu cuenta antes de pagar. En el aula podrás guardar tu avance y obtener el certificado al completar el curso.</small>
+ <a id="wire" aria-describedby="wireHelp" target="_blank" rel="noopener" class="cta secondary" href="https://wa.me/56993992990?text=Hola%20Seba%2C%20quiero%20pagar%20por%20transferencia%20la%20capacitaci%C3%B3n%20de%20calefones%20de%20%2429.990.%20%C2%BFMe%20env%C3%ADas%20los%20datos%20y%20las%20opciones%20de%20acceso%3F">Transferencia por WhatsApp</a>
+ <small id="wireHelp">¿Prefieres comprar sin registrarte en el aula? Pide las clases por Google Drive. Tras confirmar el pago, te las compartimos con tu Gmail.</small>
+ <p class="guarantee"><svg><use href="#shield"/></svg>7 días de garantía</p>
  <div class="outside"><a href="https://wa.me/56993992990?text=Hola%2C%20estoy%20fuera%20de%20Chile%20y%20quiero%20comprar%20Aprende%20Calef%C3%B3n" target="_blank" rel="noopener">¿Estás fuera de Chile?</a></div></div>
 </div>
 </section>
@@ -120,7 +157,7 @@
 <footer class="wrap"><a class="logo" href="#inicio"><img src="assets/aprende-calefon-mark.svg" width="32" height="36" alt="">Aprende Calefón</a><a href="aula/">Mi aula</a><a href="#opiniones">Reseñas</a><a class="navfoot" href="https://wa.me/56993992990?text=Hola%2C%20tengo%20una%20duda%20sobre%20Aprende%20Calef%C3%B3n" target="_blank" rel="noopener">Consultas por WhatsApp</a><a href="#inicio">Volver al inicio</a></footer>
 <dialog id="cinema" aria-labelledby="movieTitle">
  <div class="dialogTop"><h2 id="movieTitle"></h2><button aria-label="Cerrar video" id="closeVideo"><svg><use href="#close"/></svg></button></div>
- <div id="player"></div><div class="dialogBottom"><button id="moreFilm" type="button">Ver las 3 clases gratis</button><a id="goPrice" class="cta mini" href="#comprar">Ver inscripción</a></div>
+ <div id="player"></div><div class="dialogBottom"><button id="moreFilm" type="button">Ver las 3 clases gratis</button><a id="goPrice" class="cta mini" href="#comprar">Inscribirme</a></div>
 </dialog>
 <dialog id="viewer" aria-labelledby="viewTitle">
  <div class="dialogTop"><h2 id="viewTitle">Calefón interactivo</h2><button aria-label="Cerrar vista 3D" id="close3d"><svg><use href="#close"/></svg></button></div>
@@ -228,6 +265,7 @@
           <button type="button" class="av-btn" id="avPrev">← Anterior</button>
           <button type="button" class="av-btn" id="avMark">Marcar como vista</button>
           <button type="button" class="av-btn pri" id="avNext">Siguiente →</button>
+          <a class="av-btn pri" id="avJoin" href="#comprar" hidden>Inscribirme · $29.990</a>
           <a class="av-btn" id="avOpen" target="_blank" rel="noopener">Abrir en Drive ↗</a>
         </div>
         <div class="av-certs" id="avCerts" hidden><b>Tus certificados</b><div id="avCertRows"></div></div>
@@ -296,11 +334,12 @@ function player(){ const S=SECS[cur.s], m=S.mods[cur.m], l=m.l[cur.l];
     }
   }
   else $('avPlayer').innerHTML=`<div class="av-lock"><div><div class="ic">🔒</div><h4>Lección para alumnos</h4><p>${user?'Tu cuenta aún no está activa. Completa tu compra y la activamos.':'Compra el acceso o ingresa con tu cuenta para verla.'}</p>
-    <div class="row"><a class="av-mini pri" href="#comprar">Comprar $29.990</a>${user?`<a class="av-mini" href="${MP_LINK}" target="_blank" rel="noopener">Pagar con Mercado Pago</a>`:'<a class="av-mini" href="cuenta/?next=/aula/">Ya compré: ingresar</a>'}</div></div></div>`;
+    <div class="row"><a class="av-mini pri" href="#comprar">Comprar $29.990</a>${user?`<a class="av-mini" href="${MP_LINK}">Pagar con Mercado Pago</a>`:'<a class="av-mini" href="cuenta/?next=/aula/">Ya compré: ingresar</a>'}</div></div></div>`;
   $('avMeta').textContent=S.doc?`Material · ${m.n}`:`${S.name} · ${m.n} · Lección ${cur.l+1}${l.d?' · '+fd(l.d)+' min':''}`;
   $('avTitle').textContent=l.t;
 
   $('avCtrls').hidden=!can(l.id);
+  $('avJoin').hidden=active || !can(l.id);
   for(const id of ['avPrev','avMark','avNext']) $(id).hidden=!active;
   if(can(l.id)) $('avOpen').href='https://drive.google.com/file/d/'+encodeURIComponent(l.id)+'/view';
   else $('avOpen').removeAttribute('href');
@@ -339,7 +378,7 @@ function account(){
   const n=esc((profile&&profile.name||user.email||'').split(' ')[0]);
 
   $('avAccTxt').innerHTML=active?`Hola <b>${n}</b>, tu acceso está activo ✅ Tu avance se guarda en tu cuenta.`:`Hola <b>${n}</b>, tu cuenta aún no está activa. Completa tu compra y te la activamos.`;
-  $('avAccB').innerHTML=(active?'<a class="av-mini" href="aula/">Abrir aula en pantalla completa</a><a class="av-mini" href="https://chat.whatsapp.com/KGWquHws7v46xEPFJAPkH9" target="_blank" rel="noopener">💬 Comunidad</a>':`<a class="av-mini pri" href="${MP_LINK}" target="_blank" rel="noopener">Pagar $29.990</a>`)+'<button type="button" class="av-mini" id="avOut">Salir</button>';
+  $('avAccB').innerHTML=(active?'<a class="av-mini" href="aula/">Abrir aula en pantalla completa</a><a class="av-mini" href="https://chat.whatsapp.com/KGWquHws7v46xEPFJAPkH9" target="_blank" rel="noopener">💬 Comunidad</a>':`<a class="av-mini pri" href="${MP_LINK}">Pagar $29.990</a>`)+'<button type="button" class="av-mini" id="avOut">Salir</button>';
   $('avOut').onclick=async()=>{ await signOut(auth); location.reload(); };
 }
 
@@ -485,7 +524,14 @@ recentSales().catch(() => { toast.hidden = true; });
 document.addEventListener("DOMContentLoaded",()=>{
  window.trk?.("ViewContent",{content_name:"Aprende Calefón: Calefón de cero a técnico",content_ids:["calefon"],content_type:"product",value:29990,currency:"CLP"});
 });
-document.addEventListener("click",e=>{if(e.target.closest('a[href*="wa.me"]'))window.trk?.("Contact")});
+document.addEventListener("click", e => {
+  const link = (e.composedPath?.() || []).find(el => el.matches?.("a[href]")) || e.target.closest?.("a[href]");
+  if (!link) return;
+  if (link.hostname === "wa.me") window.trk?.("Contact");
+  if (link.getAttribute("href") === "comprar/?curso=calefon" && typeof window.fbq === "function") {
+    window.fbq("trackCustom", "ClickInscribirme", {content_ids:["calefon"], currency:"CLP", value:29990});
+  }
+});
 </script>
 </body>
 </html>
