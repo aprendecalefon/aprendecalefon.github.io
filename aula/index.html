@@ -267,17 +267,63 @@ onAuthStateChanged(auth, async u=>{
 #rvSend{background:var(--or);color:#111}#rvClose{background:transparent;color:var(--muted);border:1px solid var(--line)!important}
 #rvMsg{font-size:13px;color:var(--muted);margin-right:auto}
 .rvState{font-size:13px;padding:8px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);margin-bottom:12px}
+#rvCheck{background:#fff;border:1px solid var(--line);border-left:4px solid var(--or);border-radius:14px;padding:16px 18px;margin:0 0 16px;line-height:1.45;font-size:14px}
+#rvCheck h2{margin:0;font-size:17px;line-height:1.3}
+#rvCheck p{margin:6px 0 12px;color:#434c57;overflow-wrap:anywhere}
+#rvCheck .rvActions{display:flex;gap:8px;flex-wrap:wrap}
+#rvCheck button{font:600 14px system-ui;min-height:42px;padding:8px 13px;background:#fff;color:#19212a;border:1px solid #c9cfd6;border-radius:9px;cursor:pointer}
+#rvCheck button:last-child{border-color:transparent;color:#535b65}
+#rvCheck button:hover{background:#f4f6f8}
+#rvCheck button:focus-visible{outline:3px solid #c94a0a;outline-offset:2px}
+#rvBg #rvBox{max-height:100%;overflow-y:auto}
+#rvBox .rvStars button{min-width:38px;min-height:42px}
+#rvValue{font-size:13px;color:var(--muted);font-weight:500}
+@media(max-width:540px){#rvCheck{padding:13px}#rvCheck .rvActions{display:grid;grid-template-columns:1fr 1fr}#rvCheck button{padding:7px 4px;font-size:13px}#rvCheck button:last-child{grid-column:1/-1;min-height:36px}}
 </style>
 <script type="module">
 import { auth, db, onAuthStateChanged, doc, getDoc, setDoc, serverTimestamp } from "../js/firebase.js";
 const $=id=>document.getElementById(id);
 let U=null, prof=null, prev=null, stars=0;
+// Una sola reseña publicada. Comparar solo la del usuario conectado, sin listar alumnos.
+const reviewKey='b3de8570ea32fd2eef2e6be82d48a4362b61f89a54c3c65740a698b752ff34ee';
+const active=u=>!!u && U===u && auth.currentUser?.uid===u.uid;
+async function reviewCheck(u,r){
+  if(!active(u)||!r||r.sitio!=='calefon'||r.aprobada!==true||(r.uid && r.uid!==u.uid)||!window.crypto?.subtle) return;
+  const normalize=s=>String(s??'').normalize('NFC').trim().replace(/\s+/g,' ');
+  const value=JSON.stringify([r.sitio,normalize(r.name),Number(r.stars),normalize(r.text)]);
+  const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value));
+  const key=Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');
+  if(key!==reviewKey||!active(u)||prev!==r) return;
+  const pref='acf_review_check_'+u.uid+'_'+key;
+  try{const saved=localStorage.getItem(pref); if(saved==='ok'||Number(saved)>Date.now()) return;}catch{}
+  const panel=document.createElement('section');
+  panel.id='rvCheck';
+  panel.setAttribute('aria-labelledby','rvCheckTitle');
+  panel.innerHTML='<h2 id="rvCheckTitle">¿Quedó bien tu calificación?</h2><p></p><div class="rvActions"><button type="button" id="rvKeep"></button><button type="button" id="rvEdit">Editar reseña</button><button type="button" id="rvLater">Más tarde</button></div>';
+  panel.querySelector('p').textContent='Tu reseña «'+normalize(r.text)+'» tiene '+Number(r.stars)+' de 5 estrellas.';
+  panel.querySelector('#rvKeep').textContent='Mantener '+Number(r.stars)+' estrellas';
+  const dismiss=state=>{
+    if(!active(u)||prev!==r) return;
+    try{localStorage.setItem(pref,state);}catch{}
+    panel.remove();
+  };
+  panel.querySelector('#rvKeep').onclick=()=>dismiss('ok');
+  panel.querySelector('#rvLater').onclick=()=>dismiss(String(Date.now()+86400000));
+  panel.querySelector('#rvEdit').onclick=()=>{if(active(u)&&prev===r) abrir();};
+  $('player')?.before(panel);
+}
 function corto(n){ const p=String(n||'').trim().split(/\s+/).filter(Boolean); if(!p.length) return ''; return p[0]+(p[1]?' '+p[1][0].toUpperCase()+'.':''); }
 function ui(){
   if($('rvBtn')) return;
   const b=document.createElement('button'); b.id='rvBtn'; b.textContent='⭐ Deja tu reseña'; b.onclick=abrir; document.body.appendChild(b);
 }
-function pintar(){ document.querySelectorAll('.rvStars button').forEach((x,i)=>x.classList.toggle('on',i<stars)); }
+function pintar(){
+  document.querySelectorAll('.rvStars button').forEach((x,i)=>{
+    x.classList.toggle('on',i<stars);
+    x.setAttribute('aria-pressed',String(i+1===Number(stars)));
+  });
+  $('rvValue').textContent=stars ? ' · '+stars+' de 5' : '';
+}
 function cerrar(){ const e=$('rvBg'); if(e) e.remove(); }
 function abrir(){
   cerrar();
@@ -287,8 +333,8 @@ function abrir(){
     <h3 id="rvT">¿Qué te ha parecido el curso?</h3>
     <p>Tu opinión ayuda a otros técnicos a decidir. Se publica con tu nombre y la inicial de tu apellido (ej: Rodrigo S.), después de revisarla.</p>
     ${est?`<div class="rvState">${est}</div>`:''}
-    <label>Tu calificación</label>
-    <div class="rvStars">${[1,2,3,4,5].map(i=>`<button type="button" data-i="${i}" aria-label="${i} estrellas">★</button>`).join('')}</div>
+    <label id="rvLabel">Tu calificación<span id="rvValue" aria-live="polite"></span></label>
+    <div class="rvStars" role="group" aria-labelledby="rvLabel">${[1,2,3,4,5].map(i=>`<button type="button" data-i="${i}" aria-label="${i} de 5">★</button>`).join('')}</div>
     <label for="rvName">Nombre que se mostrará</label>
     <input id="rvName" maxlength="40">
     <label for="rvText">Tu comentario</label>
@@ -298,29 +344,46 @@ function abrir(){
   document.body.appendChild(d);
   d.onclick=e=>{ if(e.target===d) cerrar(); };
   $('rvClose').onclick=cerrar;
-  stars = prev ? prev.stars : 0;
+  stars = prev ? Number(prev.stars) : 0;
   $('rvName').value = prev ? prev.name : corto(prof && prof.name || U.displayName || '');
   $('rvText').value = prev ? prev.text : '';
   d.querySelectorAll('.rvStars button').forEach(x=>x.onclick=()=>{ stars=+x.dataset.i; pintar(); });
   pintar();
+  if(prev) $('rvSend').textContent='Enviar cambios';
+  d.onkeydown=e=>{if(e.key==='Escape'&&!$('rvSend').disabled) cerrar();};
   $('rvSend').onclick=enviar;
+  d.querySelector('.rvStars button[aria-pressed="true"],.rvStars button:first-child:not(.on)')?.focus({preventScroll:true});
 }
 async function enviar(){
+  if(!active(U)) return;
+  const owner=U, dialog=$('rvBg');
   const name=$('rvName').value.trim(), text=$('rvText').value.trim(), m=$('rvMsg');
+  if(prev && name===String(prev.name??'').trim() && text===String(prev.text??'').trim() && stars===Number(prev.stars)){
+    m.textContent='No hay cambios para enviar.'; return;
+  }
   if(stars<1){ m.textContent='Elige de 1 a 5 estrellas.'; return; }
   if(name.length<2){ m.textContent='Escribe tu nombre.'; return; }
   if(text.length<10){ m.textContent='Escribe un comentario un poco más largo.'; return; }
   $('rvSend').disabled=true; m.textContent='Enviando…';
   const data={uid:U.uid,name,stars,text,sitio:'calefon',aprobada:false,createdAt:prev&&prev.createdAt?prev.createdAt:serverTimestamp()};
-  try{ await setDoc(doc(db,'resenas',U.uid),data); prev={...data}; m.textContent='¡Gracias! Tu reseña quedó en revisión.'; setTimeout(cerrar,1600); }
-  catch(e){ console.error(e); m.textContent='No se pudo enviar. Intenta de nuevo en un momento.'; $('rvSend').disabled=false; }
+  try{
+    await setDoc(doc(db,'resenas',owner.uid),data);
+    if(!active(owner)) return;
+    prev={...data}; $('rvCheck')?.remove();
+    m.textContent='¡Gracias! Tu reseña quedó en revisión.';
+    setTimeout(()=>dialog.remove(),1600);
+  }
+  catch(e){ console.error(e); m.textContent='No se pudo enviar. Intenta de nuevo en un momento.'; dialog.querySelector('#rvSend').disabled=false; }
 }
 onAuthStateChanged(auth, async u=>{
-  if(!u) return; U=u;
-  try{ const p=await getDoc(doc(db,'users',u.uid)); prof=p.exists()?p.data():null; }catch(e){ return; }
+  cerrar(); $('rvCheck')?.remove(); $('rvBtn')?.remove();
+  U=u; prof=null; prev=null; stars=0;
+  if(!u) return;
+  try{ const p=await getDoc(doc(db,'users',u.uid)); if(!active(u)) return; prof=p.exists()?p.data():null; }catch(e){ return; }
   if(!prof || !prof.calefon) return;
-  try{ const r=await getDoc(doc(db,'resenas',u.uid)); prev=r.exists()?r.data():null; }catch(e){ prev=null; }
+  try{ const r=await getDoc(doc(db,'resenas',u.uid)); if(!active(u)) return; prev=r.exists()?r.data():null; }catch(e){ if(!active(u)) return; prev=null; }
   ui();
+  reviewCheck(u,prev).catch(()=>{});
 });
 </script>
 <!-- AULA-PLUS -->
