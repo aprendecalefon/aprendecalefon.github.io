@@ -17,7 +17,7 @@ small{display:block;color:var(--mut);margin-top:16px;font-size:13px}[hidden]{dis
 </style><script src="../js/pixel.js"></script></head>
 <body><div class="card">
   <div class="logo"><img src="../assets/aprende-calefon-mark.svg" alt="">Aprende Calefón</div>
-  <div id="esp"><h1>¡Gracias por tu compra!</h1><p id="ed">Estamos confirmando tu pago con Mercado Pago. Esto toma unos segundos…</p><div class="spin"></div></div>
+  <div id="esp"><h1>Estamos verificando tu acceso</h1><p id="ed">Estamos confirmando tu pago con Mercado Pago. Esto toma unos segundos…</p><div class="spin"></div></div>
   <div id="listo" hidden>
     <div class="ok">✓</div>
     <h1>¡Listo, tu acceso está activo!</h1>
@@ -26,13 +26,13 @@ small{display:block;color:var(--mut);margin-top:16px;font-size:13px}[hidden]{dis
     <a class="btn wa" href="https://chat.whatsapp.com/KGWquHws7v46xEPFJAPkH9" target="_blank" rel="noopener">Unirme a la comunidad de WhatsApp</a>
   </div>
   <div id="lento" hidden>
-    <p>Tu pago está en proceso. Apenas Mercado Pago lo confirme, tu curso se activa solo. Si en unos minutos no se activa, escríbeme y lo reviso al tiro.</p>
+    <p>Aún no pudimos confirmar tu acceso. Si ya pagaste, evita repetir el pago. Verifica la cuenta que usaste o escríbeme para revisarlo.</p>
     <a class="btn wa" id="waL" target="_blank" rel="noopener">Escribir por WhatsApp</a>
     <a class="btn sec" href="../aula/">Ir al aula</a>
   </div>
   <div id="sesion" hidden>
     <p>Para ver tu curso, entra con la misma cuenta con la que compraste.</p>
-    <a class="btn pri" href="../cuenta/?next=/gracias/">Ingresar</a>
+    <a class="btn pri" id="volverCuenta" href="../cuenta/?next=/gracias/">Ingresar</a>
   </div>
   <small>¿Dudas? WhatsApp +56 9 9399 2990</small>
 </div>
@@ -41,22 +41,51 @@ import { auth, db, onAuthStateChanged, doc, onSnapshot } from "../js/firebase.js
 const P = {"calefon": {"t": "Aprende Calefón: Calefón de cero a técnico", "l": 29990, "n": 29990, "c": ["calefon"]}, "packcf": {"t": "Pack Calefón: curso base + especialización tiro forzado", "l": 49990, "n": 49990, "c": ["calefon", "forzado"]}, "forzado": {"t": "Especialización tiro forzado", "l": 29990, "n": 29990, "c": ["forzado"]}, "caldera": {"t": "Aprende Caldera", "l": 39990, "n": 119990, "c": ["access"]}, "pack": {"t": "Pack Aprende Caldera + Aprende Calefón", "l": 64990, "n": null, "c": ["access", "calefon"]}, "prueba": {"t": "Prueba de pago", "l": 1000, "n": 1000, "c": ["prueba"]}};
 const $ = id => document.getElementById(id);
 const qs = new URLSearchParams(location.search);
-const curso = P[qs.get("curso")] ? qs.get("curso") : "calefon";
+const curso = Object.prototype.hasOwnProperty.call(P, qs.get("curso")) ? qs.get("curso") : "calefon";
 const prod = P[curso];
-const pago = qs.get("payment_id") || qs.get("collection_id") || "";
+const idRetorno = qs.get("payment_id") || qs.get("collection_id") || "";
+const pago = /^[1-9]\d{0,23}$/.test(idRetorno) ? idRetorno : "";
 const precio = true ? prod.l : (prod.n || prod.l);
 $("waL").href = "https://wa.me/56993992990?text=" + encodeURIComponent("Hola, acabo de pagar " + prod.t + (pago ? " (pago N° " + pago + ")" : "") + " y aún no se activa mi acceso.");
-// Registrar la compra en el pixel una sola vez (mismo ID que usa el servidor, para no contarla doble)
+$("volverCuenta").href = "../cuenta/?next=" + encodeURIComponent("/gracias/?curso=" + curso);
 const st = qs.get("status") || qs.get("collection_status");
-if (pago && st === "approved" && curso !== "prueba") { let k = "trk_" + pago, hecho = false; try { hecho = !!localStorage.getItem(k); localStorage.setItem(k, 1); } catch (e) {}
-  if (!hecho) trk("Purchase", { value: precio, currency: "CLP", content_name: prod.t, content_ids: [curso], content_type: "product" }, "pago_" + pago); }
+// La notificación de Mercado Pago al servidor es la fuente de la venta.
+// Complementar el evento con el mismo ID solo tras una activación reciente del alumno.
+let registrado = false;
+function medirActivacion(u, s, d) {
+  if (registrado || !pago || st !== "approved" || qs.has("pendiente") || qs.has("error") ||
+      curso === "prueba" || qs.get("curso") !== curso || auth.currentUser?.uid !== u.uid ||
+      s.metadata?.fromCache !== false || s.metadata.hasPendingWrites !== false) return;
+  if (["curso", "payment_id", "collection_id", "status", "collection_status", "external_reference"]
+        .some(k => qs.getAll(k).length > 1)) return;
+  if ((qs.has("collection_id") && qs.get("collection_id") !== pago) ||
+      (qs.has("collection_status") && qs.get("collection_status") !== st) ||
+      (qs.has("external_reference") && qs.get("external_reference") !== u.uid + "|" + curso)) return;
+  if (!prod.c.every(c => d[c] === true) || !Array.isArray(d.compras) || !d.compras.includes(curso)) return;
+  const fecha = d.pagadoEn?.toMillis?.();
+  const edad = Date.now() - fecha;
+  if (!Number.isFinite(fecha) || edad < -120000 || edad > 1800000 || typeof window.trk !== "function") return;
+  const k = "trk_" + pago, activacion = "trk_activacion_" + fecha;
+  try { if (localStorage.getItem(k) || localStorage.getItem(activacion)) return; } catch {}
+  window.trk("Purchase", { value: precio, currency: "CLP", content_name: prod.t, content_ids: [curso], content_type: "product" }, "pago_" + pago);
+  registrado = true;
+  try { localStorage.setItem(k, "1"); localStorage.setItem(activacion, "1"); } catch {}
+}
 if (qs.get("pendiente") || st === "pending" || st === "in_process") $("ed").textContent = "Tu pago quedó pendiente de aprobación. Apenas se apruebe, tu curso se activa automáticamente.";
-const lento = setTimeout(() => { $("esp").hidden = true; $("lento").hidden = false; }, 45000);
+let lento, detener;
 onAuthStateChanged(auth, u => {
-  if (!u) { $("esp").hidden = true; $("sesion").hidden = false; return; }
-  onSnapshot(doc(db, "users", u.uid), s => {
+  clearTimeout(lento);
+  detener?.();
+  $("listo").hidden = $("lento").hidden = true;
+  $("sesion").hidden = !!u;
+  $("esp").hidden = !u;
+  if (!u) return;
+  lento = setTimeout(() => { $("esp").hidden = true; $("lento").hidden = false; }, 45000);
+  detener = onSnapshot(doc(db, "users", u.uid), { includeMetadataChanges: true }, s => {
+    if (auth.currentUser?.uid !== u.uid) return;
     const d = s.data() || {};
     if (prod.c.every(c => d[c])) { clearTimeout(lento); $("esp").hidden = true; $("lento").hidden = true; $("listo").hidden = false; }
+    try { medirActivacion(u, s, d); } catch { /* La medición nunca bloquea el aula. */ }
   }, e => console.warn(e));
 });
 </script></body></html>
